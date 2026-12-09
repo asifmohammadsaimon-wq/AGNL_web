@@ -1,0 +1,119 @@
+{
+  "hero": {
+    "title": "Solution From Farmers",
+    "breadcrumb": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Solutions",
+        "href": "/solutions/farmers"
+      },
+      {
+        "label": "Solution for farmer"
+      }
+    ],
+    "bgColor": "#BDDA74"
+  },
+  "challenges": {
+    "title": "Challenges in Bangladesh's Agriculture",
+    "footnote": "Practically all 17 million farming households face losses from spoilage, middlemen, and delayed market access.",
+    "items": [
+      {
+        "title": "Geographical & Logistical Limitations",
+        "description": "Remote farms often face difficulties accessing veterinary services, quality feed, and reliable buyers.",
+        "icon": "/geolocation.svg"
+      },
+      {
+        "title": "Limited Capital & High Entry Costs",
+        "description": "The cost of livestock, feed, equipment, and farm infrastructure can be a major barrier for farmers.",
+        "icon": "/capital-cost.svg"
+      },
+      {
+        "title": "Insurance Coverage Gaps",
+        "description": "Limited access to livestock insurance leaves farmers vulnerable to disease outbreaks and unexpected losses.",
+        "icon": "/loan.svg"
+      },
+      {
+        "title": "Market Barriers & Unfair Pricing",
+        "description": "Many farmers struggle to secure fair prices for livestock, poultry, fish, and farm products.",
+        "icon": "/raise.svg"
+      },
+      {
+        "title": "Lack of Market Intelligence",
+        "description": "Without timely market insights, farmers often miss opportunities to maximize profits and plan production effectively.",
+        "icon": "/lack.svg"
+      },
+      {
+        "title": "Risk of Loss & Product Insecurity",
+        "description": "Mortality, water quality issues, and environmental factors can severely impact farm productivity and income.",
+        "icon": "/loss.svg"
+      },
+      {
+        "title": "Outdated Practices & Low Productivity",
+        "description": "Limited access to modern farming knowledge and technology often results in lower productivity.",
+        "icon": "/education.svg"
+      },
+      {
+        "title": "Poor Storage Infrastructure",
+        "description": "Limited storage and preservation systems can lead to quality loss and reduced market value of livestock products.",
+        "icon": "/poor.svg"
+      }
+    ]
+  },
+  "solutions": {
+    "title": "Our Solution",
+    "items": [
+      {
+        "title": "Door-to-Door Service",
+        "description": "We bring support closer to farmers, making essential services more accessible and reducing the need for long-distance travel.",
+        "icon": "/solutions/farmers/icons/solution-door-to-door.svg"
+      },
+      {
+        "title": "Zero Major Investment Requirement",
+        "description": "Get started with valuable farming solutions and opportunities without the burden of large upfront investments.",
+        "icon": "/solutions/farmers/icons/solution-zero-investment.svg"
+      },
+      {
+        "title": "Insurance Assistance",
+        "description": "Protect your farm from unexpected risks with insurance support designed to provide greater security and peace of mind.",
+        "icon": "/solutions/farmers/icons/solution-insurance.svg"
+      },
+      {
+        "title": "Direct Market Access",
+        "description": "Reach the right buyers more easily and sell with confidence through a more transparent and connected marketplace.",
+        "icon": "/solutions/farmers/icons/solution-direct-market.svg"
+      },
+      {
+        "title": "Real-Time Market Information",
+        "description": "Stay informed with up-to-date market prices, trends, and insights that help you make better business decisions.",
+        "icon": "/solutions/farmers/icons/solution-real-time.svg"
+      },
+      {
+        "title": "Warehouse & Storage Facilities",
+        "description": "Access reliable storage solutions that help preserve quality, reduce losses, and give you more flexibility when selling.",
+        "icon": "/solutions/farmers/icons/solution-warehouse.svg"
+      },
+      {
+        "title": "Modern Technology Integration",
+        "description": "Use AI-driven insights and smart recommendations to improve farm management, monitor performance, identify risks early.",
+        "icon": "/solutions/farmers/icons/solution-technology.svg"
+      },
+      {
+        "title": "Counseling, Training & Expert Guidance",
+        "description": "Learn from experienced professionals and receive practical guidance to overcome challenges and improve farm productivity.",
+        "icon": "/solutions/farmers/icons/solution-counseling.svg"
+      }
+    ]
+  },
+  "appCta": {
+    "title": "Download Agrigate App",
+    "description": "Use the Agrigate App to check prices, sell crops, get weather info, and more anytime, anywhere.",
+    "appStoreUrl": "https://apps.apple.com/us/app/agrigate/id6742683798",
+    "playStoreUrl": "https://play.google.com/store/apps/details?id=com.app.agrigate&hl=en",
+    "appStoreBadge": "/app-store.svg",
+    "playStoreBadge": "/play.svg",
+    "phoneAlt": "Agrigate mobile app showing weather, consultation, and daily market prices"
+  }
+}

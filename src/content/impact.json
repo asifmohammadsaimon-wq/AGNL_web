@@ -1,0 +1,75 @@
+{
+  "hero": {
+    "title": "Impact & Reach",
+    "breadcrumb": [
+      { "label": "Home", "href": "/" },
+      { "label": "Impact" }
+    ],
+    "bgColor": "#BDDA74"
+  },
+  "stats": {
+    "chickenPortrait": "/impact/farmer-chicken.png",
+    "chickenPortraitAlt": "Farmer holding a chicken",
+    "fishPortrait": "/impact/farmer-fish.png",
+    "fishPortraitAlt": "Farmer holding a freshly caught fish",
+    "chickenIcon": "/impact/icon-chicken.png",
+    "fishIcon": "/impact/icon-fish.png",
+    "locationIcon": "/impact/icon-location.png",
+    "items": [
+      {
+        "id": "districts",
+        "value": "26+",
+        "label": "Active Districts",
+        "icon": "location"
+      },
+      {
+        "id": "branches",
+        "value": "10+",
+        "label": "Operational Branches\nNationwide"
+      },
+      {
+        "id": "employees",
+        "value": "150+",
+        "label": "Employees\nworking Nationwide"
+      },
+      {
+        "id": "farmers",
+        "value": "25k+",
+        "label": "Registered\nFarmers\n& Growing\nEveryday"
+      },
+      {
+        "id": "eggs",
+        "value": "500k+",
+        "label": "Eggs Supplied Daily"
+      },
+      {
+        "id": "chickens",
+        "value": "350k+",
+        "label": "Chickens Supplied Every Week"
+      },
+      {
+        "id": "fish",
+        "value": "50 Tons+",
+        "label": "Fishes Are Supplied\nEvery Month All over Bangladesh"
+      }
+    ]
+  },
+  "map": {
+    "title": "Serving Bangladesh, District by District",
+    "description": "Agrigate's nationwide presence is built on direct farmer engagement, scalable supply systems, and tech-enabled traceability — delivering consistent value from field to market.",
+    "image": "/impact/bangladesh-map.png",
+    "imageAlt": "3D map of Bangladesh showing Agrigate head office and active districts",
+    "mapLinkLabel": "Find in Google Map",
+    "mapLinkHref": "https://maps.google.com/?q=Agrigate+Network+Limited+Dhaka"
+  },
+  "stories": {
+    "title": "Stories from the Field",
+    "items": [
+      {
+        "image": "/impact/story-1.png",
+        "alt": "Farmer story from the field",
+        "videoUrl": "https://www.facebook.com/reel/1674902220263603"
+      }
+    ]
+  }
+}

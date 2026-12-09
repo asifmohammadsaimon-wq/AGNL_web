@@ -1,0 +1,146 @@
+.agrigate-app-page .app-hero {
+  padding: 120px 20px 166px;
+  text-align: center;
+}
+
+.agrigate-app-page .app-hero h1 {
+  margin: 0;
+  color: var(--green);
+  font-size: 79px;
+  font-weight: 600;
+  letter-spacing: -3px;
+  line-height: 87px;
+}
+
+.agrigate-app-page .app-hero h1 sup {
+  position: relative;
+  top: -0.58em;
+  margin-left: 2px;
+  font-size: 0.42em;
+  letter-spacing: 0;
+}
+
+.agrigate-app-page .app-tagline {
+  max-width: 880px;
+  margin: 30px auto 0;
+  font-size: 44px;
+  font-weight: 400;
+  letter-spacing: -1px;
+  line-height: 68px;
+}
+
+.agrigate-app-page .app-tagline strong {
+  font-weight: 700;
+}
+
+.agrigate-app-page .store-badges {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(622px, calc(100vw - 40px));
+  height: 202px;
+  margin: 63px auto 0;
+  padding: 0 25px;
+}
+
+.agrigate-app-page .store-badges::before {
+  content: "";
+  position: absolute;
+  top: 78px;
+  right: 0;
+  left: 0;
+  height: 50px;
+  border-radius: 25px;
+  background: #efefef;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+.agrigate-app-page .store-badges a {
+  position: relative;
+  z-index: 1;
+  display: block;
+  height: 51px;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.86);
+  transition:
+    opacity 0.2s ease,
+    transform 0.25s ease;
+}
+
+.agrigate-app-page .store-badges a img {
+  display: block;
+  width: 183px;
+  height: 51px;
+}
+
+.agrigate-app-page .store-sphere-trigger {
+  position: absolute;
+  z-index: 2;
+  top: 43px;
+  left: 50%;
+  display: grid;
+  width: 116px;
+  height: 116px;
+  cursor: pointer;
+  place-items: center;
+  transform: translateX(-50%);
+}
+
+.agrigate-app-page .store-sphere {
+  display: block;
+  width: 116px;
+  height: 116px;
+  transition: transform 0.25s ease;
+}
+
+.agrigate-app-page .store-badges:has(.store-sphere-trigger:hover) a,
+.agrigate-app-page .store-badges:focus-within a {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+.agrigate-app-page .store-badges:has(.store-sphere-trigger:hover) .store-sphere,
+.agrigate-app-page .store-badges:focus-within .store-sphere {
+  transform: scale(1.04);
+}
+
+@media (max-width: 1024px) {
+  .agrigate-app-page .app-hero {
+    padding: 80px 24px 96px;
+  }
+
+  .agrigate-app-page .app-hero h1 {
+    font-size: clamp(48px, 7vw, 72px);
+    letter-spacing: -0.04em;
+    line-height: 1.12;
+  }
+
+  .agrigate-app-page .app-tagline {
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.45;
+  }
+}
+
+@media (max-width: 767px) {
+  .agrigate-app-page .app-hero {
+    padding: 56px 20px 72px;
+  }
+
+  .agrigate-app-page .app-hero h1 {
+    font-size: clamp(36px, 9vw, 54px);
+  }
+
+  .agrigate-app-page .app-tagline {
+    max-width: 580px;
+    margin-top: 24px;
+    font-size: clamp(22px, 5.3vw, 32px);
+    letter-spacing: -0.02em;
+  }
+
+  .agrigate-app-page .app-tagline .desktop-break {
+    display: none;
+  }
+}

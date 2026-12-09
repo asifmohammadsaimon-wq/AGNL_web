@@ -1,0 +1,98 @@
+{
+  "hero": {
+    "title": "Tips, Stories & News for Farmers",
+    "breadcrumb": [
+      { "label": "Home", "href": "/" },
+      { "label": "Blog" }
+    ],
+    "bgColor": "#BDDA74"
+  },
+  "featured": {
+    "sectionTitle": "Top Articles",
+    "slug": "new-partnership-signing",
+    "title": "New Partnership Signing: Strengthening Agri Solutions",
+    "image": "/blog/featured-article.png",
+    "imageAlt": "Partnership signing ceremony for agricultural solutions",
+    "categories": ["Agreement", "Technology"],
+    "date": "May 25, 2025",
+    "author": "Imon Hasan",
+    "excerpt": "Agrigate is thrilled to announce a new strategic partnership aimed at enhancing agricultural solutions and empowering farmers across Bangladesh. This collaboration brings together expertise, technology, and resources to deliver smarter, more sustainable, and efficient farming practices. Through this partnership, both organizations will work together to: Provide digital tools and advisory services to farmers. Ensure fair pricing and better market access for agricultural produce",
+    "readMoreHref": "/blog/new-partnership-signing"
+  },
+  "search": {
+    "placeholder": "Search here....."
+  },
+  "categories": {
+    "label": "Latest News",
+    "items": ["Agreement", "Employee Engagement", "Livelihoods"]
+  },
+  "recentPosts": {
+    "title": "Recent Post",
+    "items": [
+      {
+        "title": "Empowering Farmers Through Field Training Programs",
+        "date": "May 25, 2025",
+        "image": "/blog/recent-training.png",
+        "slug": "empowering-farmers-field-training"
+      },
+      {
+        "title": "Retail Hubs Driving Local Agri-Economy",
+        "date": "May 25, 2025",
+        "image": "/blog/recent-retail.png",
+        "slug": "retail-hubs-local-agri-economy"
+      },
+      {
+        "title": "A Tale of Maize Farming in Bangladesh",
+        "date": "May 25, 2025",
+        "image": "/blog/recent-maize.png",
+        "slug": "tale-of-maize-farming"
+      }
+    ]
+  },
+  "posts": [
+    {
+      "slug": "employee-development-program",
+      "title": "Employee Development Program: Growing From Within",
+      "image": "/blog/post-employee-dev.png",
+      "imageAlt": "Employee development program team meeting",
+      "categories": ["Agreement", "Technology"],
+      "date": "May 25, 2025"
+    },
+    {
+      "slug": "modern-aquaculture-fish-farming",
+      "title": "Modern Aquaculture: Boosting Income Through Fish Farming",
+      "image": "/blog/post-aquaculture.png",
+      "imageAlt": "Modern aquaculture fish farming operation",
+      "categories": ["Agreement", "Technology"],
+      "date": "May 25, 2025"
+    },
+    {
+      "slug": "agrigate-nvidia-inception",
+      "title": "AgriGate Joins NVIDIA Inception to Advance AgriTech",
+      "image": "/blog/post-nvidia.png",
+      "imageAlt": "AgriGate NVIDIA Inception partnership",
+      "categories": ["Agreement", "Technology"],
+      "date": "May 25, 2025"
+    },
+    {
+      "slug": "technology-initiative-agri-value-chain",
+      "title": "AgriGate's Technology Initiative in the Agri-Value Chain",
+      "image": "/blog/post-tech-initiative.png",
+      "imageAlt": "Technology initiative in the agricultural value chain",
+      "categories": ["Agreement", "Technology"],
+      "date": "May 25, 2025"
+    },
+    {
+      "slug": "maize-farming-bangladesh",
+      "title": "A Tale of Maize Farming in Bangladesh",
+      "image": "/blog/post-maize.png",
+      "imageAlt": "Maize farming in Bangladesh",
+      "categories": ["Agreement", "Technology"],
+      "date": "May 25, 2025"
+    }
+  ],
+  "pagination": {
+    "currentPage": 1,
+    "totalPages": 6
+  }
+}

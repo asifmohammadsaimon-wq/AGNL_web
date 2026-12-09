@@ -1,0 +1,147 @@
+{
+  "hero": {
+    "image": "/sustainability/hero-aerial.png",
+    "alt": "Aerial view of mangrove waterways forming Agrigate floral pattern",
+    "tagline": "Using Technology to Empower Farmers and Protect the Environment",
+    "breadcrumb": [
+      { "label": "Home", "href": "/" },
+      { "label": "Sustainability" }
+    ]
+  },
+  "coreFeatures": {
+    "title": "Our Sustainability Core Features",
+    "items": [
+      {
+        "type": "wide",
+        "title": "Technology-Driven Farming (IoT)",
+        "description": "Agrigate uses IoT sensors to monitor temperature, humidity, air quality, and chicken activity in real time. Instant alerts let farmers and the team act quickly, keeping chickens healthy and farms running efficiently.",
+        "image": "/sustainability/iot-device.png",
+        "imageAlt": "Agrigate IoT monitoring device",
+        "link": "/solutions/smart-farming/poultry-farming"
+      },
+      {
+        "type": "small",
+        "title": "Farmer-Centric Support Model",
+        "bgColor": "#E1EEBF",
+        "link": "/projects/ashar-alo/broiler-farming"
+      },
+      {
+        "type": "small",
+        "title": "Integrated Supply Chain Management",
+        "bgColor": "#E1EEBF",
+        "link": "/impact"
+      }
+    ]
+  },
+  "impact": {
+    "title": "How Our Work Creates Sustainable Impact",
+    "image": "/sustainability/impact-farmer.png",
+    "imageAlt": "Farmer and child using Agrigate IoT technology in a rice field",
+    "accordions": [
+      {
+        "id": "economic",
+        "title": "Economic Sustainability",
+        "defaultOpen": true,
+        "points": [
+          "IoT monitoring reduces broiler & fish mortality and feed waste.",
+          "Predictable production improves income stability for farmers.",
+          "Supply chain transparency ensures fair pricing and reduced loss."
+        ]
+      },
+      {
+        "id": "social",
+        "title": "Social Sustainability",
+        "defaultOpen": false,
+        "points": [
+          "Digital tools empower rural farmers with real-time market and weather insights.",
+          "Community programs promote equal opportunities for women in agriculture.",
+          "Training and support help the next generation adopt modern farming practices."
+        ]
+      },
+      {
+        "id": "environmental",
+        "title": "Environmental Sustainability",
+        "defaultOpen": false,
+        "points": [
+          "Smart monitoring reduces resource misuse and supports climate-resilient farming.",
+          "Optimized feed and water usage lower the environmental footprint of production.",
+          "Quality-controlled production minimizes waste across the supply chain."
+        ]
+      }
+    ]
+  },
+  "sdgs": {
+    "title": "UN Sustainable Development Goals (SDGs)",
+    "items": [
+      {
+        "number": 2,
+        "title": "SDG 2 – Zero Hunger",
+        "description": "By improving productivity, reducing losses, and strengthening food supply chains, Agrigate contributes to consistent access to safe and affordable food.",
+        "icon": "/sustainability/sdg-2.png",
+        "color": "#DDA63A"
+      },
+      {
+        "number": 5,
+        "title": "SDG 5 – Gender Equality",
+        "description": "Agrigate promotes equal opportunities for women across its workforce. Women are encouraged to work in operations, technology, administration, and farming activities, with fair treatment, safe workplaces, and growth opportunities.",
+        "icon": "/sustainability/sdg-5.png",
+        "color": "#EF402D"
+      },
+      {
+        "number": 8,
+        "title": "SDG 8 – Decent Work & Economic Growth",
+        "description": "Agrigate creates stable jobs for employees and predictable income for contract farmers. Through fair training, and technology support, we help people earn sustainably and grow with confidence.",
+        "icon": "/sustainability/sdg-8.png",
+        "color": "#A21942"
+      },
+      {
+        "number": 9,
+        "title": "SDG 9 – Industry, Innovation & Infrastructure",
+        "description": "By integrating IoT, digital platforms, and data-driven tools, Agrigate modernizes traditional farming and builds smart agricultural infrastructure that supports long-term productivity.",
+        "icon": "/sustainability/sdg-9.png",
+        "color": "#F36D25"
+      },
+      {
+        "number": 12,
+        "title": "SDG 12 – Responsible Consumption & Production",
+        "description": "Agrigate ensures quality-controlled production, reduces waste, and maintains traceability from farm to market. Consumers receive safe, fresh products while farmers follow responsible production practices.",
+        "icon": "/sustainability/sdg-12.png",
+        "color": "#BF8B2E"
+      },
+      {
+        "number": 13,
+        "title": "SDG 13 – Climate Action",
+        "description": "IoT-based monitoring helps reduce resource misuse, prevent losses, and optimize farm conditions—lowering environmental impact and supporting climate-resilient farming.",
+        "icon": "/sustainability/sdg-13.png",
+        "color": "#3F7E44"
+      },
+      {
+        "number": 17,
+        "title": "SDG 17 – Partnerships for the Goals",
+        "description": "Agrigate collaborates with insurance companies, financial institutions, and strategic partners to support farmers and strengthen the agricultural ecosystem. These partnerships help farmers reduce risk, access protection, and grow with confidence.",
+        "icon": "/sustainability/sdg-17.png",
+        "color": "#19486A"
+      }
+    ]
+  },
+  "future": {
+    "title": "Our Sustainable Future",
+    "items": [
+      {
+        "icon": "/sustainability/icon-iot.png",
+        "title": "Expanding IoT intelligence",
+        "description": "Strengthening real-time farm monitoring to deliver smarter insights and faster decision-making."
+      },
+      {
+        "icon": "/sustainability/icon-ai.png",
+        "title": "Enhancing AI Scanner",
+        "description": "Improving AI-driven analysis to detect risks early and support timely, accurate farm actions."
+      },
+      {
+        "icon": "/sustainability/icon-research.png",
+        "title": "Investing in Research",
+        "description": "Developing eco-efficient farming methods to boost productivity sustainably."
+      }
+    ]
+  }
+}

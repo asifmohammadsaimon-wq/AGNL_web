@@ -1,0 +1,49 @@
+.agrigate-app-page .brand-video-section {
+  padding: 0 0 159px;
+  background: #fff;
+}
+
+.agrigate-app-page .brand-video {
+  display: block;
+  width: min(1250px, calc(100% - 96px));
+  aspect-ratio: 16 / 9;
+  height: auto;
+  margin: 0 auto;
+  border: 0;
+  border-radius: 29px;
+}
+
+.agrigate-app-page .brand-video::after {
+  content: "";
+  position: absolute;
+  z-index: 6;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 100%;
+  border-radius: 29px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #fff 100%);
+  pointer-events: none;
+}
+
+@media (max-width: 1024px) {
+  .agrigate-app-page .brand-video-section {
+    padding-bottom: 80px;
+  }
+
+  .agrigate-app-page .brand-video {
+    width: calc(100% - 48px);
+    border-radius: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .agrigate-app-page .brand-video-section {
+    padding-bottom: 64px;
+  }
+
+  .agrigate-app-page .brand-video {
+    width: calc(100% - 32px);
+    border-radius: 20px;
+  }
+}

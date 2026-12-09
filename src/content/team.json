@@ -1,0 +1,90 @@
+{
+  "hero": {
+    "title": "Our Team",
+    "breadcrumb": [
+      { "label": "Home", "href": "/" },
+      { "label": "Our Team" }
+    ],
+    "bgColor": "#BDDA74"
+  },
+  "tabs": [
+    { "id": "directors", "label": "Board Of Directors" },
+    { "id": "advisors", "label": "Advisor" },
+    { "id": "hod", "label": "HOD" }
+  ],
+  "directors": [
+    {
+      "id": 1,
+      "name": "Mohammed Sazzad Hossain Chowdhury",
+      "title": "Managing Director & Founder",
+      "description": "Mr. Sazzad leads with vision and strategic insight. He drives growth, innovation, and operational excellence across the company.",
+      "image": "/team/sazzad.png",
+      "linkedin": "https://www.linkedin.com/in/mohammed-sajjad-hossain-chowdhury-598b46218/"
+    },
+    {
+      "id": 2,
+      "name": "Maheen Islam",
+      "title": "Director, Supply Chain & Procurement",
+      "description": "Maheen Islam leads with strategic vision and operational excellence in supply chain management. He ensures efficient sourcing, high-volume distribution, and quality control across the supply chain. Under his leadership, Agrigate ensures reliability, scalability, and sustained growth.",
+      "image": "/team/maheen.png",
+      "linkedin": "https://www.linkedin.com/in/maheen-islam-a68198243/"
+    }
+  ],
+  "advisors": [
+    {
+      "id": 3,
+      "name": "Jashim Uddin Chowdhury FCA",
+      "title": "Advisor",
+      "description": "Financial expertise and advisory services for strategic business decisions. Strategic finance executive with 18+ years as CFO at Heidelberg Cement;",
+      "image": "/team/jashim.png",
+      "linkedin": "https://www.linkedin.com/in/jashim-chowdhury-a778bb35"
+    },
+    {
+      "id": 9,
+      "name": "Md. Toufiqul Arif",
+      "title": "Advisor",
+      "description": "Passionate about leveraging social business to drive innovation, sustainability, and market-driven impact across agriculture, livestock, and fisheries.",
+      "image": "/team/toufiqul-arif.png"
+    }
+  ],
+  "generalManagers": [
+    {
+      "id": 4,
+      "name": "Md. Hafizur Rahman",
+      "title": "General Manager, Contract Broiler Farming",
+      "description": "21 years of experience in livestock business. Specially, contract farming and sales & marketing of feed and chicks.",
+      "image": "/team/hafizur.png",
+      "linkedin": "https://www.linkedin.com/in/dr-md-hafizur-rahman-8a1404202/"
+    },
+    {
+      "id": 8,
+      "name": "Rajibul Alam",
+      "title": "General Manager, Business Development",
+      "description": "20+ years of experience in business development, operations, supply chain, logistics, and corporate affairs, driving growth through strategic planning and operational excellence.",
+      "image": "/team/rajibul.png"
+    }
+  ],
+  "hod": [
+    {
+      "id": 5,
+      "name": "Md. Mohiuddin",
+      "title": "Senior Manager, Supply Chain & Procurement",
+      "description": "",
+      "image": "/team/mohiuddin.png"
+    },
+    {
+      "id": 6,
+      "name": "Md Shefat Ul Islam",
+      "title": "Senior Manager, Administration & Operations",
+      "description": "",
+      "image": "/team/shefat.png"
+    },
+    {
+      "id": 7,
+      "name": "Md. Martuja Ali",
+      "title": "Senior Manager, CBF & Breeders",
+      "description": "",
+      "image": "/team/martuja.png"
+    }
+  ]
+}

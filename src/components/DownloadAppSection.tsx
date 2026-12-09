@@ -1,0 +1,204 @@
+"use client";
+
+import { useRef } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+export interface DownloadAppSectionProps {
+  title: string;
+  description: string;
+  appStoreUrl: string;
+  playStoreUrl: string;
+  phoneImage: string;
+  phoneAlt: string;
+  animateOnScroll?: boolean;
+  classPrefix?: string;
+  /** "glass" = blurred frosted background, shorter section (Solution for Farmers) */
+  variant?: "default" | "glass";
+}
+
+function GlassStoreButton({
+  href,
+  icon,
+  iconAlt,
+  line1,
+  line2,
+}: {
+  href: string;
+  icon: string;
+  iconAlt: string;
+  line1: string;
+  line2: string;
+}) {
+  return (
+    <Link
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex items-center gap-3 px-5 py-3 sm:px-6 sm:py-3.5 rounded-full bg-black/25 backdrop-blur-md border border-white/30 text-white hover:bg-black/35 transition-colors"
+    >
+      <Image src={icon} alt={iconAlt} width={28} height={28} className="w-7 h-7 shrink-0" />
+      <span className="flex flex-col items-start leading-tight">
+        <span className="text-[10px] sm:text-xs font-normal opacity-90">{line1}</span>
+        <span className="text-sm font-semibold">{line2}</span>
+      </span>
+    </Link>
+  );
+}
+
+export function DownloadAppSection({
+  title,
+  description,
+  appStoreUrl,
+  playStoreUrl,
+  phoneImage,
+  phoneAlt,
+  animateOnScroll = true,
+  classPrefix = "download-app",
+  variant = "default",
+}: DownloadAppSectionProps) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const isGlass = variant === "glass";
+  const phoneClass = `${classPrefix}-phone`;
+  const textClass = `${classPrefix}-text`;
+
+  useGSAP(
+    () => {
+      if (!animateOnScroll) return;
+      gsap.fromTo(
+        `.${phoneClass}`,
+        { y: 40 },
+        {
+          y: 0,
+          duration: 0.8,
+          ease: "power2.out",
+          immediateRender: false,
+          scrollTrigger: { trigger: sectionRef.current, start: "top 85%", once: true },
+        }
+      );
+      gsap.fromTo(
+        `.${textClass} > *`,
+        { y: 24 },
+        {
+          y: 0,
+          duration: 0.7,
+          stagger: 0.1,
+          ease: "power2.out",
+          immediateRender: false,
+          scrollTrigger: { trigger: sectionRef.current, start: "top 85%", once: true },
+        }
+      );
+    },
+    { scope: sectionRef, dependencies: [animateOnScroll, classPrefix] }
+  );
+
+  return (
+    <section
+      ref={sectionRef}
+      className={`relative overflow-hidden ${
+        isGlass ? "min-h-[440px] md:min-h-[460px]" : "min-h-[520px] md:min-h-[640px]"
+      }`}
+    >
+      {isGlass ? (
+        <>
+          <div
+            className="absolute inset-0 bg-cover bg-center scale-125 blur-[36px]"
+            style={{ backgroundImage: "url('/app-bg.png')" }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(100deg, rgba(139,142,134,0.92) 0%, rgba(120,128,112,0.85) 45%, rgba(96,128,52,0.78) 100%)",
+            }}
+          />
+          <div className="absolute inset-0 backdrop-blur-xl bg-white/5" />
+        </>
+      ) : (
+        <>
+          <div
+            className="absolute inset-0 bg-cover bg-center scale-105"
+            style={{
+              backgroundImage: `linear-gradient(
+            90deg,
+            rgba(37, 83, 2, 0.55) 0%,
+            rgba(37, 83, 2, 0.35) 45%,
+            rgba(37, 83, 2, 0.15) 100%
+          ), url('/app-bg.png')`,
+            }}
+          />
+          <div className="absolute inset-0 backdrop-blur-[2px] bg-[#255302]/20" />
+        </>
+      )}
+
+      <div
+        className={`relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 ${
+          isGlass ? "pt-12 md:pt-0 lg:min-h-[460px] flex" : "py-14 md:py-20 lg:py-24"
+        }`}
+      >
+        <div
+          className={`grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 w-full ${
+            isGlass ? "items-center" : "items-center"
+          }`}
+        >
+          <div
+            className={`${phoneClass} flex justify-center lg:justify-start order-2 lg:order-1 ${
+              isGlass ? "self-end" : ""
+            }`}
+          >
+            <div
+              className={`relative w-full drop-shadow-2xl ${
+                isGlass
+                  ? "max-w-[340px] sm:max-w-[400px] lg:max-w-[480px] aspect-[6/5] origin-bottom scale-150"
+                  : "max-w-[300px] sm:max-w-[340px] lg:max-w-[380px] aspect-[809/1087]"
+              }`}
+            >
+              <Image
+                src={phoneImage}
+                alt={phoneAlt}
+                fill
+                className="object-contain object-bottom"
+                sizes={
+                  isGlass
+                    ? "(min-width: 1024px) 720px, (min-width: 640px) 600px, 510px"
+                    : "(max-width: 1024px) 340px, 380px"
+                }
+                priority={false}
+              />
+            </div>
+          </div>
+
+          <div className={`${textClass} order-1 lg:order-2 lg:pl-4`}>
+            <h2 className="text-3xl md:text-4xl lg:text-[48px] lg:leading-[1.15] font-semibold text-white mb-4 md:mb-6">
+              {title}
+            </h2>
+            <p className="text-[#F5F5F5] text-base md:text-lg leading-relaxed mb-8 max-w-xl">
+              {description}
+            </p>
+            <div className="flex flex-col sm:flex-row flex-wrap gap-4">
+              <GlassStoreButton
+                href={appStoreUrl}
+                icon="/ios.svg"
+                iconAlt=""
+                line1="Download on the"
+                line2="App Store"
+              />
+              <GlassStoreButton
+                href={playStoreUrl}
+                icon="/play2.png"
+                iconAlt=""
+                line1="GET IT ON"
+                line2="Google Play"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

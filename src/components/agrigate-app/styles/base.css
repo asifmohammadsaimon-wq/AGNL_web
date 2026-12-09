@@ -1,0 +1,79 @@
+/* Keep the imported app design isolated from the host site's Tailwind reset. */
+.agrigate-app-page {
+  --green: #367c38;
+  --forest: #104129;
+  --lime: #bfdd70;
+  --lime-soft: #b6d967;
+  --ink: #242224;
+  --page-tint: #f7faf1;
+  display: block;
+  margin: 0;
+  padding: 72px 0 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+}
+
+.agrigate-app-page,
+.agrigate-app-page *,
+.agrigate-app-page *::before,
+.agrigate-app-page *::after {
+  box-sizing: border-box;
+}
+
+.agrigate-app-page button,
+.agrigate-app-page a {
+  font: inherit;
+}
+
+.agrigate-app-page img {
+  max-width: none;
+  height: auto;
+}
+
+.agrigate-app-page sup {
+  line-height: inherit;
+  vertical-align: super;
+}
+
+.agrigate-app-page :focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+.agrigate-app-page .app-landing {
+  min-height: 100vh;
+  overflow: hidden;
+  background: #fff;
+}
+
+.agrigate-app-page .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.agrigate-app-page #app-title {
+  scroll-margin-top: 88px;
+}
+
+@media (min-width: 768px) {
+  .agrigate-app-page {
+    padding-top: 79px;
+  }
+
+  .agrigate-app-page #app-title {
+    scroll-margin-top: 95px;
+  }
+}

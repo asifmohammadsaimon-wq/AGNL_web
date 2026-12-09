@@ -1,0 +1,148 @@
+.agrigate-app-page .download-cta {
+  position: relative;
+  height: 384px;
+  background: #fff url("/images/agrigate-app/cta/background.png?v=3") center bottom / cover no-repeat;
+}
+
+.agrigate-app-page .cta-copy {
+  position: relative;
+  z-index: 2;
+  width: min(1250px, calc(100% - 96px));
+  margin: 0 auto;
+  padding-top: 72px;
+}
+
+.agrigate-app-page .cta-copy h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 60px;
+}
+
+.agrigate-app-page .download-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 228px;
+  height: 50px;
+  margin-top: 39px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 8px;
+  background: rgba(80, 110, 45, 0.45);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.agrigate-app-page .cta-download {
+  position: relative;
+  display: inline-block;
+}
+
+.agrigate-app-page .cta-download-options {
+  position: absolute;
+  z-index: 4;
+  top: calc(100% + 12px);
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 342px;
+  height: 72px;
+  gap: 4px;
+  padding: 0 8px;
+  border-radius: 40px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -8px) scale(0.96);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.agrigate-app-page .cta-download:hover .cta-download-options,
+.agrigate-app-page .cta-download:focus-within .cta-download-options {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.agrigate-app-page .cta-download-options a {
+  display: block;
+}
+
+.agrigate-app-page .cta-download-options a img {
+  display: block;
+  width: 128px;
+  height: auto;
+}
+
+.agrigate-app-page .cta-download-sphere {
+  width: 68px;
+  height: 68px;
+  margin: 0 -1px;
+}
+
+.agrigate-app-page .cta-phones {
+  position: absolute;
+  z-index: 1;
+  right: 112px;
+  bottom: 0;
+  width: 662px;
+  height: auto;
+}
+
+@media (max-width: 1024px) {
+  .agrigate-app-page .download-cta {
+    height: auto;
+    padding-top: 96px;
+  }
+
+  .agrigate-app-page .cta-copy {
+    width: calc(100% - 48px);
+    padding-top: 0;
+    text-align: center;
+  }
+
+  .agrigate-app-page .cta-copy h2 {
+    font-size: 32px;
+    line-height: 1.4;
+  }
+
+  .agrigate-app-page .download-button {
+    margin-top: 28px;
+    max-width: 100%;
+  }
+
+  .agrigate-app-page .cta-phones {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    display: block;
+    width: min(580px, calc(100% - 32px));
+    margin: 32px auto 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .agrigate-app-page .download-cta {
+    padding-top: 72px;
+  }
+
+  .agrigate-app-page .cta-copy {
+    width: calc(100% - 40px);
+  }
+
+  .agrigate-app-page .cta-copy h2 {
+    font-size: clamp(26px, 5.8vw, 32px);
+  }
+
+  .agrigate-app-page .cta-phones {
+    width: min(500px, 100%);
+    margin-top: 28px;
+  }
+}

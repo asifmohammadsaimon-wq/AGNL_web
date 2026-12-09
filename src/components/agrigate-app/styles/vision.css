@@ -1,0 +1,251 @@
+.agrigate-app-page .vision-button {
+  display: block;
+  width: 231px;
+  height: 42px;
+  margin: 0 auto;
+  border: 0;
+  border-radius: 21px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(30, 30, 30, 0.1);
+  color: #696568;
+  cursor: pointer;
+  font-size: 14px;
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.agrigate-app-page .vision-button:hover {
+  box-shadow: 0 6px 16px rgba(30, 30, 30, 0.15);
+  transform: translateY(-1px);
+}
+
+.agrigate-app-page .vision-copy {
+  margin: 10px auto 0;
+  color: #6c6c6c;
+  font-size: 14px;
+  text-align: center;
+}
+
+.agrigate-app-page .vision-section {
+  position: relative;
+  padding: 0 0 264px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.agrigate-app-page .vision-figures {
+  position: relative;
+  width: min(1250px, 100vw);
+  height: 620px;
+  margin: 100px auto 0;
+  overflow-y: clip;
+}
+
+.agrigate-app-page .vision-figures::after {
+  content: "";
+  position: absolute;
+  z-index: 6;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  height: 40px;
+  transform: translateX(-50%);
+  background: linear-gradient(#ebebeb, #fff);
+  pointer-events: none;
+}
+
+.agrigate-app-page .vision-figure {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--fl);
+  width: var(--fw);
+  outline: none;
+}
+
+.agrigate-app-page .vision-figure::after {
+  position: absolute;
+  z-index: 5;
+  top: 30px;
+  left: var(--cl, 100%);
+  width: 190px;
+  color: #575757;
+  content: "";
+  font-size: 16px;
+  line-height: 1.35;
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+  pointer-events: none;
+}
+
+.agrigate-app-page .vision-figure:hover::after,
+.agrigate-app-page .vision-figure:focus-within::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.agrigate-app-page .vision-figure:hover .vision-person,
+.agrigate-app-page .vision-figure:focus-within .vision-person {
+  transform: translateY(-35px);
+}
+
+.agrigate-app-page .figure-one::after {
+  --cl: -95px;
+  content: "To eliminate middlemen and ensure fair value for producers";
+}
+
+.agrigate-app-page .figure-two::after {
+  --cl: 135px;
+  content: "To bridge the information gap between rural farmers and the corporate market";
+}
+
+.agrigate-app-page .figure-three::after {
+  --cl: -10px;
+  content: "To digitalize agriculture with smart tools to save time and reduce costs";
+}
+
+.agrigate-app-page .figure-four::after {
+  --cl: -80px;
+  content: "Empower the agri-community with real-time, reliable, and actionable information";
+}
+
+.agrigate-app-page .vision-person {
+  position: absolute;
+  z-index: 2;
+  top: var(--pt, 0);
+  left: 0;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  pointer-events: none;
+  transition: transform 0.35s ease;
+  transform-origin: center bottom;
+}
+
+.agrigate-app-page .figure-one {
+  --fl: 110px;
+  --fw: 242px;
+  --pt: 10px;
+}
+
+.agrigate-app-page .figure-two {
+  --fl: 400px;
+  --fw: 220px;
+  --pt: 30px;
+}
+
+.agrigate-app-page .figure-three {
+  --fl: 636px;
+  --fw: 322.3px;
+  --pt: 17px;
+}
+
+.agrigate-app-page .figure-four {
+  --fl: 966px;
+  --fw: 220px;
+  --pt: 30px;
+}
+
+@media (max-width: 1024px) {
+  .agrigate-app-page .vision-section {
+    padding-bottom: 96px;
+  }
+
+  .agrigate-app-page .vision-copy {
+    padding: 0 20px;
+  }
+
+  .agrigate-app-page .vision-figures {
+    width: 100%;
+    height: 49.6vw;
+    margin-top: 64px;
+  }
+
+  .agrigate-app-page .figure-one {
+    --fl: 8.8%;
+    --fw: 19.36%;
+    --pt: 0.8vw;
+  }
+
+  .agrigate-app-page .figure-two {
+    --fl: 32%;
+    --fw: 17.6%;
+    --pt: 2.4vw;
+  }
+
+  .agrigate-app-page .figure-three {
+    --fl: 50.88%;
+    --fw: 25.784%;
+    --pt: 1.36vw;
+  }
+
+  .agrigate-app-page .figure-four {
+    --fl: 77.28%;
+    --fw: 17.6%;
+    --pt: 2.4vw;
+  }
+
+  .agrigate-app-page .vision-figure::after {
+    left: 0;
+    width: min(190px, 100%);
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 767px), (max-width: 1024px) and (hover: none) {
+  .agrigate-app-page .vision-section {
+    padding-bottom: 64px;
+  }
+
+  .agrigate-app-page .vision-figures {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    width: min(640px, calc(100% - 32px));
+    height: auto;
+    gap: 32px 16px;
+    margin-top: 40px;
+    overflow: visible;
+  }
+
+  .agrigate-app-page .vision-figures::after {
+    display: none;
+  }
+
+  .agrigate-app-page .vision-figure {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    width: auto;
+    min-width: 0;
+    padding: 0 8px;
+  }
+
+  .agrigate-app-page .vision-person {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: auto;
+    max-width: 100%;
+    max-height: 240px;
+  }
+
+  .agrigate-app-page .vision-figure::after {
+    position: static;
+    display: block;
+    width: 100%;
+    max-width: 210px;
+    min-height: 96px;
+    margin-top: 16px;
+    text-align: center;
+    opacity: 1;
+    transform: none;
+  }
+}

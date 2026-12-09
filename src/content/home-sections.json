@@ -1,0 +1,22 @@
+{
+  "poultryMonitoring": {
+    "badge": "IoT-based Smart Farm",
+    "title": "Real-Time Poultry Monitoring System",
+    "description": "Track farm conditions, receive instant alerts, and improve poultry health with automated IoT technology and intelligent monitoring tools.",
+    "image": "https://agrigate-app-public.s3.ap-south-1.amazonaws.com/0fe79c09134a58965b7ddcff04f4f485928af08a.mp4",
+    "poster": "/figma/iot-section.png",
+    "imageAlt": "Agrigate IoT control unit displaying real-time poultry farm data",
+    "href": "/solutions/smart-farming/poultry-farming"
+  },
+  "hatchery": {
+    "badge": "Breeder & Hatchery Division",
+    "title": "Agrigate Farms Limited",
+    "cardTitle": "Reliable Chick Supply Delivered with Care",
+    "cardDescription": "With large-scale breeder capacity and advanced hatchery operations, we provide dependable solutions for growing poultry businesses.",
+    "buttonLabel": "Learn More",
+    "image": "/figma/hatchery-card-bg.png",
+    "inHandChickenImage":"/figma/hatchery-bird-in-hand.png",
+    "imageAlt": "Agrigate Farms hatchery facility surrounded by green fields",
+    "href": "/agrigate-farms-limited"
+  }
+}

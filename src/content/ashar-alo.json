@@ -1,0 +1,131 @@
+{
+  "hero": {
+    "title": "Where Vision Meets Execution",
+    "breadcrumb": [
+      { "label": "Home", "href": "/" },
+      { "label": "Projects", "href": "/projects" },
+      { "label": "Ashar Alo Poultry Farming" }
+    ],
+    "bgColor": "#E2ECBF"
+  },
+  "intro": {
+    "title": "Ashar Alo Poultry Farming",
+    "subtitle": "What is Ashar Alo BF?",
+    "description": "Ashar Alo Poultry Farming is a support model where farmers can raise poultry without worrying about money or selling the chickens. Agrigate stands beside the farmer by providing chicks, feed, medicine, and expert guidance, while the farmer takes care of the chickens in their own shed. Agrigate also takes full responsibility for selling the poultry in the market. It's built for farmers who want to work hard and earn steadily—without the stress of investment, price fluctuation, or market risk.",
+    "image": "/projects/ashar-alo/farmer-portrait.png",
+    "imageAlt": "Poultry farmer holding a broiler chicken"
+  },
+  "features": [
+    {
+      "icon": "/projects/ashar-alo/icon-risk-free.png",
+      "title": "Risk-Free Farming",
+      "description": "Farmers can raise broiler poultry without any financial investment or loan pressure."
+    },
+    {
+      "icon": "/projects/ashar-alo/icon-provides.png",
+      "title": "Agrigate Provides Everything",
+      "description": "Chicks, feed, medicine and expert guidance are fully managed by Agrigate."
+    },
+    {
+      "icon": "/projects/ashar-alo/icon-care.png",
+      "title": "Farmer Focuses on Care",
+      "description": "Farmers use their own shed and effort to raise healthy chickens."
+    },
+    {
+      "icon": "/projects/ashar-alo/icon-income.png",
+      "title": "Stable & Stress-Free Income",
+      "description": "Farmers earn benefit without worrying about market price or losses."
+    }
+  ],
+  "supportModel": {
+    "title": "Broiler Farming Support Model",
+    "subtitle": "How Ashar Alo Broiler Farming Works",
+    "diagram": "/projects/ashar-alo/farm-model-08.png",
+    "diagramAlt": "Circular flow: Farmer Profit, Market Sale, Feed & Medicine, Chicks Delivered",
+    "frames": [
+      "/projects/ashar-alo/farm-model-01.png",
+      "/projects/ashar-alo/farm-model-02.png",
+      "/projects/ashar-alo/farm-model-03.png",
+      "/projects/ashar-alo/farm-model-04.png",
+      "/projects/ashar-alo/farm-model-05.png",
+      "/projects/ashar-alo/farm-model-06.png",
+      "/projects/ashar-alo/farm-model-07.png",
+      "/projects/ashar-alo/farm-model-08.png"
+    ]
+  },
+  "benefits": {
+    "title": "Farmer Benefits",
+    "subtitle": "How Do Farmers Benefit from this",
+    "graphic": "/projects/ashar-alo/benefits-graphic.png",
+    "graphicAlt": "Integrated broiler farming support puzzle illustration",
+    "items": [
+      {
+        "icon": "/projects/ashar-alo/benefit-inputs.png",
+        "title": "Inputs Provided (Feed & Medicine)",
+        "description": "Agrigate supplies all required feed and medicine throughout the farming cycle, so farmers do not need to purchase or manage inputs from the market."
+      },
+      {
+        "icon": "/projects/ashar-alo/benefit-chicks.png",
+        "title": "Chicks Supplied by Agrigate",
+        "description": "Farmers receive day-old chicks directly from Agrigate, removing the need to source chicks or worry about quality and availability."
+      },
+      {
+        "icon": "/projects/ashar-alo/benefit-market.png",
+        "title": "Market Linkage Managed by Agrigate",
+        "description": "Agrigate takes responsibility for selling the chickens in the retail market, freeing farmers from buyer search, pricing negotiations, and market risks."
+      },
+      {
+        "icon": "/projects/ashar-alo/benefit-shed.png",
+        "title": "Farmer's Role: Shed & Care",
+        "description": "Farmers only need to have a suitable poultry shed and provide proper care, allowing them to focus on production while Agrigate handles costs and sales."
+      }
+    ]
+  },
+  "testimonials": {
+    "title": "Testimonials",
+    "items": [
+      {
+        "image": "/projects/ashar-alo/testimonial-1.png",
+        "alt": "Poultry farmer testimonial 01",
+        "videoUrl": "https://www.facebook.com/reel/1592926148966606"
+      },
+      {
+        "image": "/projects/ashar-alo/testimonial-2.png",
+        "alt": "Poultry farmer testimonial 02",
+        "videoUrl": "https://www.facebook.com/reel/1513569887180701"
+      },
+      {
+        "image": "/projects/ashar-alo/testimonial-3.png",
+        "alt": "Poultry farmer testimonial 03",
+        "videoUrl": "https://www.facebook.com/reel/1810063563775255"
+      },
+      {
+        "image": "/projects/ashar-alo/testimonial-4.png",
+        "alt": "Poultry farmer testimonial 04",
+        "videoUrl": "https://www.facebook.com/reel/2194677081471442"
+      }
+    ]
+  },
+  "stats": [
+    {
+      "icon": "/projects/ashar-alo/stat-chicken.png",
+      "value": "350k+",
+      "label": "Chicken Supplied Weekly"
+    },
+    {
+      "icon": "/projects/ashar-alo/stat-branches.png",
+      "value": "6+",
+      "label": "Operational Branches"
+    },
+    {
+      "icon": "/projects/ashar-alo/stat-employees.png",
+      "value": "100+",
+      "label": "Total Employees"
+    },
+    {
+      "icon": "/projects/ashar-alo/stat-monitoring.png",
+      "value": "24/7",
+      "label": "Health Monitoring"
+    }
+  ]
+}

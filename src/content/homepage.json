@@ -1,0 +1,65 @@
+{
+  "hero": {
+    "title": "Bringing Markets to Farmers' Doorsteps",
+    "description": "Agrigate empowers livestock farmers with reliable information, expert support, and innovative agricultural solutions to make better decisions and achieve long-term growth.",
+    "ctaLabel": "Get to Know Us",
+    "ctaHref": "/about",
+    "backgroundVideo": "/figma/hero-bg.mp4",
+    "bottomLeftImage": "/figma/map-image.png"
+  },
+  "networkModel": {
+    "badge": "Agrigate Network Model",
+    "title": "Connecting Farmers For Growth And Success",
+    "description": "We bring together farmers, agri-input providers, buyers, and support partners into one connected system. Everyone plays a role in helping farmers succeed."
+  },
+  "technology": {
+    "badge": "Solution for farmers",
+    "title": "Technology That Supports Every Farmer",
+    "description": "From real-time market prices to AI-powered farm monitoring, Agrigate helps farmers make faster, smarter, and more profitable decisions.",
+    "appCard": {
+      "image": "/figma/phone-bg.png",
+      "phoneImage": "/figma/app-phone-full.svg",
+      "textImage": "/figma/One_Solution_for_All_Problems.svg",
+      "alt": "Agrigate mobile app showing market prices, weather, and farmer tools",
+      "href": "/app",
+      "hoverDuration": 0.7
+    },
+    "farmCard": {
+      "image": "/figma/smart-farm-default.png",
+      "textImage": "/figma/Your Farm-Connected-in-One-Touch.svg",
+      "menImage": "/figma/smart-farm-men.svg",
+      "healthImage": "/figma/health.svg",
+      "humidityImage": "/figma/humadity.svg",
+      "networkImage": "/figma/network.svg",
+      "waterImage": "/figma/water.svg",
+      "notificationImage": "/figma/notifi.svg",
+      "alt": "Smart poultry facility with connected farm monitoring",
+      "href": "/solutions/smart-farming/poultry-farming",
+      "hoverDuration": 2.08
+    }
+  },
+  "testimonials": {
+    "badge": "Testimonial",
+    "title": "Trusted by Farmers Across Bangladesh",
+    "thumb": "/figma/testimonial-thumb.png"
+  },
+  "partners": {
+    "badge": "Our Partners",
+    "title": "Building Agriculture Together",
+    "items": [
+      { "src": "/partners/shanta-life.png", "alt": "Shanta Life" },
+      { "src": "/partners/guardian.png", "alt": "Guardian" },
+      { "src": "/partners/astha.png", "alt": "Astha" },
+      { "src": "/partners/pihr.png", "alt": "PiHR" },
+      { "src": "/partners/renata.png", "alt": "RENATA PLC" },
+      { "src": "/partners/incepta.png", "alt": "incepta" },
+      { "src": "/partners/square.png", "alt": "SQUARE" },
+      { "src": "/partners/aci.png", "alt": "ACI" },
+      { "src": "/partners/skf.png", "alt": "SK+F" },
+      { "src": "/partners/southeast-bank.png", "alt": "Southeast Bank Ltd." },
+      { "src": "/partners/gentry-pharmaceuticals.png", "alt": "Gentry Pharmaceuticals Limited" },
+      { "src": "/partners/healthcare.png", "alt": "Healthcare" },
+      { "src": "/partners/sigma-pharmaceuticals.png", "alt": "SIGMA PHARMACEUTICALS" }
+    ]
+  }
+}

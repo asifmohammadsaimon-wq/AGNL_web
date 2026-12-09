@@ -1,0 +1,451 @@
+.agrigate-app-page .features-section {
+  padding: 0;
+  background: #fff;
+}
+
+.agrigate-app-page .features-button {
+  display: block;
+  width: 235px;
+  height: 42px;
+  margin: 0 auto 55px;
+  border: 0;
+  border-radius: 21px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(30, 30, 30, 0.1);
+  color: #696568;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.agrigate-app-page .feature-grid {
+  display: grid;
+  grid-template-columns: 506fr 185fr 506fr;
+  gap: 42px 24px;
+  width: min(1245px, calc(100% - 96px));
+  margin: 0 auto;
+}
+
+.agrigate-app-page .feature-card {
+  position: relative;
+  height: 540px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 40px;
+  padding: 40px 28px 28px;
+  background-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  transition:
+    transform 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+.agrigate-app-page .feature-card:hover,
+.agrigate-app-page .feature-card:focus-within {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+}
+
+.agrigate-app-page .feature-card h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.agrigate-app-page .feature-card p {
+  max-width: 660px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 30px;
+}
+
+.agrigate-app-page .phone-frame {
+  position: absolute;
+  overflow: hidden;
+  background: #111;
+  border: 5px solid #1c1c1c;
+  box-shadow: 0 0 0 1px #8a8a8a;
+}
+
+.agrigate-app-page .phone-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.agrigate-app-page .phone-frame::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 8px;
+  left: 50%;
+  width: 120px;
+  height: 29px;
+  border-radius: 15px;
+  background: #111;
+  transform: translateX(-50%);
+}
+
+.agrigate-app-page .feature-marketplace,
+.agrigate-app-page .feature-prices {
+  background: #dff2b4;
+}
+
+.agrigate-app-page .feature-marketplace {
+  grid-column: 1 / 3;
+}
+
+.agrigate-app-page .feature-marketplace .phone-frame {
+  top: 198px;
+  left: 50%;
+  width: 358px;
+  border-bottom: 0;
+  border-radius: 40px 40px 0 0;
+  transform: translateX(-50%);
+}
+
+.agrigate-app-page .feature-community {
+  grid-column: 3;
+  padding: 0;
+  background: #fff;
+}
+
+.agrigate-app-page .feature-handset-frame {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 300px;
+  height: 350px;
+  overflow: hidden;
+  border: 7px solid #1c1c1c;
+  border-top: 0;
+  border-radius: 0 0 46px 46px;
+  background: #fff;
+  box-shadow:
+    0 0 0 2px #d8d8dc,
+    0 0 0 3px #8a8a8a,
+    0 12px 24px rgba(0, 0, 0, 0.08);
+  transform: translateX(-50%);
+}
+
+.agrigate-app-page .feature-handset-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: bottom center;
+  transform-origin: bottom center;
+  transition: transform 0.35s ease;
+}
+
+.agrigate-app-page .feature-community:hover .feature-handset-frame img {
+  transform: scale(1.025);
+}
+
+.agrigate-app-page .feature-community-copy {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  min-height: 150px;
+  padding: 20px 28px 28px;
+  background: #fff;
+}
+
+.agrigate-app-page .feature-community-copy h3 {
+  margin-bottom: 8px;
+}
+
+.agrigate-app-page .feature-community-copy p {
+  line-height: 30px;
+}
+
+.agrigate-app-page .feature-weather {
+  grid-column: 1;
+  background: #fff;
+}
+
+.agrigate-app-page .weather-panel {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 340px;
+  padding: 28px 30px;
+  background: #1a5b00;
+  color: #fff;
+  border-radius: 5%;
+}
+
+.agrigate-app-page .weather-panel .sun {
+  position: absolute;
+  top: 8px;
+  left: 30px;
+  width: 167px;
+  height: 167px;
+}
+
+.agrigate-app-page .weather-panel .weather-now {
+  position: absolute;
+  top: 20px;
+  left: 207px;
+  display: flex;
+  flex-direction: column;
+}
+
+.agrigate-app-page .weather-panel small {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+}
+
+.agrigate-app-page .weather-panel .temp {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 4px 0 14px;
+}
+
+.agrigate-app-page .weather-panel strong {
+  font-size: 60px;
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+.agrigate-app-page .weather-panel .feels {
+  font-size: 16px;
+}
+
+.agrigate-app-page .weather-panel footer {
+  position: absolute;
+  right: 30px;
+  bottom: 26px;
+  left: 30px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 17px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.agrigate-app-page .weather-panel footer small {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.agrigate-app-page .feature-prices {
+  grid-column: 2 / 4;
+  padding-left: 41px;
+}
+
+.agrigate-app-page .feature-prices > div {
+  max-width: 270px;
+  padding-top: 4px;
+}
+
+.agrigate-app-page .feature-prices .phone-frame {
+  top: auto;
+  bottom: 80px;
+  right: 175px;
+  width: 180px;
+  height: 390px;
+  border: 0;
+  border-radius: 30px;
+  box-shadow: none;
+  z-index: 2;
+}
+
+.agrigate-app-page .feature-prices .phone-frame::before {
+  width: 58px;
+  height: 15px;
+  top: 7px;
+}
+
+.agrigate-app-page .alo-banner {
+  grid-column: 1 / -1;
+  display: block;
+  width: 101.5%;
+  max-width: none;
+  height: auto;
+  margin: -0.96% 0 -2.9% -0.96%;
+  pointer-events: none;
+}
+
+.agrigate-app-page .handset {
+  position: absolute;
+  right: 290px;
+  bottom: -8px;
+  height: 560px;
+  width: auto;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.agrigate-app-page .handset img {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: none;
+}
+
+@media (max-width: 1024px) {
+  .agrigate-app-page .features-button {
+    margin-bottom: 36px;
+  }
+
+  .agrigate-app-page .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: calc(100% - 48px);
+    gap: 24px;
+  }
+
+  .agrigate-app-page .feature-card {
+    height: auto;
+    min-height: 540px;
+    padding: 28px 24px;
+  }
+
+  .agrigate-app-page .feature-marketplace,
+  .agrigate-app-page .feature-community,
+  .agrigate-app-page .feature-weather,
+  .agrigate-app-page .feature-prices {
+    grid-column: auto;
+  }
+
+  .agrigate-app-page .feature-marketplace,
+  .agrigate-app-page .feature-weather {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .agrigate-app-page .feature-marketplace {
+    gap: 28px;
+  }
+
+  .agrigate-app-page .feature-marketplace .phone-frame {
+    position: relative;
+    top: auto;
+    left: auto;
+    flex-shrink: 0;
+    width: min(300px, 100%);
+    height: 340px;
+    margin: auto auto -28px;
+    transform: none;
+  }
+
+  .agrigate-app-page .feature-community {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+  }
+
+  .agrigate-app-page .feature-handset-frame {
+    position: relative;
+    top: auto;
+    left: auto;
+    flex-shrink: 0;
+    width: min(300px, calc(100% - 48px));
+    margin: 0 auto;
+    transform: none;
+  }
+
+  .agrigate-app-page .feature-community-copy {
+    position: relative;
+    inset: auto;
+    min-height: 0;
+    margin-top: auto;
+    padding: 24px;
+  }
+
+  .agrigate-app-page .weather-panel {
+    position: relative;
+    inset: auto;
+    flex: 1;
+    height: auto;
+    min-height: 300px;
+    margin: 28px -24px -28px;
+    padding: 24px 20px;
+  }
+
+  .agrigate-app-page .weather-panel .sun {
+    top: 20px;
+    left: 12px;
+    width: 40%;
+    max-width: 140px;
+    height: auto;
+  }
+
+  .agrigate-app-page .weather-panel .weather-now {
+    top: 28px;
+    right: 16px;
+    left: 50%;
+  }
+
+  .agrigate-app-page .weather-panel .temp {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .agrigate-app-page .weather-panel strong {
+    font-size: 48px;
+  }
+
+  .agrigate-app-page .weather-panel .feels {
+    font-size: 14px;
+  }
+
+  .agrigate-app-page .weather-panel footer {
+    right: 18px;
+    bottom: 24px;
+    left: 18px;
+    gap: 8px;
+    font-size: 15px;
+  }
+
+  .agrigate-app-page .weather-panel footer > span {
+    min-width: 0;
+  }
+
+  .agrigate-app-page .feature-prices {
+    min-height: 620px;
+    padding-bottom: 390px;
+  }
+
+  .agrigate-app-page .feature-prices > div {
+    max-width: none;
+    padding-top: 0;
+  }
+
+  .agrigate-app-page .feature-prices .phone-frame {
+    right: calc(50% - 125px);
+    bottom: 32px;
+    width: 150px;
+    height: 325px;
+    border-radius: 24px;
+  }
+
+  .agrigate-app-page .feature-prices .handset {
+    right: calc(50% - 110px);
+    bottom: -8px;
+    height: 350px;
+    max-width: none;
+    padding: 0;
+  }
+
+  .agrigate-app-page .alo-banner {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .agrigate-app-page .feature-grid {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(620px, calc(100% - 32px));
+  }
+}

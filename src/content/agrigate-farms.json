@@ -1,0 +1,53 @@
+{
+  "hero": {
+    "title": "Agrigate Farms Limited",
+    "breadcrumb": [
+      { "label": "Home", "href": "/" },
+      { "label": "Agrigate Farms Limited" }
+    ],
+    "bgColor": "#BDDA74",
+    "image": "/projects/agrigate-farms/hero-chick-hand.png",
+    "imageAlt": "Hand holding a day-old chick"
+  },
+  "intro": {
+    "title": "Breeder & Hatchery Division: Powering Poultry Growth",
+    "description": "At the heart of every successful poultry operation is a strong beginning. Our Breeder & Hatchery Division is dedicated to ensuring quality, consistency, and reliability throughout the early stages of poultry production. By combining expert breeding practices, modern hatchery operations, and rigorous quality standards, we help create the foundation for healthier flocks and better farm performance.",
+    "image": "/projects/agrigate-farms/intro-chicks.png",
+    "imageAlt": "Day-old chicks in a modern hatchery facility"
+  },
+  "capacity": {
+    "title": "Our Capacity & Capabilities",
+    "description": "By combining operational excellence with industry-leading standards, we create a strong foundation for poultry production, ensuring dependable results and sustainable growth",
+    "image": "/projects/agrigate-farms/capacity-collage-new.png",
+    "imageAlt": "Hatchery facility operations collage",
+    "items": [
+      { "number": "01", "label": "Broiler Parent Birds", "value": "200,000" },
+      { "number": "02", "label": "Modern Hatchery Units", "value": "2" },
+      { "number": "03", "label": "Location", "value": "Bogura" },
+      { "number": "04", "label": "Day-Old Chicks", "value": "Premium" }
+    ]
+  },
+  "valueChain": {
+    "title": "Integrated Poultry Value Chain",
+    "description": "A fully connected production system that ensures quality, consistency, and efficiency at every stage—from breeder operations and hatching to contract farming and market delivery.",
+    "image": "/projects/agrigate-farms/value-chain.png",
+    "imageAlt": "Integrated poultry value chain from parent stock to live bird sales"
+  },
+  "benefits": {
+    "title": "Key Benefits",
+    "checkIcon": "/projects/agrigate-farms/check-icon.png",
+    "items": [
+      "200,000 Parent Bird Capacity",
+      "High Biosecurity Standards",
+      "Advanced Hatchery Technology & Reliable DOC Supply.",
+      "Supports Agrigate Contract Farming"
+    ]
+  },
+  "cta": {
+    "title": "Have Questions About Our Breeder & Hatchery Division?",
+    "description": "We're here to provide the information and support you need. Reach out to our experts today.",
+    "buttonLabel": "Contact Us",
+    "buttonHref": "/contact",
+    "backgroundImage": "/projects/agrigate-farms/cta-bg-new.png"
+  }
+}

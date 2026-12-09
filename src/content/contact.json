@@ -1,0 +1,83 @@
+{
+  "hero": {
+    "title": "Contact Us",
+    "breadcrumb": [
+      { "label": "Home", "href": "/" },
+      { "label": "Contact Us" }
+    ],
+    "bgColor": "#BDDA74"
+  },
+  "info": {
+    "heading": "Hi!! We are always here to help you",
+    "items": [
+      {
+        "label": "Hotline",
+        "value": "+880 1324741620",
+        "href": "tel:+8801324741620",
+        "icon": "phone"
+      },
+      {
+        "label": "Email Us",
+        "value": "info@agrigate.asia",
+        "href": "mailto:info@agrigate.asia",
+        "icon": "mail"
+      },
+      {
+        "label": "Website",
+        "value": "www.agrigate.asia",
+        "href": "https://www.agrigate.asia",
+        "icon": "globe"
+      },
+      {
+        "label": "Office Address",
+        "value": "House 09, Road 14, Block K, Baridhara Diplomatic Zone, Dhaka-1212",
+        "icon": "map-pin"
+      }
+    ],
+    "hours": {
+      "visiting": {
+        "label": "Visiting Hours",
+        "value": "Sat-Thurs"
+      },
+      "calling": {
+        "label": "Calling Hours",
+        "value": "10am-6pm"
+      }
+    }
+  },
+  "form": {
+    "heading": "Reach out to us for any inquiry",
+    "fields": {
+      "fullName": {
+        "label": "Your Full Name",
+        "placeholder": "Enter your full name"
+      },
+      "email": {
+        "label": "Email Address",
+        "placeholder": "Enter your email address"
+      },
+      "subject": {
+        "label": "Subject",
+        "placeholder": "Enter your subject"
+      },
+      "message": {
+        "label": "Description",
+        "placeholder": "Write your message here"
+      }
+    },
+    "submitLabel": "Submit"
+  },
+  "map": {
+    "embedUrl": "https://maps.google.com/maps?q=Agrigate+Network+Limited,+House+09,+Road+14,+Block+K,+Baridhara+Diplomatic+Zone,+Dhaka-1212&z=16&output=embed",
+    "title": "Agrigate Network Limited office location",
+    "address": {
+      "title": "Address",
+      "company": "Agrigate Network Ltd.",
+      "lines": [
+        "House 09, Road 14, Block K,",
+        "Baridhara Diplomatic Zone,",
+        "Dhaka-1212"
+      ]
+    }
+  }
+}
