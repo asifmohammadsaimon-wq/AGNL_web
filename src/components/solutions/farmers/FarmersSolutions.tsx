@@ -2,12 +2,12 @@
 
 import { useRef } from "react";
 import Image from "next/image";
+import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
 import type { FarmersSolutionItem } from "@/lib/farmers";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 interface Props {
   title: string;
@@ -17,35 +17,36 @@ interface Props {
 export default function FarmersSolutions({ title, items }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
 
-  useGSAP(
-    () => {
-      gsap.fromTo(
-        ".farmers-solutions-heading > *",
-        { y: 30 },
-        {
-          y: 0,
-          duration: 0.7,
-          ease: "power2.out",
-          immediateRender: false,
-          scrollTrigger: { trigger: sectionRef.current, start: "top 85%", once: true },
-        }
-      );
-      gsap.fromTo(
-        ".farmers-solution-card",
-        { y: 30, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.5,
-          stagger: 0.08,
-          ease: "power2.out",
-          immediateRender: false,
-          scrollTrigger: { trigger: sectionRef.current, start: "top 80%", once: true },
-        }
-      );
-    },
-    { scope: sectionRef }
-  );
+  useGSAP(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      // Don't hide content that was already painted, e.g. on a restored scroll position.
+      const viewportHeight = document.documentElement.clientHeight;
+      const targets = Array.from(
+        section.querySelectorAll<HTMLElement>(".farmers-solutions-heading h2, .farmers-solution-card")
+      ).filter((element) => element.getBoundingClientRect().top >= viewportHeight);
+
+      for (const element of targets) {
+        gsap.fromTo(
+          element,
+          { y: 12, opacity: element.matches(".farmers-solution-card") ? 0 : 1 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.4,
+            ease: "power2.out",
+            clearProps: "transform,opacity",
+            scrollTrigger: { trigger: element, start: "top bottom", once: true },
+          }
+        );
+      }
+    });
+
+    return () => media.revert();
+  }, { scope: sectionRef, dependencies: [items], revertOnUpdate: true });
 
   return (
     <section ref={sectionRef} className="pt-6 md:pt-8 pb-16 md:pb-24 bg-[#F8FBF1]">
@@ -60,7 +61,7 @@ export default function FarmersSolutions({ title, items }: Props) {
           {items.map((item) => (
             <div
               key={item.title}
-              className="farmers-solution-card farmers-glass-card rounded-[20px] px-5 py-5 flex items-center gap-5"
+              className="farmers-solution-card farmers-solutions-static-card farmers-glass-card rounded-[20px] px-5 py-5 flex items-center gap-5"
             >
               <div className="flex-shrink-0 w-[52px] h-[52px] md:w-[58px] md:h-[58px] flex items-center justify-center">
                 <Image

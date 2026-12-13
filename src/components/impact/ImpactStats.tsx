@@ -1,45 +1,51 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, type CSSProperties, type ReactNode } from "react";
 import Image from "next/image";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import type { ImpactContent, ImpactStatItem } from "@/lib/impact";
+import styles from "./ImpactStats.module.css";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-type Props = ImpactContent["stats"];
+// Coordinates on the reference's 1248 × 1578 desktop canvas; small screens use named grid areas.
+function placement(area: string, x: number, y: number, w: number, h: number): CSSProperties {
+  return {
+    gridArea: area,
+    "--left": `${x / 1248 * 100}%`,
+    "--top": `${y / 1578 * 100}%`,
+    "--width": `${w / 1248 * 100}%`,
+    "--height": `${h / 1578 * 100}%`,
+  } as CSSProperties;
+}
 
-const CARD =
-  "impact-stat-card flex h-full w-full flex-col justify-center rounded-[32px] md:rounded-[48px] bg-white shadow-[0_8px_32px_rgba(26,62,41,0.06)]";
-const VALUE =
-  "font-semibold text-[#3D7A36] leading-none";
-const LABEL =
-  "font-light text-[#3D7A36] leading-[1.3] whitespace-pre-line";
+const cards: Record<ImpactStatItem["id"], CSSProperties> = {
+  districts: placement("districts", 0, 2, 343, 409),
+  branches: placement("branches", 383, 2, 896, 175),
+  employees: placement("employees", 2, 475, 341, 355),
+  farmers: placement("farmers", 383, 314, 342, 415),
+  eggs: placement("eggs", 0, 902, 490, 189),
+  chickens: placement("chickens", 596, 866, 652, 235),
+  fish: placement("fish", 459, 1186, 583, 345),
+};
 
-function byId(items: ImpactStatItem[], id: string) {
-  return items.find((item) => item.id === id)!;
+function StatCard({ item, children }: { item: ImpactStatItem; children?: ReactNode }) {
+  return (
+    <div className={`impact-stat-card ${styles.card}`} data-stat={item.id} style={cards[item.id]}>
+      {children}
+      <p className={styles.value}>{item.value}</p>
+      <p className={styles.label}>{item.label}</p>
+    </div>
+  );
 }
 
 export default function ImpactStats({
-  chickenPortrait,
-  chickenPortraitAlt,
-  fishPortrait,
-  fishPortraitAlt,
-  chickenIcon,
-  fishIcon,
-  locationIcon,
-  items,
-}: Props) {
+  chickenPortrait, chickenPortraitAlt, fishPortrait, fishPortraitAlt,
+  chickenIcon, fishIcon, lightFishIcon, locationIcon, items,
+}: ImpactContent["stats"]) {
   const sectionRef = useRef<HTMLElement>(null);
-  const districts = byId(items, "districts");
-  const branches = byId(items, "branches");
-  const employees = byId(items, "employees");
-  const farmers = byId(items, "farmers");
-  const eggs = byId(items, "eggs");
-  const chickens = byId(items, "chickens");
-  const fish = byId(items, "fish");
 
   useGSAP(
     () => {
@@ -65,185 +71,33 @@ export default function ImpactStats({
   );
 
   return (
-    <section ref={sectionRef} className="bg-[#F9FAF5] py-10 md:py-14">
+    <section ref={sectionRef} aria-label="Impact at a glance" className="pt-10 lg:pt-20">
       <div className="page-shell">
-        <div className="relative hidden aspect-[1248/1578] overflow-visible lg:block">
-          <div className={`${CARD} absolute items-center p-5 text-center`} style={box(0, 2, 343, 409)}>
-            <Image
-              src={locationIcon}
-              alt=""
-              width={96}
-              height={96}
-              className="mb-1 h-[90px] w-[90px] object-contain xl:h-[120px] xl:w-[120px]"
-            />
-            <p className={`${VALUE} text-[56px] xl:text-[90px]`}>{districts.value}</p>
-            <p className={`${LABEL} mt-1 text-2xl xl:text-[40px]`}>{districts.label}</p>
+        <div className={styles.board}>
+          {items.map((item) => (
+            <StatCard key={item.id} item={item}>
+              {item.id === "districts" && (
+                <Image src={locationIcon} alt="" width={166} height={166} className={styles.pin} />
+              )}
+              {item.id === "chickens" && (
+                <Image src={chickenIcon} alt="" width={162} height={182} className={styles.henIcon} />
+              )}
+            </StatCard>
+          ))}
+          <div className={`impact-stats-photo ${styles.portrait}`} style={placement("poultry", 743, 131, 500, 674)}>
+            <Image src={chickenPortrait} alt={chickenPortraitAlt} width={1028} height={1385}
+              sizes="(min-width: 1024px) 35vw, 280px" className="h-full w-full object-contain object-bottom" />
           </div>
-
-          <div
-            className={`${CARD} absolute flex-row items-center gap-6 px-10 py-5`}
-            style={box(383, 2, 896, 175)}
-          >
-            <p className={`${VALUE} shrink-0 text-[56px] xl:text-[90px]`}>{branches.value}</p>
-            <p className={`${LABEL} text-left text-2xl xl:text-[40px]`}>{branches.label}</p>
+          <div className={`impact-stats-photo ${styles.portrait}`} style={placement("angler", 9, 1059, 450, 519)}>
+            <Image src={fishPortrait} alt={fishPortraitAlt} width={450} height={519}
+              sizes="(min-width: 1024px) 32vw, 280px" className="h-full w-full object-contain object-bottom" />
           </div>
-
-          <div className={`${CARD} absolute items-center p-5 text-center`} style={box(2, 475, 341, 355)}>
-            <p className={`${VALUE} text-[56px] xl:text-[90px]`}>{employees.value}</p>
-            <p className={`${LABEL} mt-3 text-2xl xl:text-[40px]`}>{employees.label}</p>
-          </div>
-
-          <div className={`${CARD} absolute items-center p-5 text-center`} style={box(383, 314, 342, 415)}>
-            <p className={`${VALUE} text-[56px] xl:text-[90px]`}>{farmers.value}</p>
-            <p className={`${LABEL} mt-3 text-2xl xl:text-[40px]`}>{farmers.label}</p>
-          </div>
-
-          <div
-            className="impact-stats-photo pointer-events-none absolute z-10"
-            style={box(743, 131, 500, 674)}
-          >
-            <Image
-              src={chickenPortrait}
-              alt={chickenPortraitAlt}
-              fill
-              className="object-contain object-bottom"
-              sizes="500px"
-            />
-          </div>
-
-          <div className={`${CARD} absolute items-center px-8 py-6`} style={box(0, 902, 490, 189)}>
-            <p className={`${VALUE} text-[56px] xl:text-[90px]`}>{eggs.value}</p>
-          </div>
-
-          <div
-            className="impact-stats-photo pointer-events-none absolute z-10"
-            style={box(449, 928, 162, 182)}
-          >
-            <Image src={chickenIcon} alt="" fill className="object-contain" sizes="162px" />
-          </div>
-
-          <div
-            className={`${CARD} absolute flex-row items-center gap-4 px-8 py-8`}
-            style={box(596, 866, 652, 235)}
-          >
-            <p className={`${VALUE} shrink-0 text-[56px] xl:text-[90px]`}>{chickens.value}</p>
-            <p className={`${LABEL} text-left text-2xl xl:text-[40px]`}>{chickens.label}</p>
-          </div>
-
-          <div
-            className="impact-stats-photo pointer-events-none absolute z-10"
-            style={box(9, 1059, 428, 580)}
-          >
-            <Image
-              src={fishPortrait}
-              alt={fishPortraitAlt}
-              fill
-              className="object-contain object-bottom"
-              sizes="428px"
-            />
-          </div>
-
-          <div className={`${CARD} absolute items-center p-5 text-center`} style={box(459, 1186, 583, 345)}>
-            <p className={`${VALUE} text-[56px] xl:text-[90px]`}>{fish.value}</p>
-            <p className={`${LABEL} mt-3 text-2xl xl:text-[40px]`}>{fish.label}</p>
-          </div>
-
-          <div
-            className="impact-stats-photo pointer-events-none absolute z-10"
-            style={box(1040, 1320, 280, 180)}
-          >
-            <Image src={fishIcon} alt="" fill className="object-contain object-right" sizes="280px" />
-          </div>
-        </div>
-
-        <div className="lg:hidden">
-          <div className="impact-stats-photo relative mx-auto mb-6 aspect-square w-[72%] max-w-[280px]">
-            <Image
-              src={chickenPortrait}
-              alt={chickenPortraitAlt}
-              fill
-              className="object-contain"
-              sizes="280px"
-            />
-          </div>
-
-          <div className="grid grid-cols-2 gap-3">
-            <div className={`${CARD} min-h-[140px] flex-row items-center gap-2 px-4 py-5`}>
-              <p className={`${VALUE} text-[32px]`}>{branches.value}</p>
-              <p className={`${LABEL} text-left text-xs`}>{branches.label}</p>
-            </div>
-            <div className={`${CARD} min-h-[140px] items-center px-3 py-5 text-center`}>
-              <Image
-                src={locationIcon}
-                alt=""
-                width={36}
-                height={36}
-                className="mb-1 h-9 w-9 object-contain"
-              />
-              <p className={`${VALUE} text-[32px]`}>{districts.value}</p>
-              <p className={`${LABEL} mt-1 text-xs`}>Active District</p>
-            </div>
-            <div className={`${CARD} min-h-[140px] items-center px-3 py-5 text-center`}>
-              <p className={`${VALUE} text-[32px]`}>{employees.value}</p>
-              <p className={`${LABEL} mt-2 text-xs`}>{employees.label}</p>
-            </div>
-            <div className={`${CARD} min-h-[140px] items-center px-3 py-5 text-center`}>
-              <p className={`${VALUE} text-[32px]`}>{farmers.value}</p>
-              <p className={`${LABEL} mt-2 text-xs`}>Registered Farmers & growing Everyday</p>
-            </div>
-          </div>
-
-          <div className={`${CARD} relative mt-3 min-h-[150px] flex-row items-center justify-between px-5 py-6`}>
-            <div>
-              <p className={`${VALUE} text-[40px] sm:text-[48px]`}>
-                {eggs.value}{" "}
-                <span className="ml-2">{chickens.value}</span>
-              </p>
-              <p className={`${LABEL} mt-2 text-sm`}>Chicken Supplied Every Week</p>
-            </div>
-            <Image
-              src={chickenIcon}
-              alt=""
-              width={88}
-              height={88}
-              className="h-[72px] w-[72px] object-contain"
-            />
-          </div>
-
-          <div className="impact-stats-photo relative mx-auto mt-8 aspect-square w-[72%] max-w-[280px]">
-            <Image
-              src={fishPortrait}
-              alt={fishPortraitAlt}
-              fill
-              className="object-contain"
-              sizes="280px"
-            />
-          </div>
-
-          <div className={`${CARD} relative mt-3 min-h-[180px] items-center px-5 py-6 text-center`}>
-            <p className={`${VALUE} text-[40px] sm:text-[48px]`}>{fish.value}</p>
-            <p className={`${LABEL} mt-3 text-sm`}>
-              Fishes are supplied every month all over Bangladesh
-            </p>
-            <Image
-              src={fishIcon}
-              alt=""
-              width={160}
-              height={72}
-              className="mx-auto mt-4 h-16 w-auto object-contain"
-            />
+          <div aria-hidden="true" className={`impact-stats-photo ${styles.fishArt}`} style={placement("art", 907, 1202, 341, 356)}>
+            <Image src={lightFishIcon} alt="" width={292} height={132} className={styles.lightFish} />
+            <Image src={fishIcon} alt="" width={461} height={208} className={styles.darkFish} />
           </div>
         </div>
       </div>
     </section>
   );
-}
-
-function box(x: number, y: number, w: number, h: number) {
-  return {
-    left: `${(x / 1248) * 100}%`,
-    top: `${(y / 1578) * 100}%`,
-    width: `${(w / 1248) * 100}%`,
-    height: `${(h / 1578) * 100}%`,
-  };
 }

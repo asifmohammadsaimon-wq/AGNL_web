@@ -10,10 +10,11 @@
   "stats": {
     "chickenPortrait": "/impact/farmer-chicken.png",
     "chickenPortraitAlt": "Farmer holding a chicken",
-    "fishPortrait": "/impact/farmer-fish.png",
+    "fishPortrait": "/impact/farmer-fish.png?v=2",
     "fishPortraitAlt": "Farmer holding a freshly caught fish",
     "chickenIcon": "/impact/icon-chicken.png",
     "fishIcon": "/impact/icon-fish.png",
+    "lightFishIcon": "/impact/fish 2.svg",
     "locationIcon": "/impact/icon-location.png",
     "items": [
       {
@@ -30,7 +31,7 @@
       {
         "id": "employees",
         "value": "150+",
-        "label": "Employees\nworking Nationwide"
+        "label": "Employees\nworking\nNationwide"
       },
       {
         "id": "farmers",
@@ -45,12 +46,12 @@
       {
         "id": "chickens",
         "value": "350k+",
-        "label": "Chickens Supplied Every Week"
+        "label": "Chickens Supplied\nEvery Week"
       },
       {
         "id": "fish",
         "value": "50 Tons+",
-        "label": "Fishes Are Supplied\nEvery Month All over Bangladesh"
+        "label": "Fishes Are Supplied\nEvery Month All over\nBangladesh"
       }
     ]
   },
@@ -69,6 +70,16 @@
         "image": "/impact/story-1.png",
         "alt": "Farmer story from the field",
         "videoUrl": "https://www.facebook.com/reel/1674902220263603"
+      },
+      {
+        "image": "/impact/story-2.png",
+        "alt": "Poultry farmer testimonial from Ashar Alo",
+        "videoUrl": "https://www.facebook.com/reel/1592926148966606"
+      },
+      {
+        "image": "/impact/story-1.png",
+        "alt": "Fish farmer testimonial from Ashar Alo",
+        "videoUrl": "https://youtu.be/b7TCPnQO05o?si=Tirq69UKa__poBkO"
       }
     ]
   }

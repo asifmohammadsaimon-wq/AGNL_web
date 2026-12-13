@@ -28,19 +28,24 @@ function GlassStoreButton({
   iconAlt,
   line1,
   line2,
+  className,
 }: {
   href: string;
   icon: string;
   iconAlt: string;
   line1: string;
   line2: string;
+  className?: string;
 }) {
   return (
     <Link
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-3 px-5 py-3 sm:px-6 sm:py-3.5 rounded-full bg-black/25 backdrop-blur-md border border-white/30 text-white hover:bg-black/35 transition-colors"
+      className={
+        className ??
+        "inline-flex items-center gap-3 px-5 py-3 sm:px-6 sm:py-3.5 rounded-full bg-black/25 backdrop-blur-md border border-white/30 text-white hover:bg-black/35 transition-colors"
+      }
     >
       <Image src={icon} alt={iconAlt} width={28} height={28} className="w-7 h-7 shrink-0" />
       <span className="flex flex-col items-start leading-tight">
@@ -69,32 +74,31 @@ export function DownloadAppSection({
 
   useGSAP(
     () => {
-      if (!animateOnScroll) return;
-      gsap.fromTo(
-        `.${phoneClass}`,
-        { y: 40 },
-        {
-          y: 0,
-          duration: 0.8,
-          ease: "power2.out",
-          immediateRender: false,
-          scrollTrigger: { trigger: sectionRef.current, start: "top 85%", once: true },
-        }
-      );
-      gsap.fromTo(
-        `.${textClass} > *`,
-        { y: 24 },
-        {
-          y: 0,
-          duration: 0.7,
-          stagger: 0.1,
-          ease: "power2.out",
-          immediateRender: false,
-          scrollTrigger: { trigger: sectionRef.current, start: "top 85%", once: true },
-        }
-      );
+      const section = sectionRef.current;
+      if (!animateOnScroll || !section) return;
+
+      const media = gsap.matchMedia();
+      media.add("(prefers-reduced-motion: no-preference)", () => {
+        // A restored scroll position may already show the CTA. Don't move it back.
+        if (section.getBoundingClientRect().top < document.documentElement.clientHeight) return;
+
+        const phone = section.querySelector(`.${phoneClass}`);
+        const text = section.querySelectorAll(`.${textClass} > *`);
+        if (!phone) return;
+
+        gsap.set(phone, { y: 40, force3D: true });
+        gsap.set(text, { y: 24, force3D: true });
+        gsap.timeline({
+          defaults: { y: 0, ease: "power2.out", force3D: true, clearProps: "transform" },
+          scrollTrigger: { trigger: section, start: "top 85%", once: true },
+        })
+          .to(phone, { duration: 0.8 }, 0)
+          .to(text, { duration: 0.7, stagger: 0.1 }, 0);
+      });
+
+      return () => media.revert();
     },
-    { scope: sectionRef, dependencies: [animateOnScroll, classPrefix] }
+    { scope: sectionRef, dependencies: [animateOnScroll, phoneClass, textClass], revertOnUpdate: true }
   );
 
   return (
@@ -187,6 +191,7 @@ export function DownloadAppSection({
                 iconAlt=""
                 line1="Download on the"
                 line2="App Store"
+                className={isGlass ? "glass-store-button" : undefined}
               />
               <GlassStoreButton
                 href={playStoreUrl}
@@ -194,6 +199,7 @@ export function DownloadAppSection({
                 iconAlt=""
                 line1="GET IT ON"
                 line2="Google Play"
+                className={isGlass ? "glass-store-button" : undefined}
               />
             </div>
           </div>

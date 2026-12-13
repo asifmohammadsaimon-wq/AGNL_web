@@ -69,9 +69,9 @@ export default function ImpactMap({
   );
 
   return (
-    <section ref={sectionRef} className="bg-[#F9FAF5] py-12 md:py-16">
+    <section ref={sectionRef} className="pt-12 md:pt-20 lg:pt-24">
       <div className="page-shell">
-        <div className="impact-map-header mb-8 md:mb-10 max-w-[1138px]">
+        <div className="impact-map-header mx-auto mb-4 max-w-[1120px] md:mb-6">
           <h2 className="text-[28px] md:text-[36px] lg:text-[40px] font-medium leading-[1.5] text-[#5E8B2F] mb-4">
             {title}
           </h2>
@@ -90,12 +90,12 @@ export default function ImpactMap({
           />
         </div>
 
-        <div className="mt-6 md:mt-8 text-center">
+        <div className="mt-8 md:mt-12 text-center">
           <Link
             href={mapLinkHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-5 text-lg font-light text-black shadow-[0_4px_16px_rgba(26,62,41,0.08)] hover:bg-[#F9FAF5] transition-colors"
+            className="inline-flex min-h-10 items-center gap-2 rounded-full bg-white/30 px-4 text-base font-light text-black shadow-[4px_6px_16px_rgba(26,62,41,0.09)] transition-colors hover:bg-white/70"
           >
             <Search className="h-5 w-5 text-[#201D1D]" strokeWidth={1.75} />
             {mapLinkLabel}

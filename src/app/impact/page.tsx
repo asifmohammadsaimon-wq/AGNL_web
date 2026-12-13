@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+ import type { Metadata } from "next";
 import Header from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import ProjectHero from "@/components/projects/ashar-alo/ProjectHero";
@@ -19,12 +19,14 @@ export default function ImpactPage() {
   return (
     <>
       <Header />
-      <main className="bg-[#F9FAF5] min-h-screen">
-        <ProjectHero
-          title={hero.title}
-          breadcrumb={hero.breadcrumb}
-          bgColor={hero.bgColor}
-        />
+      <main className="min-h-screen bg-[#F8FBF1]">
+        <div className="md:[&>section]:flex md:[&>section]:min-h-[292px] md:[&>section]:items-center md:[&>section]:pt-[79px] md:[&>section]:pb-0">
+          <ProjectHero
+            title={hero.title}
+            breadcrumb={hero.breadcrumb}
+            bgColor={hero.bgColor}
+          />
+        </div>
         <ImpactStats
           chickenPortrait={stats.chickenPortrait}
           chickenPortraitAlt={stats.chickenPortraitAlt}
@@ -32,6 +34,7 @@ export default function ImpactPage() {
           fishPortraitAlt={stats.fishPortraitAlt}
           chickenIcon={stats.chickenIcon}
           fishIcon={stats.fishIcon}
+          lightFishIcon={stats.lightFishIcon}
           locationIcon={stats.locationIcon}
           items={stats.items}
         />

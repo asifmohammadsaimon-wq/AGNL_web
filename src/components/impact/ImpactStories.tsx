@@ -63,21 +63,17 @@ export default function ImpactStories({ title, items }: Props) {
   );
 
   return (
-    <section ref={sectionRef} className="bg-[#F9FAF5] py-12 md:pb-20">
+    <section ref={sectionRef} className="py-12 md:pt-20 md:pb-16">
       <div className="page-shell">
-        <div className="impact-story-title mb-8 md:mb-10">
+        <div className="impact-story-title mb-6 md:mb-7">
           <h2 className="text-[28px] md:text-[36px] lg:text-[40px] font-medium leading-[1.5] text-[#1A3E29]">
             {title}
           </h2>
-          <span className="mt-3 block h-px w-full bg-[#1A3E29]/40" />
+          <span className="block h-px w-full bg-[#D6DEC1]" />
         </div>
 
         <div
-          className={`impact-stories-grid ${
-            items.length === 1
-              ? "max-w-2xl mx-auto"
-              : "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
-          }`}
+          className="impact-stories-grid flex snap-x snap-proximity gap-4 overflow-x-auto pb-2 md:gap-6"
         >
           {items.map((item, index) => (
             <a
@@ -91,7 +87,7 @@ export default function ImpactStories({ title, items }: Props) {
               }}
               target="_blank"
               rel="noopener noreferrer"
-              className="impact-story-card group relative block aspect-[528/356] overflow-hidden rounded-[16px] border border-white shadow-[0_8px_30px_rgba(0,0,0,0.1)] cursor-pointer"
+              className="impact-story-card group relative block aspect-[528/356] w-[85%] shrink-0 snap-start overflow-hidden rounded-[16px] border-4 border-white sm:w-[47%] lg:w-[42.3%] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#1A3E29]"
             >
               <Image
                 src={item.image}
@@ -100,7 +96,7 @@ export default function ImpactStories({ title, items }: Props) {
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
-              <div className="absolute inset-0 bg-black/10 transition-colors group-hover:bg-black/25" />
+              <div className="absolute inset-0 transition-colors group-hover:bg-black/10" />
               <div className="absolute inset-0 flex items-center justify-center">
                 <div className="flex h-[60px] w-[60px] items-center justify-center rounded-full bg-[#E53935] shadow-lg transition-transform group-hover:scale-110 md:h-20 md:w-20">
                   <Play className="ml-1 h-6 w-6 fill-white text-white md:h-8 md:w-8" />
