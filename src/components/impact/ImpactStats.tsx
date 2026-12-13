@@ -92,9 +92,9 @@ export default function ImpactStats({
             <Image src={fishPortrait} alt={fishPortraitAlt} width={450} height={519}
               sizes="(min-width: 1024px) 32vw, 280px" className="h-full w-full object-contain object-bottom" />
           </div>
-          <div aria-hidden="true" className={`impact-stats-photo ${styles.fishArt}`} style={placement("art", 907, 1202, 341, 356)}>
+          <div aria-hidden="true" className={`impact-stats-photo ${styles.fishArt}`} style={placement("fish", 907, 1202, 341, 356)}>
             <Image src={lightFishIcon} alt="" width={292} height={132} className={styles.lightFish} />
-            <Image src={fishIcon} alt="" width={461} height={208} className={styles.darkFish} />
+            <Image src={fishIcon} alt="" width={181} height={209} className={styles.darkFish} />
           </div>
         </div>
       </div>

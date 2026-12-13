@@ -87,18 +87,19 @@ export default function TeamSection({
   };
 
   return (
-    <section ref={sectionRef} className="py-12 md:py-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 flex flex-wrap justify-center gap-3">
+    <section ref={sectionRef} className="pt-8 pb-12 md:pt-[60px] md:pb-[90px]">
+      <div className="page-shell">
+        <div className="mx-auto mb-7 grid max-w-[682px] grid-cols-3 gap-2 sm:gap-5 md:mb-10 md:gap-10">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               type="button"
               onClick={() => handleTabChange(tab.id)}
-              className={`team-tab-btn rounded-lg px-4 py-4 text-base font-bold transition-colors min-w-[160px] sm:min-w-[201px] ${
+              aria-pressed={activeTab === tab.id}
+              className={`team-tab-btn min-h-[46px] rounded-lg px-2 py-2 text-sm font-semibold transition-colors sm:text-base ${
                 activeTab === tab.id
-                  ? "bg-[#1A3E29] text-white"
-                  : "bg-white text-[#1A3E29] hover:bg-white/90"
+                  ? "bg-[#0D401C] text-white"
+                  : "bg-[#E6EDE1] text-[#627F6B] hover:bg-[#d9e5d3]"
               }`}
             >
               {tab.label}
@@ -108,7 +109,7 @@ export default function TeamSection({
 
         <div ref={contentRef} key={activeTab}>
           {activeTab === "directors" && (
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
+            <div className="grid grid-cols-1 gap-[22px] lg:grid-cols-2">
               {directors.map((member) => (
                 <TeamDirectorCard key={member.id} member={member} />
               ))}

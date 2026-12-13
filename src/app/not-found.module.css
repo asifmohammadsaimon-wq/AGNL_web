@@ -1,0 +1,34 @@
+﻿body:has(.page),
+html:has(.page) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body:has(.page) a[aria-label="Chat on WhatsApp"] {
+  display: none;
+}
+
+.page {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #f8fbf1 url("/404-scene.png") center / contain no-repeat;
+}
+
+.water {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.food {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}

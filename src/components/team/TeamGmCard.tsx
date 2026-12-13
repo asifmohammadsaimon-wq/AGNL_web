@@ -9,7 +9,7 @@ interface Props {
 
 export default function TeamGmCard({ member }: Props) {
   return (
-    <article className="team-card flex flex-col overflow-hidden rounded-[20px] bg-white p-5 shadow-sm sm:flex-row sm:items-stretch">
+    <article className="team-card flex flex-col overflow-hidden rounded-[20px] bg-white p-5 shadow-sm sm:flex-row sm:items-stretch,">
       <div className="flex flex-1 flex-col justify-between py-2 sm:pr-6 sm:py-4">
         <div className="space-y-3">
           <h2 className="text-[32px] font-medium leading-snug text-black">

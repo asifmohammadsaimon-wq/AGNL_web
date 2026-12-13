@@ -37,4 +37,7 @@ export default function TeamAdvisorCard({ member }: Props) {
       </div>
     </article>
   );
+  
+  
 }
+

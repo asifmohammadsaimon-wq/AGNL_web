@@ -4,6 +4,7 @@ import { Footer } from "@/components/Footer";
 import MarketingHero from "@/components/shared/MarketingHero";
 import TeamSection from "@/components/team/TeamSection";
 import { teamContent } from "@/lib/team";
+import styles from "./team.module.css";
 
 export const metadata: Metadata = {
   title: "Our Team | Agrigate Network Limited",
@@ -17,12 +18,14 @@ export default function TeamPage() {
   return (
     <>
       <Header />
-      <main className="min-h-screen bg-[#F8FBF1]">
-        <MarketingHero
-          title={hero.title}
-          breadcrumb={hero.breadcrumb}
-          bgColor={hero.bgColor}
-        />
+      <main className={styles.page}>
+        <div className={styles.hero}>
+          <MarketingHero
+            title={hero.title}
+            breadcrumb={hero.breadcrumb}
+            bgColor={hero.bgColor}
+          />
+        </div>
         <TeamSection
           tabs={tabs}
           directors={directors}

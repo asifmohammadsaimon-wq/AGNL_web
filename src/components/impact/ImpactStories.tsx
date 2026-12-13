@@ -1,15 +1,62 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type PointerEvent } from "react";
 import Image from "next/image";
+import dynamic from "next/dynamic";
+import type ReactPlayer from "react-player/lazy";
 import { Play } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import type { ImpactStoryItem } from "@/lib/impact";
-import VideoModal from "@/components/shared/VideoModal";
+import VideoModal, { parseVideoUrl } from "@/components/shared/VideoModal";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+const PreviewPlayer = dynamic(() => import("react-player/lazy"), { ssr: false });
+
+function StoryPreview({ url, active }: { url: string; active: boolean }) {
+  const player = useRef<ReactPlayer | null>(null);
+  const [ready, setReady] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const parsed = parseVideoUrl(url);
+  // The Facebook player accepts watch URLs; keep the original reel URL for the modal.
+  const previewUrl = parsed.type === "youtube" ? parsed.embedUrl.split("?")[0]
+    : url.replace(/facebook\.com\/reel\/(\d+)/, "facebook.com/watch/?v=$1");
+
+  return (
+    <div
+      aria-hidden="true"
+      inert
+      className={`pointer-events-none absolute inset-0 bg-black ${visible && active ? "opacity-100" : "opacity-0"}`}
+    >
+      <PreviewPlayer
+        url={previewUrl}
+        playing={ready && active}
+        muted
+        playsinline
+        width="100%"
+        height="100%"
+        config={{ facebook: { version: "v22.0", attributes: { "data-href": url } } }}
+        onReady={(instance) => {
+          player.current = instance;
+          setReady(true);
+        }}
+        onPlay={() => {
+          // A provider can finish buffering after the pointer has already left.
+          if (!active) {
+            const media = player.current?.getInternalPlayer();
+            if (parsed.type === "youtube") media?.pauseVideo();
+            else media?.pause();
+            return;
+          }
+          setVisible(true);
+        }}
+        onError={() => setVisible(false)}
+      />
+    </div>
+  );
+}
 
 interface Props {
   title: string;
@@ -18,10 +65,40 @@ interface Props {
 
 export default function ImpactStories({ title, items }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
+  const dragStart = useRef<{ x: number; scrollLeft: number } | null>(null);
+  const didDrag = useRef(false);
+  const [hoveredUrl, setHoveredUrl] = useState<string | null>(null);
+  const [loadedPreviews, setLoadedPreviews] = useState<Set<string>>(() => new Set());
   const [selectedVideo, setSelectedVideo] = useState<{
     url: string;
     title: string;
   } | null>(null);
+
+  function startDrag(event: PointerEvent<HTMLDivElement>) {
+    didDrag.current = false;
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
+    dragStart.current = { x: event.clientX, scrollLeft: event.currentTarget.scrollLeft };
+  }
+
+  function moveDrag(event: PointerEvent<HTMLDivElement>) {
+    const start = dragStart.current;
+    if (!start || event.pointerType !== "mouse" || event.buttons !== 1) return;
+    const distance = event.clientX - start.x;
+    const track = event.currentTarget;
+    if (!didDrag.current) {
+      if (Math.abs(distance) < 5) return;
+      didDrag.current = true;
+      setHoveredUrl(null);
+      track.setPointerCapture(event.pointerId);
+      track.dataset.dragging = "true";
+    }
+    track.scrollLeft = start.scrollLeft - distance;
+  }
+
+  function endDrag(event: PointerEvent<HTMLDivElement>) {
+    dragStart.current = null;
+    delete event.currentTarget.dataset.dragging;
+  }
 
   useGSAP(
     () => {
@@ -73,28 +150,50 @@ export default function ImpactStories({ title, items }: Props) {
         </div>
 
         <div
-          className="impact-stories-grid flex snap-x snap-proximity gap-4 overflow-x-auto pb-2 md:gap-6"
+          className="impact-stories-grid flex cursor-grab snap-x snap-proximity select-none gap-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-[dragging]:cursor-grabbing data-[dragging]:snap-none md:gap-6"
+          onPointerDown={startDrag}
+          onPointerMove={moveDrag}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+          onLostPointerCapture={endDrag}
+          onPointerLeave={(event) => {
+            if (!event.currentTarget.hasPointerCapture(event.pointerId)) endDrag(event);
+          }}
+          onDragStart={(event) => event.preventDefault()}
+          onClickCapture={(event) => {
+            if (didDrag.current && event.detail > 0) {
+              event.preventDefault();
+              event.stopPropagation();
+            }
+          }}
         >
           {items.map((item, index) => (
             <a
               key={item.alt + index}
               href={item.videoUrl}
+              onPointerEnter={(event) => {
+                if (event.pointerType !== "mouse" || event.buttons || selectedVideo) return;
+                setLoadedPreviews((loaded) => loaded.has(item.videoUrl) ? loaded : new Set(loaded).add(item.videoUrl));
+                setHoveredUrl(item.videoUrl);
+              }}
+              onPointerLeave={() => setHoveredUrl(null)}
               onClick={(e) => {
                 if (item.videoUrl && item.videoUrl !== "#") {
                   e.preventDefault();
+                  setHoveredUrl(null);
                   setSelectedVideo({ url: item.videoUrl, title: item.alt });
                 }
               }}
               target="_blank"
               rel="noopener noreferrer"
-              className="impact-story-card group relative block aspect-[528/356] w-[85%] shrink-0 snap-start overflow-hidden rounded-[16px] border-4 border-white sm:w-[47%] lg:w-[42.3%] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#1A3E29]"
+              className="impact-story-card group relative block aspect-[520/292] w-[520px] max-w-full shrink-0 cursor-[inherit] snap-start overflow-hidden rounded-[16px] border-4 border-white focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#1A3E29]"
             >
               <Image
                 src={item.image}
                 alt={item.alt}
                 fill
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
-                sizes="(max-width: 768px) 100vw, 50vw"
+                sizes="(max-width: 520px) 100vw, 520px"
               />
               <div className="absolute inset-0 transition-colors group-hover:bg-black/10" />
               <div className="absolute inset-0 flex items-center justify-center">
@@ -102,6 +201,9 @@ export default function ImpactStories({ title, items }: Props) {
                   <Play className="ml-1 h-6 w-6 fill-white text-white md:h-8 md:w-8" />
                 </div>
               </div>
+              {loadedPreviews.has(item.videoUrl) && (
+                <StoryPreview url={item.videoUrl} active={hoveredUrl === item.videoUrl} />
+              )}
             </a>
           ))}
         </div>

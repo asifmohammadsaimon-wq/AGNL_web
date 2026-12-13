@@ -34,8 +34,8 @@ export interface ImpactContent {
   map: {
     title: string;
     description: string;
-    image: string;
-    imageAlt: string;
+    embedSrc: string;
+    embedTitle: string;
     mapLinkLabel: string;
     mapLinkHref: string;
   };

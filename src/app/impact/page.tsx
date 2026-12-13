@@ -41,8 +41,8 @@ export default function ImpactPage() {
         <ImpactMap
           title={map.title}
           description={map.description}
-          image={map.image}
-          imageAlt={map.imageAlt}
+          embedSrc={map.embedSrc}
+          embedTitle={map.embedTitle}
           mapLinkLabel={map.mapLinkLabel}
           mapLinkHref={map.mapLinkHref}
         />

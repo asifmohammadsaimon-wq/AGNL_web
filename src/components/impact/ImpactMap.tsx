@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { Search } from "lucide-react";
 import { gsap } from "gsap";
@@ -13,8 +12,8 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 interface Props {
   title: string;
   description: string;
-  image: string;
-  imageAlt: string;
+  embedSrc: string;
+  embedTitle: string;
   mapLinkLabel: string;
   mapLinkHref: string;
 }
@@ -22,8 +21,8 @@ interface Props {
 export default function ImpactMap({
   title,
   description,
-  image,
-  imageAlt,
+  embedSrc,
+  embedTitle,
   mapLinkLabel,
   mapLinkHref,
 }: Props) {
@@ -81,14 +80,16 @@ export default function ImpactMap({
         </div>
 
         <div className="impact-map-image relative mx-auto w-full max-w-[1211px] aspect-[1211/691]">
-          <Image
-            src={image}
-            alt={imageAlt}
-            fill
-            className="object-contain"
-            sizes="(max-width: 1280px) 100vw, 1211px"
+          <iframe
+            src={embedSrc}
+            title={embedTitle}
+            loading="lazy"
+            allowFullScreen
+            className="absolute inset-0 h-full w-full border-0 rounded-[20px]"
+            
           />
         </div>
+        
 
         <div className="mt-8 md:mt-12 text-center">
           <Link
@@ -96,6 +97,7 @@ export default function ImpactMap({
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex min-h-10 items-center gap-2 rounded-full bg-white/30 px-4 text-base font-light text-black shadow-[4px_6px_16px_rgba(26,62,41,0.09)] transition-colors hover:bg-white/70"
+            
           >
             <Search className="h-5 w-5 text-[#201D1D]" strokeWidth={1.75} />
             {mapLinkLabel}
