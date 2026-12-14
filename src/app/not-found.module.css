@@ -1,10 +1,10 @@
-﻿body:has(.page),
-html:has(.page) {
+:global(body):has(.page),
+:global(html):has(.page) {
   overflow: hidden;
   overscroll-behavior: none;
 }
 
-body:has(.page) a[aria-label="Chat on WhatsApp"] {
+:global(body):has(.page) a[aria-label="Chat on WhatsApp"] {
   display: none;
 }
 

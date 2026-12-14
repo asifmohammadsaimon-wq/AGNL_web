@@ -1,6 +1,13 @@
 ﻿type Point = { x: number; y: number };
 type Bone = Point & { angle: number };
-type Pellet = Point & { anchorX: number; anchorY: number; phase: number; radius: number };
+type Pellet = Point & {
+  anchorX: number;
+  anchorY: number;
+  phase: number;
+  radius: number;
+  vx: number;
+  vy: number;
+};
 type Color = readonly [number, number, number];
 const tau = 2 * Math.PI;
 const escapeRadius = 120; // CSS pixels, independent of the rendering resolution.
@@ -11,7 +18,7 @@ const belly: Color = [0.75, 0.79, 0.62];
 const fin: Color = [0.49, 0.59, 0.44];
 const shade: Color = [0.25, 0.33, 0.27];
 const random = (a: number, b: number) => a + Math.random() * (b - a);
-const clamp = (x: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, x));
+export const clamp = (x: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, x));
 const angleDiff = (a: number, b: number) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
 
 function offset(p: Bone, forward: number, side: number): Point {
@@ -46,8 +53,16 @@ export function createFishSchool(onBite: (x: number, y: number) => void) {
         const py = reflect(y + radius * Math.sin(angle), height);
         // Edge drops drift into reachable water, rather than jumping there.
         const pad = f.length * 1.45;
-        const pellet = { x: px, y: py, anchorX: clamp(px, pad, width - pad),
-          anchorY: clamp(py, pad, height - pad), phase: random(0, tau), radius: random(2, 3.2) };
+        const pellet = {
+          x: px,
+          y: py,
+          anchorX: clamp(px, pad, width - pad),
+          anchorY: clamp(py, pad, height - pad),
+          phase: random(0, tau),
+          radius: random(2, 3.2),
+          vx: random(-2, 2),
+          vy: random(-2, 2),
+        };
         pellets.add(pellet);
         f.meals.push(pellet);
       }

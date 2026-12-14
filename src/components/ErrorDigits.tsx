@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import styles from "@/app/not-found.module.css";
-import { createFishSchool } from "./404-fish";
+import { clamp, createFishSchool } from "./404-fish";
 
 const tick = 1 / 120;
 
@@ -183,14 +183,69 @@ function mountWater(canvas: HTMLCanvasElement, foodCanvas: HTMLCanvasElement, ar
   let waveActive = false;
   let hadFood = false;
   function floatPellets(dt: number) {
-    for (const p of school.pellets) {
+    const pellets = [...school.pellets];
+    const waveVelocityScale = 0.28;
+    const waveGradientScale = 18;
+    const buoyancy = 7.5;
+    const waterResistance = 2.8;
+
+    for (const p of pellets) {
       const col = Math.max(1, Math.min(columns - 2, Math.round(p.x / viewWidth * (columns - 1))));
       const row = Math.max(1, Math.min(rows - 2, Math.round(p.y / viewHeight * (rows - 1))));
       const i = row * columns + col;
       p.phase += dt;
-      const drift = 1 - Math.exp(-0.65 * dt);
-      p.x += (p.anchorX + Math.sin(p.phase * 0.8) * 5 - p.x) * drift + (level[i - 1] - level[i + 1]) * 27 * dt;
-      p.y += (p.anchorY + Math.cos(p.phase * 1.3) * 4 - p.y) * drift + (level[i - columns] - level[i + columns]) * 27 * dt;
+
+      // The water solver stores a height field and its previous state. Their
+      // difference gives us the local surface velocity, while the height
+      // gradient gives the direction a floating object is carried in.
+      const height = level[i];
+      const waveVelocity = (height - previous[i]) / tick;
+      const gradientX = (level[i + 1] - level[i - 1]) * 0.5;
+      const gradientY = (level[i + columns] - level[i - columns]) * 0.5;
+      const waveX = clamp(-gradientX * waveGradientScale, -32, 32);
+      const waveY = clamp(-gradientY * waveGradientScale, -32, 32);
+      const surfaceLift = clamp(height * 13, -24, 24);
+      const idleX = Math.sin(p.phase * 0.8) * 5;
+      const idleY = Math.cos(p.phase * 1.3) * 4;
+
+      // Buoyancy pulls the pellet toward the moving water surface. Inertia
+      // and drag make the response lag naturally instead of teleporting it.
+      const targetX = p.anchorX + idleX + waveX * 0.18;
+      const targetY = p.anchorY + idleY + surfaceLift;
+      p.vx += ((targetX - p.x) * 1.4 + waveVelocity * gradientX * 10) * dt;
+      p.vy += ((targetY - p.y) * buoyancy + waveVelocity * waveVelocityScale) * dt;
+      p.vx += waveX * dt;
+      p.vy += waveY * dt;
+      const resistance = Math.exp(-waterResistance * dt);
+      p.vx *= resistance;
+      p.vy *= resistance;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+    }
+
+    // Pellets are finite floating bodies: when a wave pushes them together,
+    // apply a soft separation impulse so they spread instead of overlapping.
+    for (let a = 0; a < pellets.length; a++) {
+      for (let b = a + 1; b < pellets.length; b++) {
+        const first = pellets[a];
+        const second = pellets[b];
+        const dx = second.x - first.x;
+        const dy = second.y - first.y;
+        const distance = Math.max(0.001, Math.hypot(dx, dy));
+        const minimum = first.radius + second.radius + 3;
+        if (distance >= minimum) continue;
+        const push = (minimum - distance) / minimum;
+        const nx = dx / distance;
+        const ny = dy / distance;
+        const impulse = push * 18;
+        first.vx -= nx * impulse * dt;
+        first.vy -= ny * impulse * dt;
+        second.vx += nx * impulse * dt;
+        second.vy += ny * impulse * dt;
+      }
+    }
+
+    for (const p of pellets) {
       p.x = Math.max(p.radius, Math.min(viewWidth - p.radius, p.x));
       p.y = Math.max(p.radius, Math.min(viewHeight - p.radius, p.y));
     }

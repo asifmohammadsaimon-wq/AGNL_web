@@ -51,7 +51,7 @@
     {
       "id": 4,
       "name": "Md. Hafizur Rahman",
-      "title": "General Manager, Contract Broiler Farming",
+      "title": "General Manager\nContract Broiler Farming",
       "description": "21 years of experience in livestock business. Specially, contract farming and sales & marketing of feed and chicks.",
       "image": "/team/hafizur.png",
       "linkedin": "https://www.linkedin.com/in/dr-md-hafizur-rahman-8a1404202/"
@@ -59,9 +59,9 @@
     {
       "id": 8,
       "name": "Rajibul Alam",
-      "title": "General Manager, Business Development",
+      "title": "General Manager\nBusiness Development",
       "description": "20+ years of experience in business development, operations, supply chain, logistics, and corporate affairs, driving growth through strategic planning and operational excellence.",
-      "image": "/team/rajibul.png"
+      "image": "/team/rajibul.png?v=900e061e"
     }
   ],
   "hod": [

@@ -117,7 +117,7 @@ export default function TeamSection({
           )}
 
           {activeTab === "advisors" && (
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-4 lg:gap-6">
               {advisors.map((member) => (
                 <TeamAdvisorCard key={member.id} member={member} />
               ))}
@@ -126,12 +126,12 @@ export default function TeamSection({
 
           {activeTab === "hod" && (
             <div className="space-y-8">
-              <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-3 lg:gap-6">
                 {generalManagers.map((member) => (
                   <TeamGmCard key={member.id} member={member} />
                 ))}
               </div>
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 md:gap-3 lg:gap-6">
                 {hod.map((member) => (
                   <TeamHodCard key={member.id} member={member} />
                 ))}
