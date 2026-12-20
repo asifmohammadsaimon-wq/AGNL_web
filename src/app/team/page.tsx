@@ -5,6 +5,20 @@ import MarketingHero from "@/components/shared/MarketingHero";
 import TeamSection from "@/components/team/TeamSection";
 import { teamContent } from "@/lib/team";
 
+const agnlTeamPageClasses = [
+  "[background:#f8fbf1]",
+  "[body:has(&)_nav.fixed>div:first-child]:bg-[#1a3e29]",
+  "[body:has(&)_a[aria-label='Chat_on_WhatsApp']]:hidden",
+].join(" ");
+
+const agnlTeamHeroClasses = [
+  "[&>section]:grid [&>section]:[align-content:center] [&>section]:[margin:0] [&>section]:min-h-[292px] [&>section]:[padding:79px_0_0]",
+  "[&_h1]:mb-2",
+  "[&_nav]:text-[18px]",
+  "[&>section]:[@media(max-width:767px)]:min-h-[228px] [&>section]:[@media(max-width:767px)]:pt-18",
+  "[&_nav]:[@media(max-width:767px)]:text-[16px]",
+].join(" ");
+
 export const metadata: Metadata = {
   title: "Our Team | Agrigate Network Limited",
   description:
@@ -17,8 +31,8 @@ export default function TeamPage() {
   return (
     <>
       <Header />
-      <main className="agnl-team-page">
-        <div className="agnl-team-hero">
+      <main className={`agnl-team-page ${agnlTeamPageClasses}`}>
+        <div className={`agnl-team-hero ${agnlTeamHeroClasses}`}>
           <MarketingHero
             title={hero.title}
             breadcrumb={hero.breadcrumb}

@@ -3,6 +3,10 @@
 import { useEffect, useRef } from "react";
 import { clamp, createFishSchool } from "./404-fish";
 
+const agnlNotFoundWaterClasses = "block w-full h-full touch-none";
+
+const agnlNotFoundFoodClasses = "absolute inset-0 w-full h-full pointer-events-none";
+
 const tick = 1 / 120;
 
 const vertexSource = `
@@ -436,7 +440,7 @@ export default function ErrorDigits() {
   }, []);
 
   return <>
-    <canvas ref={ref} className="agnl-not-found-water" aria-hidden="true" />
-    <canvas ref={foodRef} className="agnl-not-found-food" aria-hidden="true" />
+    <canvas ref={ref} className={`agnl-not-found-water ${agnlNotFoundWaterClasses}`} aria-hidden="true" />
+    <canvas ref={foodRef} className={`agnl-not-found-food ${agnlNotFoundFoodClasses}`} aria-hidden="true" />
   </>;
 }

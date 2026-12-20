@@ -7,6 +7,11 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import type { FarmersChallengeItem } from "@/lib/farmers";
 
+const farmersGlassCardClasses = [
+  "[background-color:rgb(255_252_255_/_15%)] [-webkit-backdrop-filter:blur(10px)] [backdrop-filter:blur(10px)]",
+  "[box-shadow:inset_0_0_0_1px_rgb(255_255_255_/_80%),_inset_7px_7px_16px_-6px_rgb(57_65_46_/_7%),_inset_-10px_-10px_22px_-5px_rgb(255_255_252_/_82%),_10px_12px_24px_-5px_rgb(57_65_46_/_10%)]",
+].join(" ");
+
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 interface Props {
@@ -79,7 +84,7 @@ export default function FarmersChallenges({ title, footnote, items }: Props) {
           {items.map((item) => (
             <div
               key={item.title}
-              className="farmers-challenge-card farmers-glass-card rounded-[20px] px-5 py-5 flex items-center gap-5"
+              className={`farmers-challenge-card farmers-glass-card rounded-[20px] px-5 py-5 flex items-center gap-5 ${farmersGlassCardClasses}`}
             >
               <div className="flex-shrink-0 w-[52px] h-[52px] md:w-[58px] md:h-[58px] flex items-center justify-center">
                 <Image

@@ -7,6 +7,26 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
+const glassStoreButtonClasses = [
+  "relative inline-flex items-center justify-center gap-3.5 min-w-[253px] h-[70px] [padding:0_30px] [border:none] rounded-[9999px]",
+  "[background:linear-gradient(_135deg,_rgba(255,_255,_255,_0.14)_0%,_rgba(255,_255,_255,_0.04)_50%,_rgba(255,_255,_255,_0.09)_100%_)] text-[#ffffff]",
+  "[box-shadow:0_8px_24px_rgba(0,_0,_0,_0.12),_inset_0_1px_1px_rgba(255,_255,_255,_0.25),_inset_0_-1px_1px_rgba(255,_255,_255,_0.1)]",
+  "[-webkit-backdrop-filter:blur(18px)_saturate(140%)] [backdrop-filter:blur(18px)_saturate(140%)] isolate",
+  "[transition:transform_0.25s_ease,_background_0.25s_ease,_box-shadow_0.25s_ease]",
+  "before:[content:''] before:absolute before:inset-0 before:[border-radius:inherit] before:[padding:1.5px]",
+  "before:[background:linear-gradient(_164deg,_rgba(255,_255,_255,_0.85)_0%,_rgba(255,_255,_255,_0.22)_28%,_rgba(255,_255,_255,_0.05)_50%,_rgba(255,_255,_255,_0.22)_72%,_rgba(255,_255,_255,_0.78)_100%_)]",
+  "before:[-webkit-mask:linear-gradient(#fff_0_0)_content-box,_linear-gradient(#fff_0_0)] before:[-webkit-mask-composite:xor]",
+  "before:[mask:linear-gradient(#fff_0_0)_0px_0px_content-box_exclude,_linear-gradient(#fff_0_0)_0px_0px_exclude] before:pointer-events-none",
+  "[&:hover]:[transform:translateY(-1px)]",
+  "[&:hover]:[background:linear-gradient(_135deg,_rgba(255,_255,_255,_0.2)_0%,_rgba(255,_255,_255,_0.08)_50%,_rgba(255,_255,_255,_0.14)_100%_)]",
+  "[&:hover]:[box-shadow:0_12px_28px_rgba(0,_0,_0,_0.16),_inset_0_1px_1px_rgba(255,_255,_255,_0.35),_inset_0_-1px_1px_rgba(255,_255,_255,_0.15)]",
+  "[&>img]:w-[30px] [&>img]:h-[30px] [&>img]:shrink-0 [&>img]:object-contain",
+  "[&>span]:flex [&>span]:flex-col [&>span]:items-start [&>span]:leading-[1.05]",
+  "[&>span>span:first-child]:text-[12px] [&>span>span:first-child]:font-normal [&>span>span:first-child]:opacity-[0.92]",
+  "[&>span>span:last-child]:text-[21px] [&>span>span:last-child]:font-medium",
+  "[@media(max-width:639px)]:w-full [@media(max-width:639px)]:min-w-0 [@media(max-width:639px)]:max-w-[253px]",
+].join(" ");
+
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export interface DownloadAppSectionProps {
@@ -191,7 +211,7 @@ export function DownloadAppSection({
                 iconAlt=""
                 line1="Download on the"
                 line2="App Store"
-                className={isGlass ? "glass-store-button" : undefined}
+                className={isGlass ? `glass-store-button ${glassStoreButtonClasses}` : undefined}
               />
               <GlassStoreButton
                 href={playStoreUrl}
@@ -199,7 +219,7 @@ export function DownloadAppSection({
                 iconAlt=""
                 line1="GET IT ON"
                 line2="Google Play"
-                className={isGlass ? "glass-store-button" : undefined}
+                className={isGlass ? `glass-store-button ${glassStoreButtonClasses}` : undefined}
               />
             </div>
           </div>
