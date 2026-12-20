@@ -57,9 +57,9 @@ export default function ImpactMap({
           ease: "power2.out",
           immediateRender: false,
           scrollTrigger: {
-            trigger: ".impact-map-image",
-            start: "top 85%",
-            once: true,
+          trigger: ".impact-map-image",
+          start: "top 85%",
+          once: true,
           },
         }
       );
@@ -97,9 +97,8 @@ export default function ImpactMap({
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex min-h-10 items-center gap-2 rounded-full bg-white/30 px-4 text-base font-light text-black shadow-[4px_6px_16px_rgba(26,62,41,0.09)] transition-colors hover:bg-white/70"
-            
-          >
-            <Search className="h-5 w-5 text-[#201D1D]" strokeWidth={1.75} />
+  >
+            < Search className="h-5 w-5 text-[#201D1D]" strokeWidth={1.75} />
             {mapLinkLabel}
           </Link>
         </div>

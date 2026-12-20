@@ -42,12 +42,11 @@ export default function RootLayout({
         <ToastProvider>
 
         <GlobalWhatsAppIcon phone={phone}
-          text="Hello Agrigate, I visited your website and would like to know more about your services." />
+          text="Hello Agrigate, I visited your website and would like to know more about your services." />
                 <GTM /> {/* GTM client component */}
 
         {children}
         </ToastProvider>
-
       </body>
     </html>
   );

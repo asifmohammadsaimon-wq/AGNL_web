@@ -6,7 +6,6 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import type { ImpactContent, ImpactStatItem } from "@/lib/impact";
-import styles from "./ImpactStats.module.css";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -33,10 +32,10 @@ const cards: Record<ImpactStatItem["id"], CSSProperties> = {
 
 function StatCard({ item, children }: { item: ImpactStatItem; children?: ReactNode }) {
   return (
-    <div className={`impact-stat-card ${styles.card}`} data-stat={item.id} style={cards[item.id]}>
+    <div className="impact-stat-card agnl-impact-stats-card" data-stat={item.id} style={cards[item.id]}>
       {children}
-      <p className={styles.value}>{item.value}</p>
-      <p className={styles.label}>{item.label}</p>
+      <p className="agnl-impact-stats-value">{item.value}</p>
+      <p className="agnl-impact-stats-label">{item.label}</p>
     </div>
   );
 }
@@ -73,28 +72,28 @@ export default function ImpactStats({
   return (
     <section ref={sectionRef} aria-label="Impact at a glance" className="pt-10 lg:pt-20">
       <div className="page-shell">
-        <div className={styles.board}>
+        <div className="agnl-impact-stats-board">
           {items.map((item) => (
             <StatCard key={item.id} item={item}>
               {item.id === "districts" && (
-                <Image src={locationIcon} alt="" width={166} height={166} className={styles.pin} />
+                <Image src={locationIcon} alt="" width={166} height={166} className="agnl-impact-stats-pin" />
               )}
               {item.id === "chickens" && (
-                <Image src={chickenIcon} alt="" width={162} height={182} className={styles.henIcon} />
+                <Image src={chickenIcon} alt="" width={162} height={182} className="agnl-impact-stats-hen-icon" />
               )}
             </StatCard>
           ))}
-          <div className={`impact-stats-photo ${styles.portrait}`} style={placement("poultry", 743, 131, 500, 674)}>
+          <div className="impact-stats-photo agnl-impact-stats-portrait" style={placement("poultry", 743, 131, 500, 674)}>
             <Image src={chickenPortrait} alt={chickenPortraitAlt} width={1028} height={1385}
               sizes="(min-width: 1024px) 35vw, 280px" className="h-full w-full object-contain object-bottom" />
           </div>
-          <div className={`impact-stats-photo ${styles.portrait}`} style={placement("angler", 9, 1059, 450, 519)}>
+          <div className="impact-stats-photo agnl-impact-stats-portrait" style={placement("angler", 9, 1059, 450, 519)}>
             <Image src={fishPortrait} alt={fishPortraitAlt} width={450} height={519}
               sizes="(min-width: 1024px) 32vw, 280px" className="h-full w-full object-contain object-bottom" />
           </div>
-          <div aria-hidden="true" className={`impact-stats-photo ${styles.fishArt}`} style={placement("fish", 907, 1202, 341, 356)}>
-            <Image src={lightFishIcon} alt="" width={292} height={132} className={styles.lightFish} />
-            <Image src={fishIcon} alt="" width={181} height={209} className={styles.darkFish} />
+          <div aria-hidden="true" className="impact-stats-photo agnl-impact-stats-fish-art" style={placement("fish", 907, 1202, 341, 356)}>
+            <Image src={lightFishIcon} alt="" width={292} height={132} className="agnl-impact-stats-light-fish" />
+            <Image src={fishIcon} alt="" width={181} height={209} className="agnl-impact-stats-dark-fish" />
           </div>
         </div>
       </div>

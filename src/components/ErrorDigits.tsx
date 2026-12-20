@@ -1,7 +1,6 @@
 ﻿"use client";
 
 import { useEffect, useRef } from "react";
-import styles from "@/app/not-found.module.css";
 import { clamp, createFishSchool } from "./404-fish";
 
 const tick = 1 / 120;
@@ -437,7 +436,7 @@ export default function ErrorDigits() {
   }, []);
 
   return <>
-    <canvas ref={ref} className={styles.water} aria-hidden="true" />
-    <canvas ref={foodRef} className={styles.food} aria-hidden="true" />
+    <canvas ref={ref} className="agnl-not-found-water" aria-hidden="true" />
+    <canvas ref={foodRef} className="agnl-not-found-food" aria-hidden="true" />
   </>;
 }
