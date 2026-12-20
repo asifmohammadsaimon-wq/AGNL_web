@@ -7,28 +7,22 @@ export interface SustainabilityHero {
   breadcrumb: BreadcrumbItem[];
 }
 
-export interface CoreFeatureWide {
-  type: "wide";
+export interface CoreFeatureItem {
   title: string;
   description: string;
-  image: string;
-  imageAlt: string;
+  image?: string;
+  imageAlt?: string;
   link?: string;
 }
-
-export interface CoreFeatureSmall {
-  type: "small";
-  title: string;
-  bgColor: string;
-  link?: string;
-}
-
-export type CoreFeatureItem = CoreFeatureWide | CoreFeatureSmall;
 
 export interface ImpactAccordion {
   id: string;
   title: string;
   defaultOpen: boolean;
+  desktopDefaultOpen?: boolean;
+  image?: string;
+  imageAlt?: string;
+  desktopPoints?: string[];
   points: string[];
 }
 
@@ -38,6 +32,7 @@ export interface SdgItem {
   description: string;
   icon: string;
   color: string;
+  mobileMinHeight: number;
 }
 
 export interface FutureItem {
@@ -65,5 +60,7 @@ export interface SustainabilityContent {
   future: {
     title: string;
     items: FutureItem[];
+    featureTitle: string;
+    featurePoster: { src: string; alt: string };
   };
 }

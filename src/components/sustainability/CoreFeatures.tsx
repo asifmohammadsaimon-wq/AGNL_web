@@ -1,15 +1,10 @@
 "use client";
 
-import { useRef } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
 import type { CoreFeatureItem } from "@/types/sustainability";
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 interface Props {
   title: string;
@@ -17,110 +12,73 @@ interface Props {
 }
 
 export default function CoreFeatures({ title, items }: Props) {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      gsap.fromTo(
-        ".core-feature-card",
-        { y: 60, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          stagger: 0.15,
-          ease: "power2.out",
-          immediateRender: false,
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 85%",
-            once: true,
-          },
-        }
-      );
-    },
-    { scope: sectionRef }
-  );
-
-  const wideCard = items.find((item) => item.type === "wide");
-  const smallCards = items.filter((item) => item.type === "small");
-
-  const renderWideCard = () => {
-    if (!wideCard || wideCard.type !== "wide") return null;
-
-    const card = (
-      <div className="core-feature-card h-full bg-white rounded-[20px] border border-[#DFDFDF] overflow-hidden flex flex-col sm:flex-row shadow-sm">
-        <div className="flex-1 p-6 md:p-8 flex flex-col justify-center">
-          <h3 className="text-xl md:text-2xl font-semibold text-[#1A3E29] mb-4">
-            {wideCard.title}
-          </h3>
-          <p className="text-[#201D1D] leading-relaxed text-sm md:text-base">
-            {wideCard.description}
-          </p>
-        </div>
-        <div className="relative w-full sm:w-[42%] min-h-[200px] sm:min-h-[260px] m-3 sm:m-4 rounded-xl overflow-hidden">
-          <Image
-            src={wideCard.image}
-            alt={wideCard.imageAlt}
-            fill
-            className="object-cover object-center"
-            sizes="(max-width: 768px) 100vw, 40vw"
-          />
-        </div>
-      </div>
-    );
-
-    return wideCard.link ? (
-      <Link href={wideCard.link} className="block h-full group">
-        {card}
-      </Link>
-    ) : (
-      card
-    );
-  };
+  const [featured, setFeatured] = useState<number | null>(null);
 
   return (
-    <section ref={sectionRef} className="py-16 md:py-24 bg-[#F9FAF5]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl md:text-4xl lg:text-5xl font-normal text-[#1A3E29] mb-10 md:mb-14">
-          {title}
-        </h2>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,2.5fr)_minmax(0,1fr)_minmax(0,1fr)] gap-5 md:gap-6">
-          {renderWideCard()}
-
-          {smallCards.map((card) => {
-              if (card.type !== "small") return null;
-              const content = (
-                <div
-                  className="core-feature-card relative rounded-[20px] p-6 md:p-8 min-h-[220px] lg:min-h-[282px] flex flex-col justify-between group transition-shadow hover:shadow-lg h-full"
-                  style={{ backgroundColor: card.bgColor }}
-                >
-                  <div
-                    className="absolute inset-0 opacity-[0.35] pointer-events-none rounded-[20px] overflow-hidden"
-                    aria-hidden
-                  >
-                    <div className="absolute -bottom-16 -left-16 w-60 h-60 rounded-full bg-white/40" />
-                    <div className="absolute -top-6 right-8 w-20 h-20 rounded-full bg-white/30" />
+    <section className="sustainability-core mx-auto w-[calc(100%-32px)] max-w-[1244px]">
+      <h2 className="sustainability-heading mb-6 lg:mb-[14px]">{title}</h2>
+      <div className="flex flex-col gap-8 md:max-lg:grid md:max-lg:grid-cols-2 lg:w-[calc(100%+5px)] lg:flex-row lg:gap-4">
+        {items.map((card, index) => {
+          const defaultMobile = index === 0;
+          const defaultDesktop = index === 1;
+          const desktopWide = featured === null ? defaultDesktop : featured === index;
+          const mobileWide = featured === null ? defaultMobile : featured === index;
+          const content = (
+            <>
+              <h3 className="sr-only">{card.title}</h3>
+              <div aria-hidden="true" className="core-feature-compact pointer-events-none absolute inset-0 overflow-hidden rounded-[20px] bg-[#E1EEBF] px-[13px] pt-4 shadow-[0_0_12px_rgb(0_0_0/8%)]">
+                <span aria-hidden="true" className="pointer-events-none absolute top-[121px] -left-[81px] size-[242px] rounded-full bg-white/30" />
+                <span aria-hidden="true" className="pointer-events-none absolute top-[110px] left-[78px] size-[73px] rounded-full bg-white/30" />
+                <p className="relative max-w-[calc(100%-14px)] text-2xl leading-[1.5] font-semibold">{card.title}</p>
+                {card.link && (
+                  <span className="absolute right-[13px] bottom-7 grid size-10 place-items-center rounded-full bg-[#1A3E29] text-[#E1EEBF]">
+                    <ArrowUpRight aria-hidden="true" className="size-6" strokeWidth={3.5} />
+                  </span>
+                )}
+              </div>
+              <div className="core-feature-detail-track relative">
+                <div className="min-h-0 overflow-clip rounded-[20px]">
+                  <div className="core-feature-detail sustainability-glass flex min-h-[538px] flex-col gap-5 rounded-[20px] p-5 md:max-lg:min-h-[282px] md:max-lg:flex-row md:max-lg:items-center lg:min-h-[282px] lg:flex-row lg:items-center lg:gap-2 lg:px-4 lg:py-2">
+                <div className="min-w-0 flex-1 space-y-2 lg:min-h-[236px]">
+                  <p aria-hidden="true" className="max-w-[310px] text-2xl leading-[1.5] font-semibold">{card.title}</p>
+                  <p className="text-lg leading-[1.5] text-[#1A3E29]/60 lg:text-[#404040]">{card.description}</p>
+                </div>
+                {card.image && (
+                  <div className="relative h-[236px] w-full shrink-0 overflow-hidden rounded-[16px] md:w-[44.5%]">
+                    <Image src={card.image} alt={card.imageAlt ?? ""} fill className={index === 1 ? "scale-[1.12] object-cover object-[center_65%]" : "object-cover"} sizes="(min-width: 1024px) 286px, (min-width: 640px) 580px, 303px" />
                   </div>
-                  <h3 className="text-lg md:text-2xl font-semibold text-[#1A3E29] relative z-10 pr-12 leading-snug">
-                    {card.title}
-                  </h3>
-                  <div className="absolute bottom-6 right-6 w-12 h-12 rounded-full bg-[#1A3E29] flex items-center justify-center group-hover:scale-110 transition-transform">
-                    <ArrowUpRight className="w-5 h-5 text-white" />
+                )}
                   </div>
                 </div>
-              );
-
-              return card.link ? (
-                <Link key={card.title} href={card.link} className="block h-full">
-                  {content}
-                </Link>
-              ) : (
-                <div key={card.title}>{content}</div>
-              );
-            })}
-        </div>
+              </div>
+            </>
+          );
+          const className = `core-feature-card relative block min-h-[282px] min-w-0 rounded-[20px] outline-offset-4 focus-visible:outline-2 ${mobileWide ? "md:max-lg:col-span-2" : ""} ${desktopWide ? "lg:flex-[675_1_0%]" : "lg:flex-[271_1_0%]"}`;
+          if (!card.link) return <article key={card.title} data-mobile-wide={mobileWide} data-desktop-wide={desktopWide} className={className}>{content}</article>;
+          return (
+            <Link
+              key={card.title}
+              href={card.link}
+              data-mobile-wide={mobileWide}
+              data-desktop-wide={desktopWide}
+              className={className}
+              onPointerEnter={(event) => {
+                if (event.pointerType !== "touch") setFeatured(index);
+              }}
+              onFocus={(event) => {
+                if (event.currentTarget.matches(":focus-visible")) setFeatured(index);
+              }}
+              onClick={(event) => {
+                if (!window.matchMedia("(hover: hover)").matches && !mobileWide && window.innerWidth < 1024 && event.detail > 0) {
+                  event.preventDefault();
+                  setFeatured(index);
+                }
+              }}
+            >
+              {content}
+            </Link>
+          );
+        })}
       </div>
     </section>
   );

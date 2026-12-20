@@ -1993,3 +1993,126 @@ body:has(.agnl-not-found-page) a[aria-label="Chat on WhatsApp"] {
   height: 100%;
   pointer-events: none;
 }
+
+
+/* Ashar Alo Broiler Farming: Figma gLASS -4. The directional highlights
+   approximate the native refraction; the material fill and shadows are explicit. */
+.broiler-page {
+  --broiler-glass-shadow: 12px 12px 24px rgb(0 0 0 / 6%);
+  --broiler-glass-halo: 0 0 10px rgb(0 0 0 / 8%);
+}
+
+.broiler-page :is(.feature-card, .benefit-card) {
+  --glass-edge: 255 255 251;
+  --glass-mid: 253 255 247;
+  --glass-fade: 253 255 245;
+  --glass-highlight:
+    rgb(var(--glass-edge) / 97%) 0 2px,
+    rgb(var(--glass-edge) / 90%) 4px,
+    rgb(var(--glass-mid) / 89%) 8px,
+    rgb(var(--glass-mid) / 69%) 12px,
+    rgb(var(--glass-fade) / 47%) 16px,
+    rgb(var(--glass-fade) / 13%) 22px,
+    transparent 27px;
+  --glass-shade:
+    rgb(34 20 42 / 2.9%) 0 2px,
+    rgb(34 20 42 / 1.9%) 8px,
+    transparent 22px;
+  --glass-rim: inset 0 0 0 1px rgb(var(--glass-edge) / 76%);
+  background-color: rgb(255 255 255 / 12%);
+  background-image:
+    linear-gradient(to right, var(--glass-left-rim, transparent) 0 2px, transparent 3px),
+    linear-gradient(to top, var(--glass-highlight)),
+    linear-gradient(to left, var(--glass-highlight)),
+    linear-gradient(to bottom, var(--glass-shade)),
+    linear-gradient(to right, var(--glass-shade));
+  border-radius: 20px;
+  box-shadow: var(--glass-rim), var(--broiler-glass-shadow);
+  -webkit-backdrop-filter: blur(50px);
+  backdrop-filter: blur(50px);
+}
+
+/* Figma applies the 8% halo to the card and its overhanging badge,
+   separate from the panel's directional shadow. */
+.broiler-page .benefit-card {
+  --glass-left-rim: rgb(255 255 255 / 43%);
+  box-shadow: var(--glass-rim), var(--broiler-glass-shadow), var(--broiler-glass-halo);
+}
+
+.broiler-page .benefit-card > div:first-child {
+  filter: drop-shadow(0 0 5px rgb(0 0 0 / 8%));
+}
+
+.broiler-page .benefit-card:first-child > div:first-child {
+  filter: drop-shadow(12px 12px 12px rgb(0 0 0 / 6%))
+    drop-shadow(0 0 5px rgb(0 0 0 / 8%));
+}
+
+.broiler-page section:has(.benefits-grid) {
+  background-color: transparent;
+}
+
+@media (min-width: 64rem) {
+  .broiler-page section:has(.benefits-grid) {
+    background-color: rgb(255 255 255 / 20%);
+  }
+
+  .broiler-page .feature-card {
+    --glass-left-rim: rgb(255 255 255 / 62%);
+  }
+
+  .broiler-page .benefit-card {
+    --glass-left-rim: transparent;
+    --glass-edge: 255 255 253;
+    --glass-mid: 254 255 249;
+    --glass-fade: 253 255 247;
+  }
+}
+
+.broiler-page .stat-item > div:first-child {
+  background-color: rgb(255 255 255 / 60%);
+  box-shadow: var(--broiler-glass-halo);
+}
+
+/* These glass controls are scoped to Broiler, not their shared components. */
+.broiler-page nav .rounded-full.border:has(> span + span) {
+  background-color: rgb(255 255 255 / 8%);
+  border-color: transparent;
+  box-shadow: inset 1px 1px 2px rgb(255 255 255 / 19%),
+    inset -1px -1px 2px rgb(255 255 255 / 32%);
+}
+
+.broiler-page footer [class~="group/pill"] {
+  box-shadow: var(--broiler-glass-shadow);
+}
+
+.broiler-page footer [class~="group/pill"] > span:first-child {
+  padding: 1px;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0.42;
+}
+
+.broiler-page footer [class~="group/pill"] > div {
+  background-color: transparent;
+  background-image: none;
+  box-shadow: inset 3px 3px 5px rgb(0 0 0 / 9%),
+    inset -2px -2px 4px rgb(255 255 255 / 9%);
+  -webkit-backdrop-filter: blur(50px);
+  backdrop-filter: blur(50px);
+}
+
+.broiler-page footer button[aria-label="Back to top"] {
+  background-color: rgb(189 218 116 / 9%);
+  background-image: linear-gradient(135deg, rgb(0 0 0 / 5%), transparent 55%, rgb(255 255 255 / 18%));
+  border-color: transparent;
+  box-shadow: var(--broiler-glass-shadow), inset -1px -1px 2px rgb(255 255 255 / 31%);
+  -webkit-backdrop-filter: blur(50px);
+  backdrop-filter: blur(50px);
+}
+
+@media (hover: hover) {
+  .broiler-page footer button[aria-label="Back to top"]:hover {
+    background-color: rgb(255 255 255 / 30%);
+  }
+}

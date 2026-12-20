@@ -1,14 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Image from "next/image";
-import { ChevronDown, ChevronRight } from "lucide-react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
+import { ChevronDown } from "lucide-react";
 import type { ImpactAccordion } from "@/types/sustainability";
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 interface Props {
   title: string;
@@ -17,143 +12,69 @@ interface Props {
   accordions: ImpactAccordion[];
 }
 
+const desktopQuery = "(min-width: 1024px)";
+const subscribeDesktop = (callback: () => void) => {
+  const media = window.matchMedia(desktopQuery);
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change", callback);
+};
+const readDesktop = () => window.matchMedia(desktopQuery).matches;
+
 export default function ImpactSection({ title, image, imageAlt, accordions }: Props) {
-  const defaultId =
-    accordions.find((a) => a.defaultOpen)?.id ?? accordions[0]?.id ?? "";
-  const [activeId, setActiveId] = useState(defaultId);
-  const sectionRef = useRef<HTMLElement>(null);
-  const contentRefs = useRef<Record<string, HTMLDivElement | null>>({});
-
-  useGSAP(
-    () => {
-      gsap.fromTo(
-        ".impact-col",
-        { y: 50, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          stagger: 0.2,
-          ease: "power2.out",
-          immediateRender: false,
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 75%",
-            once: true,
-          },
-        }
-      );
-    },
-    { scope: sectionRef }
-  );
-
-  const toggleAccordion = (id: string) => {
-    const prevId = activeId;
-    const nextId = activeId === id ? "" : id;
-
-    if (prevId && contentRefs.current[prevId]) {
-      gsap.to(contentRefs.current[prevId], {
-        height: 0,
-        opacity: 0,
-        duration: 0.35,
-        ease: "power2.inOut",
-      });
-    }
-
-    if (nextId && contentRefs.current[nextId]) {
-      const el = contentRefs.current[nextId];
-      gsap.set(el, { height: "auto", opacity: 1 });
-      const height = el.scrollHeight;
-      gsap.fromTo(
-        el,
-        { height: 0, opacity: 0 },
-        { height, opacity: 1, duration: 0.4, ease: "power2.out" }
-      );
-
-      const points = el.querySelectorAll(".impact-point");
-      gsap.from(points, {
-        x: -12,
-        opacity: 0,
-        duration: 0.3,
-        stagger: 0.08,
-        delay: 0.15,
-        ease: "power2.out",
-      });
-    }
-
-    setActiveId(nextId);
-  };
-
+  const desktop = useSyncExternalStore(subscribeDesktop, readDesktop, () => false);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const defaultItem = accordions.find((item) => desktop ? item.desktopDefaultOpen : item.defaultOpen);
+  const activeId = selectedId ?? defaultItem?.id ?? accordions[0]?.id ?? "";
+  const activeItem = accordions.find((item) => item.id === activeId) ?? defaultItem;
   return (
-    <section ref={sectionRef} className="py-16 md:py-24 bg-[#F9FAF5]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl md:text-4xl lg:text-5xl font-normal text-[#1A3E29] mb-10 md:mb-14">
-          {title}
-        </h2>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start">
-          <div className="impact-col space-y-3">
-            {accordions.map((item) => {
-              const isOpen = activeId === item.id;
-              return (
-                <div
-                  key={item.id}
-                  className={`rounded-lg overflow-hidden transition-colors border ${
-                    isOpen
-                      ? "bg-white/80 border-[#DFDFDF]"
-                      : "bg-white/60 border-[#201D1D]/20"
-                  }`}
+    <section className="sustainability-impact mx-auto w-[calc(100%-32px)] max-w-[1244px]">
+      <h2 className="sustainability-heading mb-6 lg:mb-[22px]">{title}</h2>
+      <div className="grid gap-4 lg:w-[calc(100%-4px)] lg:grid-cols-2 lg:items-start">
+        <div className="impact-col order-2 flex flex-col gap-4 lg:order-1 lg:min-h-[324px]">
+          {accordions.map((item) => {
+            const isOpen = activeId === item.id;
+            return (
+              <div key={item.id} className={isOpen ? "sustainability-glass rounded-[10px] lg:min-h-[188px]" : "shadow-[inset_0_-1px_rgb(26_62_41/40%)] lg:shadow-[inset_0_-1px_rgb(32_29_29/10%)]"}>
+                <button
+                  type="button"
+                  id={`sustainability-trigger-${item.id}`}
+                  aria-controls={`sustainability-panel-${item.id}`}
+                  aria-expanded={isOpen}
+                  onClick={() => setSelectedId(item.id)}
+                  className={`flex h-[46px] w-full cursor-pointer items-center justify-between gap-4 rounded-t-[inherit] py-2 pr-3 pl-2 text-left text-lg leading-[1.5] hover:bg-white/25 focus-visible:outline-2 lg:h-[52px] lg:pr-6 lg:text-2xl lg:font-medium ${isOpen ? "border-b border-white/60 font-medium lg:border-b-0" : "font-normal"}`}
                 >
-                  <button
-                    type="button"
-                    onClick={() => toggleAccordion(item.id)}
-                    className="w-full flex items-center justify-between px-4 py-4 md:px-5 md:py-5 text-left"
-                  >
-                    <span className="text-lg md:text-2xl font-medium text-[#1A3E29]">
-                      {item.title}
-                    </span>
-                    {isOpen ? (
-                      <ChevronDown className="w-5 h-5 text-[#8E8E8E] flex-shrink-0" />
-                    ) : (
-                      <ChevronRight className="w-5 h-5 text-[#8E8E8E] flex-shrink-0" />
-                    )}
-                  </button>
-
-                  <div
-                    ref={(el) => {
-                      contentRefs.current[item.id] = el;
-                    }}
-                    className="overflow-hidden"
-                    style={{
-                      height: item.defaultOpen ? "auto" : 0,
-                      opacity: item.defaultOpen ? 1 : 0,
-                    }}
-                  >
-                    <ul className="px-4 pb-5 md:px-5 md:pb-6 space-y-3">
-                      {item.points.map((point) => (
-                        <li
-                          key={point}
-                          className="impact-point text-base md:text-xl font-light text-[#201D1D] leading-relaxed"
-                        >
-                          {point}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                  {item.title}
+                  <ChevronDown
+                    aria-hidden="true"
+                    className={`size-6 shrink-0 text-[#201D1D] lg:text-[#8E8E8E] ${isOpen ? "rotate-180 lg:rotate-0" : "lg:-rotate-90"}`}
+                    strokeWidth={2.5}
+                  />
+                </button>
+                <div
+                  id={`sustainability-panel-${item.id}`}
+                  aria-labelledby={`sustainability-trigger-${item.id}`}
+                  aria-hidden={!isOpen}
+                  hidden={!isOpen}
+                  className="overflow-hidden"
+                >
+                  <ul className="list-disc py-2 pr-2 pl-8 text-base leading-[1.5] font-light text-[#1A3E29]/80 marker:text-[10px] lg:text-xl lg:text-[#404040]">
+                    {(desktop ? item.desktopPoints ?? item.points : item.points).map((point) => (
+                      <li className="impact-point" key={point}>{point}</li>
+                    ))}
+                  </ul>
                 </div>
-              );
-            })}
-          </div>
-
-          <div className="impact-col relative w-full aspect-[4/3] rounded-lg overflow-hidden shadow-[0_12px_40px_rgba(0,0,0,0.1)]">
-            <Image
-              src={image}
-              alt={imageAlt}
-              fill
-              className="object-cover"
-              sizes="(max-width: 1024px) 100vw, 50vw"
-            />
-          </div>
+              </div>
+            );
+          })}
+        </div>
+        <div className="impact-col relative order-1 aspect-[343/290] overflow-hidden rounded-lg md:max-lg:aspect-[2/1] lg:order-2 lg:aspect-[612/324]">
+          <Image
+            src={activeItem?.image ?? image}
+            alt={activeItem?.imageAlt ?? imageAlt}
+            fill
+            className="object-cover"
+            sizes="(min-width: 1024px) 612px, (min-width: 640px) 680px, 343px"
+          />
         </div>
       </div>
     </section>

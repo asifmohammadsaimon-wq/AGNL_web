@@ -113,7 +113,7 @@ export default function Header() {
     >
       {/* Solid layer: always on for other pages, fades in after scroll on home */}
       <div
-        className={`absolute inset-0 -z-10 bg-[#0D401C] transition-opacity duration-300 ${
+        className={`absolute inset-0 -z-10 bg-[#0D401C] in-[.broiler-page]:bg-[#1A3E29] transition-opacity duration-300 ${
           isSolid ? "opacity-100" : "opacity-0"
         }`}
       />
@@ -207,7 +207,7 @@ export default function Header() {
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="hidden sm:flex items-center rounded-full border border-white/40 p-0.5 text-sm font-medium">
+            <div className="hidden sm:flex items-center rounded-full border border-white/40 p-0.5 text-sm font-medium in-[.broiler-page]:gap-2 in-[.broiler-page]:bg-white/10 in-[.broiler-page]:px-2 in-[.broiler-page]:py-2">
               <span className="rounded-full bg-[#C1D06D] text-[#1A3E29] px-3 py-1">
                 English
               </span>

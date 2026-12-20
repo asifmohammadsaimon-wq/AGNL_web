@@ -10,6 +10,7 @@ import type { BenefitItem } from "@/types/ashar-alo";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 interface Props {
+  puzzleCallouts?: boolean;
   title: string;
   subtitle: string;
   graphic?: string;
@@ -18,6 +19,7 @@ interface Props {
 }
 
 export default function FarmerBenefits({
+  puzzleCallouts = false,
   title,
   subtitle,
   graphic,
@@ -69,9 +71,9 @@ export default function FarmerBenefits({
   );
 
   return (
-    <section ref={sectionRef} className="py-12 md:py-16 bg-white">
+    <section ref={sectionRef} className={puzzleCallouts ? "bg-[#F9FCF4] py-8" : "py-12 md:py-16 bg-white"}>
       <div className="page-shell">
-        <div className="mb-10 md:mb-12">
+        <div className={puzzleCallouts ? "mb-4" : "mb-10 md:mb-12"}>
           <h2 className="text-[32px] md:text-[40px] lg:text-[48px] font-normal leading-[1.5] text-[#1A3E29] mb-5">
             {title}
           </h2>
@@ -85,12 +87,14 @@ export default function FarmerBenefits({
 
         <div
           className={`benefits-grid grid grid-cols-1 gap-8 ${
-            hasGraphic ? "lg:grid-cols-2 lg:gap-12 items-center" : "sm:grid-cols-2"
+            puzzleCallouts ? "lg:grid-cols-[1.1fr_1fr] items-center" : hasGraphic ? "lg:grid-cols-2 lg:gap-12 items-center" : "sm:grid-cols-2"
           }`}
         >
           <div
             className={
-              hasGraphic
+              puzzleCallouts
+                ? "grid sm:grid-cols-2 gap-x-5 gap-y-20 pt-14 lg:gap-y-24"
+                : hasGraphic
                 ? "grid grid-cols-1 sm:grid-cols-2 gap-5"
                 : "contents sm:grid sm:grid-cols-2 sm:gap-6"
             }
@@ -98,9 +102,9 @@ export default function FarmerBenefits({
             {items.map((item) => (
               <div
                 key={item.title}
-                className="benefit-card text-center px-2 py-2"
+                className={`benefit-card text-center ${puzzleCallouts ? "relative rounded-[22px] bg-gradient-to-br from-[#F6F9F0] to-[#FEFFF9] px-4 pb-5 pt-11 shadow-[4px_7px_20px_#1a3e2924] flex flex-col items-center justify-center" : "px-2 py-2"}`}
               >
-                <div className="mx-auto mb-4 w-[90px] h-[90px] relative">
+                <div className={`w-[90px] h-[90px] ${puzzleCallouts ? "absolute left-1/2 -translate-x-1/2 -top-[60px] overflow-hidden rounded-full" : "relative mx-auto mb-4"}`}>
                   {item.icon ? (
                     <Image
                       src={item.icon}
@@ -115,10 +119,10 @@ export default function FarmerBenefits({
                     </div>
                   )}
                 </div>
-                <h3 className="font-normal text-[#1A3E29] mb-2 text-lg leading-snug">
+                <h3 className="font-normal text-[#1A3E29] mb-2 text-lg leading-snug in-[.broiler-page]:max-w-[14em] in-[.broiler-page]:text-balance in-[.broiler-page]:mb-4">
                   {item.title}
                 </h3>
-                <p className="text-sm md:text-base text-[#1A3E29]/60 leading-relaxed">
+                <p className={puzzleCallouts ? "text-sm leading-normal text-[#516c58] font-light" : "text-sm md:text-base text-[#1A3E29]/60 leading-relaxed"}>
                   {item.description}
                 </p>
               </div>
@@ -126,7 +130,7 @@ export default function FarmerBenefits({
           </div>
 
           {hasGraphic && graphic && (
-            <div className="benefits-graphic relative w-full max-w-[562px] mx-auto aspect-[562/609]">
+            <div className={`benefits-graphic relative w-full mx-auto ${puzzleCallouts ? "max-w-[585px] aspect-[1170/1260]" : "max-w-[562px] aspect-[562/609]"}`}>
               <Image
                 src={graphic}
                 alt={graphicAlt ?? ""}

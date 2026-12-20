@@ -20,15 +20,16 @@ export default function AsharAloBroilerPage() {
     asharAloContent;
 
   return (
-    <>
+    <div className="broiler-page bg-[#F8FBF1] text-[#1A3E29]">
       <Header />
-      <main className="bg-white min-h-screen">
+      <main className="overflow-x-clip [&_h2]:leading-[1.2] lg:[&_h2]:text-[clamp(2.25rem,3.34vw,3rem)] lg:[&_.page-shell]:px-[min(6.6vw,95px)]">
         <ProjectHero
           title={hero.title}
           breadcrumb={hero.breadcrumb}
           bgColor={hero.bgColor}
         />
         <ProjectIntro
+          cutout
           title={intro.title}
           subtitle={intro.subtitle}
           description={intro.description}
@@ -44,6 +45,7 @@ export default function AsharAloBroilerPage() {
           frames={supportModel.frames}
         />
         <FarmerBenefits
+          puzzleCallouts
           title={benefits.title}
           subtitle={benefits.subtitle}
           graphic={benefits.graphic}
@@ -51,12 +53,13 @@ export default function AsharAloBroilerPage() {
           items={benefits.items}
         />
         <ProjectTestimonials
+          scrollRow
           title={testimonials.title}
           items={testimonials.items}
         />
         <ProjectStats items={stats} />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

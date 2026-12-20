@@ -61,12 +61,12 @@ const linkClass =
 export function Footer() {
   return (
     <footer id="footer" className="bg-[#1A3E29] font-outfit text-white">
-      <div className="page-shell py-10 lg:py-12">
-        <div className="flex flex-col items-center gap-10 lg:flex-row lg:items-center lg:gap-16">
+      <div className="page-shell py-10 lg:py-12 in-[.broiler-page]:xl:px-16">
+        <div className="flex flex-col items-center gap-10 lg:flex-row lg:items-center lg:gap-16 in-[.broiler-page]:xl:gap-20">
           {/* Logo */}
           <Link
             href="/"
-            className="relative h-[40px] w-[160px] shrink-0"
+            className="relative h-[40px] w-[160px] shrink-0 in-[.broiler-page]:xl:h-[52px] in-[.broiler-page]:xl:w-[212px]"
             aria-label="Agrigate home"
           >
             <Image

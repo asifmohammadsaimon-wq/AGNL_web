@@ -6,13 +6,13 @@
       { "label": "Projects", "href": "/projects" },
       { "label": "Ashar Alo Poultry Farming" }
     ],
-    "bgColor": "#E2ECBF"
+    "bgColor": "#BDDA74"
   },
   "intro": {
     "title": "Ashar Alo Poultry Farming",
     "subtitle": "What is Ashar Alo BF?",
     "description": "Ashar Alo Poultry Farming is a support model where farmers can raise poultry without worrying about money or selling the chickens. Agrigate stands beside the farmer by providing chicks, feed, medicine, and expert guidance, while the farmer takes care of the chickens in their own shed. Agrigate also takes full responsibility for selling the poultry in the market. It's built for farmers who want to work hard and earn steadily—without the stress of investment, price fluctuation, or market risk.",
-    "image": "/projects/ashar-alo/farmer-portrait.png",
+    "image": "/projects/ashar-alo/farmer-intro-group.png",
     "imageAlt": "Poultry farmer holding a broiler chicken"
   },
   "features": [
@@ -57,7 +57,7 @@
     "title": "Farmer Benefits",
     "subtitle": "How Do Farmers Benefit from this",
     "graphic": "/projects/ashar-alo/benefits-graphic.png",
-    "graphicAlt": "Integrated broiler farming support puzzle illustration",
+    "graphicAlt": "Four interlocking pieces: feed and medicine, chicks provided, market linkage, and chicken shed.",
     "items": [
       {
         "icon": "/projects/ashar-alo/benefit-inputs.png",

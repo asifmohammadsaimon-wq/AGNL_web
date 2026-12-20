@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { Outfit } from "next/font/google";
+import localFont from "next/font/local";
 // Next.js handles CSS imports; suppress the editor-only missing declaration warning.
 // @ts-ignore: CSS modules are supported by Next.js
 import "./globals.css";
@@ -8,21 +7,27 @@ import { GTM } from "../components/GTM";
 import { GlobalWhatsAppIcon } from "@/components/GlobalWhatsapp";
 import ToastProvider from "@/components/ToastProvider";
 
-// Load Outfit
-const outfit = Outfit({
-  weight: ["300", "400", "500", "600", "700"],
-  subsets: ["latin"],
+// Keep the existing typefaces without fetching fonts during dev or build.
+const outfit = localFont({
+  src: "../assets/Outfit-Variable.ttf",
+  weight: "300 700",
   display: "swap",
 });
 
-// Load Geist fonts
-const geistSans = Geist({
+const geistSans = localFont({
+  src: "../assets/Geist-Variable.ttf",
+  weight: "100 900",
   variable: "--font-geist-sans",
-  subsets: ["latin"],
+  display: "swap",
 });
-const geistMono = Geist_Mono({
+
+const geistMono = localFont({
+  src: "../assets/GeistMono-Variable.ttf",
+  weight: "100 900",
   variable: "--font-geist-mono",
-  subsets: ["latin"],
+  display: "swap",
+  adjustFontFallback: false,
+  fallback: ["monospace"],
 });
 
 export const metadata: Metadata = {

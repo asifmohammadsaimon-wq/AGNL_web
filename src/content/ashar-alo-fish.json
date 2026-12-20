@@ -2,39 +2,53 @@
   "hero": {
     "title": "Where Vision Meets Execution",
     "breadcrumb": [
-      { "label": "Home", "href": "/" },
-      { "label": "Projects", "href": "/projects" },
-      { "label": "Ashar Alo Fish Farming" }
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Projects",
+        "href": "/projects"
+      },
+      {
+        "label": "Ashar Alo Fish Farming"
+      }
     ],
-    "bgColor": "#E2ECBF"
+    "bgColor": "#BDDA74",
+    "mobileCurrentLabel": "Ashar Alo Fish farming"
   },
   "intro": {
     "title": "Ashar Alo Fish Farming",
     "subtitle": "What is Ashar Alo Fish Farming?",
-    "description": "Ashar Alo Fish Farming helps farmers grow fish profitably with minimal risk. Agrigate provides feed, medicine, expert guidance, and market support through a simple 4-month cycle. Farmers can stock Tilapia, Pangash, Rui, Katla, Mrigal, Pabda, and Gulsha while focusing on pond care.",
-    "image": "/projects/ashar-alo/fish/farmer-portrait.png",
-    "imageAlt": "Fish farmer holding a fresh catch"
+    "description": "Ashar Alo Fish Farming by Agrigate helps farmers grow fish profitably with minimal risk by providing high-quality feed, medicines, expert guidance, and market support. Farmers can stock any type of fingerlings, including Tilapia, Pangash, Rui, Katla, Mrigal, Pabda, and Gulsha, while Agrigate manages feeding and guideline. After 4 months, when the fish are ready, Agrigate sells them in the local market. Farmers earn profit from the sale without upfront costs, reducing risk and ensuring stable income from sustainable fish farming.",
+    "art": {
+      "desktop": "/projects/ashar-alo/fish/portrait-desktop.png",
+      "mobile": "/projects/ashar-alo/fish/portrait-mobile.png",
+      "alt": "Fish farmer holding a fresh catch",
+      "width": 360,
+      "height": 466
+    }
   },
   "features": [
     {
-      "icon": "/projects/ashar-alo/fish/icon-risk-free.png",
+      "icon": "/projects/ashar-alo/fish/feature-risk.png",
       "title": "Risk-Free Farming",
-      "description": "Farmers grow fish without upfront costs — feed, medicines, and guidance are provided by Agrigate."
+      "description": "Farmers grow fish without upfront costs; feed, medicines, and guidance are provided by Agrigate."
     },
     {
-      "icon": "/projects/ashar-alo/fish/icon-fingerlings.png",
+      "icon": "/projects/ashar-alo/fish/feature-fingerlings.png",
       "title": "Any Fingerlings Allowed",
-      "description": "Farmers can stock Tilapia, Pangash, Rui, Katla, Mrigal, Pabda, and Gulsha fingerlings."
+      "description": "Farmers can stock any type of macher pona, including Tilapia, Pangash, Rui, Katla, Mrigal, Pabda, and Gulsha."
     },
     {
-      "icon": "/projects/ashar-alo/fish/icon-pond-care.png",
+      "icon": "/projects/ashar-alo/fish/feature-pond.png",
       "title": "Farmer Focuses on Care",
-      "description": "Farmers manage the pond with care while Agrigate provides technical support and feeding guidance."
+      "description": "Farmers have to manage the pond with care while Agrigate provides technical support and feeding guidance."
     },
     {
-      "icon": "/projects/ashar-alo/fish/icon-profit.png",
+      "icon": "/projects/ashar-alo/fish/feature-profit.png",
       "title": "Profit Without Hassle",
-      "description": "Agrigate harvests and sells the fish — farmers receive stable profit without market price worries."
+      "description": "Agrigate harvests and sells the fish; farmers receive stable profit without worrying about market price or losses."
     }
   ],
   "supportModel": {
@@ -55,73 +69,182 @@
   },
   "benefits": {
     "title": "Farmer Benefits",
-    "subtitle": "How Do Farmers Benefit From This",
-    "graphic": "/projects/ashar-alo/fish/puzzle-benefits.png",
-    "graphicAlt": "Integrated fish farming support puzzle illustration",
+    "subtitle": "How Do Farmers Benefit from this",
     "items": [
       {
-        "title": "Inputs Provided (Feed & Medicine)",
-        "description": "Agrigate supplies all required fish feed and medicine directly to the pond, ensuring quality nutrition and health support."
+        "title": [
+          "Inputs Provided",
+          "(Feed & Medicine)"
+        ],
+        "description": "Agrigate supplies all required fish feed and medicines throughout the farming cycle, so farmers do not need to buy or manage inputs from the market."
       },
       {
-        "title": "Fish Care Specialist",
-        "description": "Trained fish advisors provide expert guidance on stocking, feeding schedules, water quality, and disease prevention."
+        "title": [
+          "Fish Care",
+          "Specialist"
+        ],
+        "description": "Agrigate provides expert advice and guidance through trained Fish Advisors who help farmers with feeding, pond management, and fish health to ensure optimal growth."
       },
       {
-        "title": "Market Linkage Managed by Agrigate",
-        "description": "Agrigate handles harvesting and selling fish in the market, connecting farmers to reliable buyers at fair prices."
+        "title": [
+          "Market Linkage Managed by",
+          "Agrigate"
+        ],
+        "description": "Agrigate takes responsibility for harvesting and selling the fish in the market, freeing farmers from pricing, buyer search, and market risks."
       },
       {
-        "title": "Farmer's Role (Fingerlings & Pond Care)",
-        "description": "The farmer provides fingerlings and maintains the pond — the foundation of successful fish farming."
+        "title": [
+          "Farmer’s Role",
+          "(Fingerlings & Pond Care)"
+        ],
+        "description": "Farmers provide any type of fish fingerlings (macher pona) and maintain their pond or river. They focus on care and monitoring."
       }
-    ]
+    ],
+    "art": {
+      "desktop": "/projects/ashar-alo/fish/benefits-desktop.png",
+      "mobile": "/projects/ashar-alo/fish/benefits-mobile.png",
+      "alt": "Integrated fish farming support puzzle illustration",
+      "width": 359,
+      "height": 386
+    },
+    "badge": "/projects/ashar-alo/fish/benefit-mark.png"
   },
   "testimonials": {
     "title": "Testimonials",
     "items": [
       {
-        "image": "/projects/ashar-alo/fish/testimonial-1.jpg",
+        "image": "/projects/ashar-alo/fish/review-poster-1.png",
         "alt": "Fish farmer testimonial 01",
-        "videoUrl": "https://youtu.be/b7TCPnQO05o?si=Tirq69UKa__poBkO"
+        "videoUrl": "https://youtu.be/b7TCPnQO05o?si=Tirq69UKa__poBkO",
+        "crop": {
+          "offsetX": -101,
+          "offsetY": -14,
+          "width": 728,
+          "height": 413,
+          "cardWidth": 417,
+          "image": {
+            "x": 0,
+            "y": 0,
+            "width": 100,
+            "height": 100
+          }
+        },
+        "mobileCrop": {
+          "cardWidth": 269.431,
+          "offsetX": -65.258,
+          "offsetY": -9.046,
+          "width": 470.373,
+          "height": 266.846,
+          "controlX": 115.655
+        },
+        "mobilePlay": "/projects/ashar-alo/fish/review-play-mobile-1.svg"
       },
       {
-        "image": "/projects/ashar-alo/fish/testimonial-2.jpg",
+        "image": "/projects/ashar-alo/fish/review-poster-2.png",
         "alt": "Fish farmer testimonial 02",
-        "videoUrl": "https://youtu.be/nON7-rmRjCk?si=9fqodRfqBgjInQFo"
+        "videoUrl": "https://youtu.be/nON7-rmRjCk?si=9fqodRfqBgjInQFo",
+        "crop": {
+          "offsetX": -74,
+          "offsetY": 0,
+          "width": 653,
+          "height": 367,
+          "cardWidth": 418,
+          "image": {
+            "x": -9.87,
+            "y": -1.44,
+            "width": 101.78,
+            "height": 101.44
+          }
+        },
+        "mobileCrop": {
+          "cardWidth": 270.077,
+          "offsetX": -47.813,
+          "offsetY": 0,
+          "width": 421.914,
+          "height": 237.125,
+          "controlX": 115.654
+        },
+        "mobilePlay": "/projects/ashar-alo/fish/review-play-mobile-2.svg"
       },
       {
-        "image": "/projects/ashar-alo/fish/testimonial-3.jpg",
+        "image": "/projects/ashar-alo/fish/review-poster-3.png",
         "alt": "Fish farmer testimonial 03",
-        "videoUrl": "https://youtu.be/85Vx0ZRPsCk?si=hxBZSsy16Mm0py1H"
+        "videoUrl": "https://youtu.be/85Vx0ZRPsCk?si=hxBZSsy16Mm0py1H",
+        "crop": {
+          "offsetX": -53,
+          "offsetY": -20,
+          "width": 761,
+          "height": 420,
+          "cardWidth": 417,
+          "image": {
+            "x": -5.78,
+            "y": 2.36,
+            "width": 88.95,
+            "height": 91.29
+          }
+        },
+        "mobileCrop": {
+          "cardWidth": 269.431,
+          "offsetX": -34.243,
+          "offsetY": -12.922,
+          "width": 491.695,
+          "height": 271.369,
+          "controlX": 115.656
+        },
+        "mobilePlay": "/projects/ashar-alo/fish/review-play-mobile-3.svg"
       },
       {
-        "image": "/projects/ashar-alo/fish/testimonial-4.jpg",
+        "image": "/projects/ashar-alo/fish/review-poster-4.png",
         "alt": "Fish farmer testimonial 04",
-        "videoUrl": "https://youtu.be/OTUHguUW9VQ?si=Dx_lh6qu4zEVMOCn"
+        "videoUrl": "https://youtu.be/OTUHguUW9VQ?si=Dx_lh6qu4zEVMOCn",
+        "crop": {
+          "offsetX": -41,
+          "offsetY": 0,
+          "width": 669,
+          "height": 388,
+          "cardWidth": 418,
+          "image": {
+            "x": -6.28,
+            "y": -0.44,
+            "width": 100.89,
+            "height": 97.09
+          }
+        },
+        "mobileCrop": {
+          "cardWidth": 270.077,
+          "offsetX": -26.491,
+          "offsetY": 0,
+          "width": 432.252,
+          "height": 250.693,
+          "controlX": 115.655
+        },
+        "mobilePlay": "/projects/ashar-alo/fish/review-play-mobile-3.svg"
       }
-    ]
+    ],
+    "mobileTitle": "Customer Reviews",
+    "desktopPlay": "/projects/ashar-alo/fish/review-play.svg"
   },
   "stats": [
     {
-      "icon": "/projects/ashar-alo/fish/icon-fingerlings.png",
-      "value": "50 Tons+",
+      "icon": "/projects/ashar-alo/fish/stat-fish.png",
+      "value": "50Tons+",
       "label": "Fish Supplied Monthly"
     },
     {
-      "icon": "/projects/ashar-alo/fish/icon-farmers.png",
-      "value": "35+",
+      "icon": "/projects/ashar-alo/fish/stat-farmers.png",
+      "value": "35",
       "label": "Farmers Managing"
     },
     {
-      "icon": "/projects/ashar-alo/fish/icon-ponds.png",
-      "value": "105+",
+      "icon": "/projects/ashar-alo/fish/stat-ponds.png",
+      "value": "105",
       "label": "Ponds under Fish Farming"
     },
     {
-      "icon": "/projects/ashar-alo/fish/icon-employees.png",
+      "icon": "/projects/ashar-alo/fish/stat-employees.png",
       "value": "100+",
-      "label": "Active Employees"
+      "label": "Active Employees",
+      "mobileLabel": "Active Employee"
     }
   ]
 }

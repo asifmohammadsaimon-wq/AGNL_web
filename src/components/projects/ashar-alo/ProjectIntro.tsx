@@ -10,6 +10,7 @@ import type { ProjectFeature } from "@/types/ashar-alo";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 interface Props {
+  cutout?: boolean;
   title: string;
   subtitle: string;
   description: string;
@@ -19,6 +20,7 @@ interface Props {
 }
 
 export default function ProjectIntro({
+  cutout = false,
   title,
   subtitle,
   description,
@@ -85,23 +87,23 @@ export default function ProjectIntro({
   );
 
   return (
-    <section ref={sectionRef} className="py-12 md:py-16 bg-white">
+    <section ref={sectionRef} className={`py-12 md:py-16 ${cutout ? "" : "bg-white"}`}>
       <div className="page-shell">
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,505px)_1fr] gap-10 lg:gap-10 items-start">
+        <div className={`grid grid-cols-1 gap-10 ${cutout ? "lg:grid-cols-[40.5%_1fr] items-center" : "lg:grid-cols-[minmax(0,505px)_1fr] items-start"}`}>
           <div className="intro-image relative w-full max-w-[505px] mx-auto lg:mx-0">
-            <div className="relative aspect-square rounded-full overflow-hidden bg-[#BDDA74]">
+            <div className={cutout ? "relative aspect-[1047/1388] mx-auto max-w-[340px] lg:max-w-none" : "relative aspect-square rounded-full overflow-hidden bg-[#BDDA74]"}>
               <Image
                 src={image}
                 alt={imageAlt}
                 fill
-                className="object-cover object-[center_15%]"
+                className={cutout ? "object-contain" : "object-cover object-[center_15%]"}
                 sizes="(max-width: 1024px) 80vw, 505px"
                 priority
               />
             </div>
           </div>
 
-          <div className="intro-text min-w-0 lg:pt-2">
+          <div className={`intro-text min-w-0 ${cutout ? "" : "lg:pt-2"}`}>
             <h2 className="text-[32px] md:text-[40px] lg:text-[48px] font-normal leading-[1.5] text-[#1A3E29] mb-5">
               {title}
             </h2>
@@ -111,7 +113,7 @@ export default function ProjectIntro({
               </p>
               <span className="h-px flex-1 bg-[#869B52]/40" />
             </div>
-            <p className="text-[#1A3E29]/60 leading-[1.5] text-base md:text-xl mb-8">
+            <p className="text-[#1A3E29]/60 leading-[1.5] text-base md:text-xl mb-8 in-[.broiler-page]:mb-5 in-[.broiler-page]:font-light in-[.broiler-page]:text-[#516c58]">
               {description}
             </p>
 
@@ -119,7 +121,7 @@ export default function ProjectIntro({
               {features.map((feature) => (
                 <div
                   key={feature.title}
-                  className="feature-card rounded-[20px] bg-black/[0.02] px-2.5 py-2.5 text-center min-h-[156px] flex flex-col items-center"
+                  className={`feature-card rounded-[20px] px-2.5 py-2.5 text-center min-h-[156px] flex flex-col items-center ${cutout ? "justify-center bg-gradient-to-br from-[#F7FAF1] to-[#FDFEF8] shadow-[6px_10px_22px_#1a3e2918] [&_p]:font-light [&_p]:text-[#516c58]" : "bg-black/[0.02]"}`}
                 >
                   <div className="w-[50px] h-[50px] mb-2.5 relative shrink-0 flex items-center justify-center">
                     <Image

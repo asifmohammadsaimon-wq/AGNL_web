@@ -12,11 +12,12 @@ import VideoModal from "@/components/shared/VideoModal";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 interface Props {
+  scrollRow?: boolean;
   title: string;
   items: TestimonialItem[];
 }
 
-export default function ProjectTestimonials({ title, items }: Props) {
+export default function ProjectTestimonials({ title, items, scrollRow = false }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
   const [selectedVideo, setSelectedVideo] = useState<{
     url: string;
@@ -47,14 +48,14 @@ export default function ProjectTestimonials({ title, items }: Props) {
   );
 
   return (
-    <section ref={sectionRef} className="py-12 md:py-16 bg-[#F8FBF1]">
+    <section ref={sectionRef} className={`bg-[#F8FBF1] ${scrollRow ? "pt-12 md:pt-16" : "py-12 md:py-16"}`}>
       <div className="page-shell">
         <h2 className="text-[32px] md:text-[40px] lg:text-[48px] font-normal leading-[1.5] text-[#1A3E29] mb-10 md:mb-12">
           {title}
         </h2>
 
         <div
-          className={`grid grid-cols-1 sm:grid-cols-2 ${
+          className={scrollRow ? "grid grid-flow-col auto-cols-[88%] sm:auto-cols-[calc((100%-20px)/2)] lg:auto-cols-[calc((100%-40px)/3)] gap-5 snap-x snap-mandatory overflow-x-auto [scrollbar-width:thin]" : `grid grid-cols-1 sm:grid-cols-2 ${
             items.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"
           } gap-5 md:gap-6`}
         >
@@ -70,7 +71,7 @@ export default function ProjectTestimonials({ title, items }: Props) {
               }}
               target="_blank"
               rel="noopener noreferrer"
-              className="testimonial-card group relative aspect-[417/356] rounded-2xl overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.08)] cursor-pointer"
+              className="testimonial-card group relative aspect-[417/356] snap-start rounded-2xl overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.08)] cursor-pointer"
             >
               <Image
                 src={item.image}
@@ -81,7 +82,7 @@ export default function ProjectTestimonials({ title, items }: Props) {
               />
               <div className="absolute inset-0 bg-black/10 group-hover:bg-black/25 transition-colors" />
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-[60px] h-[60px] rounded-full bg-[#E53935] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                <div className="w-[60px] h-[60px] rounded-full bg-[#E53935] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform in-[.broiler-page]:size-12 in-[.broiler-page]:border-4 in-[.broiler-page]:border-white/70 in-[.broiler-page]:bg-rose-500/45">
                   <Play className="w-6 h-6 text-white fill-white ml-1" />
                 </div>
               </div>
