@@ -1,44 +1,26 @@
-"use client";
-
-import type { TeamMember } from "@/types/team";
 import Image from "next/image";
+import type { TeamMember } from "@/types/team";
+import { teamCardSurface } from "./TeamDirectorCard";
 import TeamLinkedInButton from "./TeamLinkedInButton";
 
-interface Props {
-  member: TeamMember;
-}
+const desktopPortrait: Record<number, string> = {
+  5: "lg:right-[.37%] lg:h-[267px] lg:w-[53.23%]",
+  6: "lg:right-[2.49%] lg:h-[271px] lg:w-[53.98%]",
+  7: "lg:right-[2.99%] lg:h-[258px] lg:w-[50.5%]",
+};
 
-export default function TeamHodCard({ member }: Props) {
+export default function TeamHodCard({ member }: { member: TeamMember }) {
   return (
-    <article className="team-card relative isolate flex min-h-[372px] overflow-hidden rounded-[18px] bg-[#f9fcf3] shadow-[inset_0_2px_24px_rgba(70,90,45,0.08),8px_12px_22px_rgba(31,53,30,0.08)] md:min-h-[290px]">
-      <div className="relative z-10 flex w-[56%] flex-col items-start px-3 pt-5 pb-3 sm:pl-4 sm:pr-1 md:pt-5">
-        <div>
-          <h3 className="text-[25px] font-medium leading-[1.35] text-black">
-            {member.name}
-          </h3>
-          <p className="mt-2 text-[12px] leading-[1.45] text-black/70 whitespace-pre-line">
-            {member.title}
-          </p>
-          {member.description && (
-            <p className="mt-1 text-[12px] font-light leading-[1.45] text-black/65">
-              {member.description}
-            </p>
-          )}
-        </div>
-        {member.linkedin && (
-          <div className="mt-auto pt-3">
-            <TeamLinkedInButton href={member.linkedin} />
-          </div>
-        )}
+    <article className={`${teamCardSurface} min-h-[126px] max-lg:rounded-[8.277px] max-lg:shadow-[4.966px_4.966px_9.932px_#0000000f,inset_3px_3px_12px_#22351e06] lg:min-h-[290px] ${member.mobileOnly ? "lg:hidden" : ""}`}>
+      <div className={`absolute right-0 bottom-0 h-[119px] w-[57.47%] ${desktopPortrait[member.id] ?? ""}`}>
+        <Image src={member.image} alt={member.name} fill sizes="(max-width: 1023px) 96px, 217px" className="object-contain object-right-bottom" />
       </div>
-      <div className="absolute right-0 bottom-0 h-full w-[52%] max-w-[472px]">
-        <Image
-          src={member.image}
-          alt={member.name}
-          fill
-          sizes="(max-width: 767px) 48vw, 472px"
-          className="object-contain object-bottom"
-        />
+      <div className="relative z-10 pt-[7px] ml-2 w-[57%] lg:ml-[20.5px] lg:pt-9">
+        <h3 className="max-w-[85px] text-[14px] leading-[1.5] font-medium text-black lg:max-w-none lg:text-[clamp(23px,7.96cqw,32px)]">{member.name}</h3>
+        <p className="mt-[4.138px] text-[10px] leading-[1.5] font-light whitespace-pre-line text-black/65 lg:mt-2.5 lg:text-[clamp(14px,4.48cqw,18px)] lg:font-normal">{member.title}</p>
+      </div>
+      <div className="absolute z-10 bottom-[6px] left-2 flex lg:bottom-[17px] lg:left-[20.5px]">
+        <TeamLinkedInButton href={member.linkedin} name={member.name} compact />
       </div>
     </article>
   );

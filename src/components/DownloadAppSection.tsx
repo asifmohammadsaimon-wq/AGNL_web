@@ -27,6 +27,15 @@ const glassStoreButtonClasses = [
   "[@media(max-width:639px)]:w-full [@media(max-width:639px)]:min-w-0 [@media(max-width:639px)]:max-w-[253px]",
 ].join(" ");
 
+const farmersMobileBadgeClasses = [
+  "max-lg:h-[51px] max-lg:w-full max-lg:min-w-0 max-lg:max-w-none max-lg:gap-1.5 max-lg:px-1",
+  "max-lg:bg-[#201d1d1f] max-lg:bg-none max-lg:shadow-none max-lg:backdrop-blur-[7px]",
+  "max-lg:before:p-px max-lg:before:[background:linear-gradient(146deg,#ffffffb3_0%,#ffffff14_29%,#ffffff09_62%,#ffffff78_100%)]",
+  "max-lg:[&:hover]:bg-[#201d1d26] max-lg:[&:hover]:bg-none max-lg:[&:hover]:shadow-none max-lg:[&:hover]:translate-y-0",
+  "max-lg:[&>img]:h-6 max-lg:[&>span>span:first-child]:text-[8px] max-lg:[&>span>span:first-child]:leading-[12px] max-lg:[&>span>span:first-child]:opacity-100",
+  "max-lg:[&>span>span:last-child]:text-[16px] max-lg:[&>span>span:last-child]:leading-[15px] max-lg:[&>span>span:last-child]:font-normal",
+].join(" ");
+
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export interface DownloadAppSectionProps {
@@ -35,6 +44,7 @@ export interface DownloadAppSectionProps {
   appStoreUrl: string;
   playStoreUrl: string;
   phoneImage: string;
+  mobilePhoneImage?: string;
   phoneAlt: string;
   animateOnScroll?: boolean;
   classPrefix?: string;
@@ -82,6 +92,7 @@ export function DownloadAppSection({
   appStoreUrl,
   playStoreUrl,
   phoneImage,
+  mobilePhoneImage,
   phoneAlt,
   animateOnScroll = true,
   classPrefix = "download-app",
@@ -89,6 +100,7 @@ export function DownloadAppSection({
 }: DownloadAppSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const isGlass = variant === "glass";
+  const farmersMobile = isGlass && classPrefix === "farmers-cta";
   const phoneClass = `${classPrefix}-phone`;
   const textClass = `${classPrefix}-text`;
 
@@ -126,22 +138,28 @@ export function DownloadAppSection({
       ref={sectionRef}
       className={`relative overflow-hidden ${
         isGlass ? "min-h-[440px] md:min-h-[460px]" : "min-h-[520px] md:min-h-[640px]"
-      }`}
+      } ${farmersMobile ? "max-lg:min-h-[clamp(740px,226.4vw,849px)]!" : ""}`}
     >
+      {farmersMobile && (
+        <>
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,#5d6d59_0%,#6a7763_18%,#798264_39%,#6e7d4b_71%,#78825e_92%,#859070_100%)] lg:hidden" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,#7f847b_0%,#7a826a_18%,#717d50_39%,#6d7c49_59%,#707e4e_71%,#7e856a_92%,#8b947c_100%)] [mask-image:linear-gradient(to_right,transparent,#000)] lg:hidden" />
+        </>
+      )}
       {isGlass ? (
         <>
           <div
-            className="absolute inset-0 bg-cover bg-center scale-125 blur-[36px]"
+            className={`absolute inset-0 bg-cover bg-center scale-125 blur-[36px] ${farmersMobile ? "max-lg:hidden" : ""}`}
             style={{ backgroundImage: "url('/app-bg.png')" }}
           />
           <div
-            className="absolute inset-0"
+            className={`absolute inset-0 ${farmersMobile ? "max-lg:hidden" : ""}`}
             style={{
               background:
                 "linear-gradient(100deg, rgba(139,142,134,0.92) 0%, rgba(120,128,112,0.85) 45%, rgba(96,128,52,0.78) 100%)",
             }}
           />
-          <div className="absolute inset-0 backdrop-blur-xl bg-white/5" />
+          <div className={`absolute inset-0 backdrop-blur-xl bg-white/5 ${farmersMobile ? "max-lg:hidden" : ""}`} />
         </>
       ) : (
         <>
@@ -163,16 +181,16 @@ export function DownloadAppSection({
       <div
         className={`relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 ${
           isGlass ? "pt-12 md:pt-0 lg:min-h-[460px] flex" : "py-14 md:py-20 lg:py-24"
-        }`}
+        } ${farmersMobile ? "max-lg:px-0! max-lg:pt-[28.72px]!" : ""}`}
       >
         <div
           className={`grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 w-full ${
             isGlass ? "items-center" : "items-center"
-          }`}
+          } ${farmersMobile ? "max-lg:gap-[34.5px]" : ""}`}
         >
           <div
             className={`${phoneClass} flex justify-center lg:justify-start order-2 lg:order-1 ${
-              isGlass ? "self-end" : ""
+              isGlass ? (farmersMobile ? "self-end max-lg:relative" : "self-end") : ""
             }`}
           >
             <div
@@ -180,38 +198,43 @@ export function DownloadAppSection({
                 isGlass
                   ? "max-w-[340px] sm:max-w-[400px] lg:max-w-[480px] aspect-[6/5] origin-bottom scale-150"
                   : "max-w-[300px] sm:max-w-[340px] lg:max-w-[380px] aspect-[809/1087]"
-              }`}
+              } ${farmersMobile ? "max-lg:absolute max-lg:left-1/2 max-lg:top-[max(-112.56px,-30.016vw)] max-lg:-translate-x-1/2 max-lg:w-[min(375px,100vw)] max-lg:max-w-none! max-lg:shrink-0 max-lg:aspect-[1125/1792] max-lg:scale-100 max-lg:drop-shadow-none" : ""}`}
             >
-              <Image
-                src={phoneImage}
-                alt={phoneAlt}
-                fill
-                className="object-contain object-bottom"
-                sizes={
-                  isGlass
-                    ? "(min-width: 1024px) 720px, (min-width: 640px) 600px, 510px"
-                    : "(max-width: 1024px) 340px, 380px"
-                }
-                priority={false}
-              />
+              <picture>
+                {mobilePhoneImage && (
+                  <source media="(width < 1024px)" srcSet={mobilePhoneImage} />
+                )}
+                <Image
+                  src={phoneImage}
+                  alt={phoneAlt}
+                  fill
+                  className="object-contain object-bottom"
+                  sizes={
+                    isGlass
+                      ? "(min-width: 1024px) 720px, (min-width: 640px) 600px, 510px"
+                      : "(max-width: 1024px) 340px, 380px"
+                  }
+                  priority={false}
+                />
+              </picture>
             </div>
           </div>
 
-          <div className={`${textClass} order-1 lg:order-2 lg:pl-4`}>
-            <h2 className="text-3xl md:text-4xl lg:text-[48px] lg:leading-[1.15] font-semibold text-white mb-4 md:mb-6">
+          <div className={`${textClass} order-1 lg:order-2 lg:pl-4 ${farmersMobile ? "max-lg:mx-auto max-lg:w-[min(344px,calc(100%-30px))] max-lg:text-center" : ""}`}>
+            <h2 className={`text-3xl md:text-4xl lg:text-[48px] lg:leading-[1.15] font-semibold text-white mb-4 md:mb-6 ${farmersMobile ? "max-lg:mb-5! max-lg:text-[clamp(40px,12.8vw,48px)]! max-lg:leading-[1.16667] max-lg:font-medium max-lg:tracking-[-0.01em]" : ""}`}>
               {title}
             </h2>
-            <p className="text-[#F5F5F5] text-base md:text-lg leading-relaxed mb-8 max-w-xl">
+            <p className={`text-[#F5F5F5] text-base md:text-lg leading-relaxed mb-8 max-w-xl ${farmersMobile ? "max-lg:mb-10 max-lg:text-[clamp(16px,4.8vw,18px)]! max-lg:leading-[26px] max-lg:tracking-[-0.02em]" : ""}`}>
               {description}
             </p>
-            <div className="flex flex-col sm:flex-row flex-wrap gap-4">
+            <div className={`flex flex-col sm:flex-row flex-wrap gap-4 ${farmersMobile ? "max-lg:grid max-lg:grid-cols-2" : ""}`}>
               <GlassStoreButton
                 href={appStoreUrl}
                 icon="/ios.svg"
                 iconAlt=""
                 line1="Download on the"
                 line2="App Store"
-                className={isGlass ? `glass-store-button ${glassStoreButtonClasses}` : undefined}
+                className={isGlass ? `glass-store-button ${glassStoreButtonClasses} ${farmersMobile ? `${farmersMobileBadgeClasses} max-lg:rounded-[41px] max-lg:[&>img]:w-[19.51px]` : ""}` : undefined}
               />
               <GlassStoreButton
                 href={playStoreUrl}
@@ -219,7 +242,7 @@ export function DownloadAppSection({
                 iconAlt=""
                 line1="GET IT ON"
                 line2="Google Play"
-                className={isGlass ? `glass-store-button ${glassStoreButtonClasses}` : undefined}
+                className={isGlass ? `glass-store-button ${glassStoreButtonClasses} ${farmersMobile ? `${farmersMobileBadgeClasses} max-lg:rounded-[70px] max-lg:[&>img]:w-[21.75px] max-lg:[&>span>span:first-child]:lowercase max-lg:[&>span>span:first-child]:first-letter:uppercase` : ""}` : undefined}
               />
             </div>
           </div>

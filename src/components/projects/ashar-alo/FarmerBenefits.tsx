@@ -1,13 +1,5 @@
-"use client";
-
-import { useRef } from "react";
 import Image from "next/image";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
 import type { BenefitItem } from "@/types/ashar-alo";
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 interface Props {
   puzzleCallouts?: boolean;
@@ -26,52 +18,10 @@ export default function FarmerBenefits({
   graphicAlt,
   items,
 }: Props) {
-  const sectionRef = useRef<HTMLElement>(null);
   const hasGraphic = Boolean(graphic);
 
-  useGSAP(
-    () => {
-      gsap.fromTo(
-        ".benefit-card",
-        { y: 30, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.6,
-          stagger: 0.12,
-          ease: "power2.out",
-          immediateRender: false,
-          scrollTrigger: {
-            trigger: ".benefits-grid",
-            start: "top 80%",
-            once: true,
-          },
-        }
-      );
-      if (hasGraphic) {
-        gsap.fromTo(
-          ".benefits-graphic",
-          { x: 40, opacity: 0 },
-          {
-            x: 0,
-            opacity: 1,
-            duration: 0.9,
-            ease: "power2.out",
-            immediateRender: false,
-            scrollTrigger: {
-              trigger: ".benefits-grid",
-              start: "top 75%",
-              once: true,
-            },
-          }
-        );
-      }
-    },
-    { scope: sectionRef }
-  );
-
   return (
-    <section ref={sectionRef} className={puzzleCallouts ? "bg-[#F9FCF4] py-8" : "py-12 md:py-16 bg-white"}>
+    <section className={puzzleCallouts ? "bg-[#F9FCF4] py-8" : "py-12 md:py-16 bg-white"}>
       <div className="page-shell">
         <div className={puzzleCallouts ? "mb-4" : "mb-10 md:mb-12"}>
           <h2 className="text-[32px] md:text-[40px] lg:text-[48px] font-normal leading-[1.5] text-[#1A3E29] mb-5">

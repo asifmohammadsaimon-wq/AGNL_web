@@ -9,8 +9,7 @@ const agrigateAppPageClasses = [
   "[:where(&)_a]:[font:inherit]",
   "[:where(&)_img]:max-w-none [:where(&)_img]:h-auto",
   "[:where(&)_sup]:[line-height:inherit] [:where(&)_sup]:[vertical-align:super]",
-  "[:where(&)_:focus-visible]:[outline:2px_solid_var(--green)] [:where(&)_:focus-visible]:[outline-offset:3px]",
-  "[&_.sr-only]:[border:0]",
+  "[:where(&)_:focus-visible]:[outline:2px_solid_var(--green)] [:where(&)_:focus-visible]:[outline-offset:3px]","[&_.sr-only]:[border:0]",
   "min-[768px]:pt-[79px]",
 ].join(" ");
 

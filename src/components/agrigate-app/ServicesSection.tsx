@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 
 import { serviceDescription, services } from "@/lib/agrigate-app-services";
@@ -20,30 +22,50 @@ const servicesGridClasses = [
 ].join(" ");
 
 const serviceItemClasses = [
-  "min-w-0 [transition:transform_0.28s_ease,_filter_0.28s_ease]",
-  "[&:hover]:[transform:translateY(-5px)] [&:hover]:[filter:drop-shadow(0_7px_10px_rgba(48,_107,_71,_0.16))]",
-  "focus-within:[transform:translateY(-5px)] focus-within:[filter:drop-shadow(0_7px_10px_rgba(48,_107,_71,_0.16))]",
+  "min-w-0",
   "[&_h3]:[margin:0_0_4px] [&_h3]:text-[#18321e] [&_h3]:text-[20px] [&_h3]:font-semibold [&_h3]:leading-[24px]",
   "[&_p]:[margin:0] [&_p]:text-[#355441] [&_p]:text-[17px] [&_p]:leading-[30px]",
   "[&_h3]:[@media(max-width:767px)]:[margin:0]! [&_h3]:[@media(max-width:767px)]:text-[18px]! [&_h3]:[@media(max-width:767px)]:font-semibold! [&_h3]:[@media(max-width:767px)]:leading-[27px]! [&_h3]:[@media(max-width:767px)]:text-[#0E2207]!",
   "[&_p]:[@media(max-width:767px)]:text-[18px]! [&_p]:[@media(max-width:767px)]:font-light [&_p]:[@media(max-width:767px)]:leading-[27px]! [&_p]:[@media(max-width:767px)]:text-[#201D1D]!",
 ].join(" ");
 
-const serviceIconClasses = [
-  "block w-[71px] h-[71px] mb-[26px] rounded-[16px] object-contain",
-  "[@media(max-width:767px)]:mb-[23px] [@media(max-width:767px)]:w-[70px] [@media(max-width:767px)]:h-[70px] [@media(max-width:767px)]:rounded-[13px]",
+const serviceIconFrameClasses = [
+  "relative block h-[71px] w-[71px] mb-[26px] overflow-hidden rounded-[16px]",
+  "[@media(max-width:767px)]:mb-[23px] [@media(max-width:767px)]:size-[70px] [@media(max-width:767px)]:rounded-[13px]",
 ].join(" ");
+
+const serviceShineClasses = [
+  "pointer-events-none absolute inset-[-45%] z-10 opacity-0 blur-[0.65px]",
+  "motion-safe:opacity-100 motion-safe:[animation:agrigate-app-service-shine_1.5s_linear_0s_infinite_alternate_both]",
+  "bg-[linear-gradient(143deg,transparent_45%,#ffffff11_46.6%,#ffffff44_48%,#ffffffa9_50%,#ffffff44_52%,#ffffff11_53.4%,transparent_55%)]",
+].join(" ");
+
+const serviceShineKeyframes = `
+  @keyframes agrigate-app-service-shine {
+    from { transform: translate3d(-26%, -34%, 0); }
+    to { transform: translate3d(26%, 34%, 0); }
+  }
+`;
 
 export function ServicesSection() {
   return (
     <section className={`services-section ${servicesSectionClasses}`} aria-labelledby="services-title">
+      <style>{serviceShineKeyframes}</style>
       <h2 id="services-title">
         <strong>And so much more.</strong>
       </h2>
       <div className={`services-grid ${servicesGridClasses}`}>
         {services.map(({ title, icon }) => (
           <article className={`service-item ${serviceItemClasses}`} key={title}>
-            <Image className={`service-icon ${serviceIconClasses}`} {...icon} alt="" aria-hidden="true" sizes="(max-width: 767px) 70px, 10000px" />
+            <div className={`service-icon-frame ${serviceIconFrameClasses}`} aria-hidden="true">
+              <Image
+                className="service-icon block h-full w-full rounded-[inherit] object-contain"
+                {...icon}
+                alt=""
+                sizes="(max-width: 767px) 70px, 10000px"
+              />
+              <span className={`service-shine ${serviceShineClasses}`} />
+            </div>
             <h3>{title}</h3>
             <p>{serviceDescription}</p>
           </article>

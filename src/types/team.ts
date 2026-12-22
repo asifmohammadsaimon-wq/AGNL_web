@@ -7,6 +7,10 @@ export interface TeamMember {
   description: string;
   image: string;
   linkedin?: string;
+  mobileTitle?: string;
+  mobileDescription?: string;
+  mobileOnly?: boolean;
+  desktopOnly?: boolean;
 }
 
 export interface TeamTab {

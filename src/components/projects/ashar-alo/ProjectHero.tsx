@@ -13,13 +13,16 @@ interface Props {
   title: string;
   breadcrumb: BreadcrumbItem[];
   bgColor: string;
+  animateEntrance?: boolean;
 }
 
-export default function ProjectHero({ title, breadcrumb, bgColor }: Props) {
+export default function ProjectHero({ title, breadcrumb, bgColor, animateEntrance = true }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
 
   useGSAP(
     () => {
+      if (!animateEntrance) return;
+
       gsap.from(".project-hero-content > *", {
         y: 20,
         opacity: 0,
@@ -28,7 +31,7 @@ export default function ProjectHero({ title, breadcrumb, bgColor }: Props) {
         ease: "power2.out",
       });
     },
-    { scope: sectionRef }
+    { scope: sectionRef, dependencies: [animateEntrance], revertOnUpdate: true }
   );
 
   return (

@@ -73,7 +73,7 @@ export default function SupportModel({
   );
 
   return (
-    <section ref={sectionRef} className="bg-white py-10 md:py-12 in-[.broiler-page]:bg-transparent">
+    <section ref={sectionRef} data-support-model={frames?.length ? "" : undefined} className="bg-white py-10 md:py-12 in-[.broiler-page]:bg-transparent">
       <div className="page-shell">
         <div className="support-heading mb-6 md:mb-8">
           <h2 className="mb-5 text-[32px] font-normal leading-[1.5] text-[#1A3E29] md:text-[40px] lg:text-[48px]">

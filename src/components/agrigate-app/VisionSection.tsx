@@ -5,152 +5,116 @@ import { useState } from "react";
 
 import { visionFigures } from "@/lib/agrigate-app-vision";
 
-const visionButtonClasses = [
-  "block w-[231px] h-[42px] [margin:0_auto] [border:0] rounded-[21px] [background:#fff] [box-shadow:0_4px_14px_rgba(30,_30,_30,_0.1)] text-[#696568] cursor-pointer",
-  "text-[14px] [transition:box-shadow_0.2s_ease,_transform_0.2s_ease]",
-  "[&:hover]:[box-shadow:0_6px_16px_rgba(30,_30,_30,_0.15)] [&:hover]:[transform:translateY(-1px)]",
-  "[@media(max-width:767px)]:h-[41px] [@media(max-width:767px)]:w-[184px] [@media(max-width:767px)]:translate-x-5 [@media(max-width:767px)]:rounded-full [@media(max-width:767px)]:bg-white/2 [@media(max-width:767px)]:leading-[1.5] [@media(max-width:767px)]:text-[#0E2207] [@media(max-width:767px)]:shadow-[0_0_7px_#0000000f]",
-].join(" ");
-
-const visionCopyClasses = [
-  "[margin:10px_auto_0] text-[#6c6c6c] text-[14px] text-center","[@media(max-width:1024px)]:[padding:0_20px]",
-  
-].join(" ");
-
-const visionSectionClasses = [
-  "relative [padding:0_0_264px] overflow-hidden [background:#fff]",
-  "[@media(max-width:1024px)]:pb-24",
-  "[@media(max-width:767px),_(max-width:1024px)_and_(hover:none)]:pb-16",
-  "[@media(max-width:767px)]:pb-0!",
-].join(" ");
-
-const visionFiguresClasses = [
-  "relative [width:min(1250px,_100vw)] h-[620px] [margin:100px_auto_0] overflow-y-clip",
-  "after:[content:''] after:absolute after:z-[6] after:bottom-0 after:left-[50%] after:w-screen after:h-10 after:[transform:translateX(-50%)]",
-  "after:[background:linear-gradient(#ebebeb,_#fff)] after:pointer-events-none",
-  "[@media(max-width:1024px)]:w-full [@media(max-width:1024px)]:h-[49.6vw] [@media(max-width:1024px)]:mt-16",
-  "[@media(max-width:767px),_(max-width:1024px)_and_(hover:none)]:grid",
-  "[@media(max-width:767px),_(max-width:1024px)_and_(hover:none)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))]",
-  "[@media(max-width:767px),_(max-width:1024px)_and_(hover:none)]:[align-items:end]",
-  "[@media(max-width:767px),_(max-width:1024px)_and_(hover:none)]:[width:min(640px,_calc(100%_-_32px))]",
-  "[@media(max-width:767px),_(max-width:1024px)_and_(hover:none)]:h-auto [@media(max-width:767px),_(max-width:1024px)_and_(hover:none)]:[gap:32px_16px]",
-  "[@media(max-width:767px),_(max-width:1024px)_and_(hover:none)]:mt-10 [@media(max-width:767px),_(max-width:1024px)_and_(hover:none)]:overflow-visible",
-  "after:[@media(max-width:767px),_(max-width:1024px)_and_(hover:none)]:hidden",
-  "[@media(max-width:767px)]:@container [@media(max-width:767px)]:block! [@media(max-width:767px)]:aspect-[375/1027] [@media(max-width:767px)]:w-full! [@media(max-width:767px)]:max-w-[375px] [@media(max-width:767px)]:h-auto! [@media(max-width:767px)]:mt-10! [@media(max-width:767px)]:overflow-hidden!",
-].join(" ");
-
-const visionFigureClasses = [
-  "absolute top-0 bottom-0 left-[var(--fl)] w-[var(--fw)] [outline:none]",
-  "after:absolute after:z-[5] after:top-[30px] after:[left:var(--cl,_100%)] after:w-[190px] after:text-[#575757] after:[content:''] after:text-[16px]",
-  "after:leading-[1.35] after:opacity-[0] after:[transform:translateY(12px)] after:[transition:opacity_0.3s_ease,_transform_0.3s_ease] after:pointer-events-none",
-  "[&:hover::after]:opacity-[1] [&:hover::after]:[transform:translateY(0)]",
-  "[&:focus-within::after]:opacity-[1] [&:focus-within::after]:[transform:translateY(0)]",
-  "after:[@media(max-width:1024px)]:left-0 after:[@media(max-width:1024px)]:[width:min(190px,_100%)] after:[@media(max-width:1024px)]:text-[14px]",
-  "[@media(max-width:767px),_(max-width:1024px)_and_(hover:none)]:relative [@media(max-width:767px),_(max-width:1024px)_and_(hover:none)]:inset-auto",
-  "[@media(max-width:767px),_(max-width:1024px)_and_(hover:none)]:flex [@media(max-width:767px),_(max-width:1024px)_and_(hover:none)]:flex-col",
-  "[@media(max-width:767px),_(max-width:1024px)_and_(hover:none)]:items-center [@media(max-width:767px),_(max-width:1024px)_and_(hover:none)]:justify-end",
-  "[@media(max-width:767px),_(max-width:1024px)_and_(hover:none)]:w-auto [@media(max-width:767px),_(max-width:1024px)_and_(hover:none)]:min-w-0",
-  "[@media(max-width:767px),_(max-width:1024px)_and_(hover:none)]:[padding:0_8px]",
-  "after:[@media(max-width:767px),_(max-width:1024px)_and_(hover:none)]:static after:[@media(max-width:767px),_(max-width:1024px)_and_(hover:none)]:block",
-  "after:[@media(max-width:767px),_(max-width:1024px)_and_(hover:none)]:w-full after:[@media(max-width:767px),_(max-width:1024px)_and_(hover:none)]:max-w-[210px]",
-  "after:[@media(max-width:767px),_(max-width:1024px)_and_(hover:none)]:min-h-24 after:[@media(max-width:767px),_(max-width:1024px)_and_(hover:none)]:mt-4",
-  "after:[@media(max-width:767px),_(max-width:1024px)_and_(hover:none)]:text-center after:[@media(max-width:767px),_(max-width:1024px)_and_(hover:none)]:opacity-[1]",
-  "after:[@media(max-width:767px),_(max-width:1024px)_and_(hover:none)]:[transform:none]",
-  "[@media(max-width:767px)]:absolute! [@media(max-width:767px)]:inset-[auto_var(--figure-right,auto)_auto_var(--figure-left)]! [@media(max-width:767px)]:top-[var(--figure-top)]! [@media(max-width:767px)]:block! [@media(max-width:767px)]:w-[var(--figure-width)]! [@media(max-width:767px)]:p-0! [@media(max-width:767px)]:z-[var(--figure-depth)]",
-  "after:[@media(max-width:767px)]:absolute! after:[@media(max-width:767px)]:top-[var(--figure-copy-top)]! after:[@media(max-width:767px)]:left-[var(--figure-copy-left)]! after:[@media(max-width:767px)]:mt-0! after:[@media(max-width:767px)]:w-[var(--figure-copy-width)]! after:[@media(max-width:767px)]:min-h-0! after:[@media(max-width:767px)]:text-[10px]! after:[@media(max-width:767px)]:leading-[var(--figure-copy-leading,1.5)]! after:[@media(max-width:767px)]:text-[var(--figure-copy-color,#6b6b6b)]! after:[@media(max-width:767px)]:[text-align:var(--figure-copy-align)]!",
-].join(" ");
-
-const visionPersonClasses = [
-  "[.vision-figure:hover_&]:[transform:translateY(-35px)]",
-  "[.vision-figure:focus-within_&]:[transform:translateY(-35px)]",
-  "absolute z-[2] [top:var(--pt,_0)] left-0 w-full h-auto max-w-none pointer-events-none [transition:transform_0.35s_ease] [transform-origin:center_bottom]",
-  "[@media(max-width:767px),_(max-width:1024px)_and_(hover:none)]:relative [@media(max-width:767px),_(max-width:1024px)_and_(hover:none)]:top-auto",
-  "[@media(max-width:767px),_(max-width:1024px)_and_(hover:none)]:left-auto [@media(max-width:767px),_(max-width:1024px)_and_(hover:none)]:w-auto",
-  "[@media(max-width:767px),_(max-width:1024px)_and_(hover:none)]:max-w-full [@media(max-width:767px),_(max-width:1024px)_and_(hover:none)]:max-h-[240px]",
-  "[@media(max-width:767px)]:relative! [@media(max-width:767px)]:inset-0! [@media(max-width:767px)]:block [@media(max-width:767px)]:w-full! [@media(max-width:767px)]:max-h-none! [@media(max-width:767px)]:[scale:var(--figure-flip,1)_1]",
-].join(" ");
-
-const figureOneClasses = [
-  "[&.figure-one::after]:[--cl:-95px] [&.figure-one::after]:[content:'To_eliminate_middlemen_and_ensure_fair_value_for_producers']",
-  "[--fl:110px] [--fw:242px] [--pt:10px]",
-  "[@media(max-width:1024px)]:[--fl:8.8%] [@media(max-width:1024px)]:[--fw:19.36%] [@media(max-width:1024px)]:[--pt:0.8vw]",
-  "[--figure-left:0.53333%] [--figure-top:0] [--figure-width:37.6%] [--figure-depth:1] [--figure-copy-top:4.8cqw] [--figure-copy-left:28.26667cqw] [--figure-copy-width:30.93333cqw] [--figure-copy-align:right]",
-].join(" ");
-
-const figureTwoClasses = [
-  "[&.figure-two::after]:[--cl:135px] [&.figure-two::after]:[content:'To_bridge_the_information_gap_between_rural_farmers_and_the_corporate_market']",
-  "[--fl:400px] [--fw:220px] [--pt:30px]",
-  "[@media(max-width:1024px)]:[--fl:32%] [@media(max-width:1024px)]:[--fw:17.6%] [@media(max-width:1024px)]:[--pt:2.4vw]",
-  "[--figure-left:61.86667%] [--figure-top:37.06667cqw] [--figure-width:38.38%] [--figure-depth:3] [--figure-copy-top:4.8cqw] [--figure-copy-left:-19.73333cqw] [--figure-copy-width:29.06667cqw] [--figure-copy-align:left] [--figure-flip:-1]",
-].join(" ");
-
-const figureThreeClasses = [
-  "[&.figure-three::after]:[--cl:-10px] [&.figure-three::after]:[content:'To_digitalize_agriculture_with_smart_tools_to_save_time_and_reduce_costs']",
-  "[--fl:636px] [--fw:322.3px] [--pt:17px]",
-  "[@media(max-width:1024px)]:[--fl:50.88%] [@media(max-width:1024px)]:[--fw:25.784%] [@media(max-width:1024px)]:[--pt:1.36vw]",
-  "[--figure-left:0.8%] [--figure-top:92.8cqw] [--figure-width:51.82%] [--figure-depth:5] [--figure-copy-top:8cqw] [--figure-copy-left:28.8cqw] [--figure-copy-width:24.26667cqw] [--figure-copy-align:right] [--figure-copy-leading:1.3] [--figure-flip:-1]",
-].join(" ");
-
-const figureFourClasses = [
-  "[&.figure-four::after]:[--cl:-80px] [&.figure-four::after]:[content:'Empower_the_agri-community_with_real-time,_reliable,_and_actionable_information']",
-  "[--fl:966px] [--fw:220px] [--pt:30px]",
-  "[@media(max-width:1024px)]:[--fl:77.28%] [@media(max-width:1024px)]:[--fw:17.6%] [@media(max-width:1024px)]:[--pt:2.4vw]",
-  "[--figure-left:58.66667%] [--figure-top:153.86667cqw] [--figure-width:40.2%] [--figure-depth:7] [--figure-copy-top:5.86667cqw] [--figure-copy-left:-10.4cqw] [--figure-copy-width:25.6cqw] [--figure-copy-align:left] [--figure-copy-color:#6b6b6f]",
-].join(" ");
-
-const figureClasses = {
-  "figure-one": figureOneClasses,
-  "figure-two": figureTwoClasses,
-  "figure-three": figureThreeClasses,
-  "figure-four": figureFourClasses,
-};
-
-// Each stage fades from its pillar edge into the white canvas.
-const visionFades = [
-  "left-[-40%] top-[86.66667cqw] z-[2]",
-  "left-[50.4%] top-[141.6cqw] z-[4]",
-  "left-[-33.06667%] top-[192.8cqw] z-[6]",
-  "left-0 top-[250.4cqw] z-[8]",
+const figures = [
+  {
+    copy: "To eliminate middlemen and ensure fair value for producers",
+    figure: "left-[5.617978%] top-[6.82183cqw] w-[20.866774%] h-[58.346709cqw] max-md:left-[calc(var(--u)*2)] max-md:top-[calc(var(--u)*0)] max-md:w-[calc(var(--u)*141)] max-md:h-[calc(var(--u)*395)] max-md:z-[1]",
+    caption: "left-[21.027287%] top-[6.982343cqw] w-[17.255217%] max-md:left-[calc(var(--u)*108)] max-md:top-[calc(var(--u)*18)] max-md:w-[calc(var(--u)*116)] max-md:z-[1] max-md:text-right",
+    image: "",
+  },
+  {
+    copy: "To bridge the information gap between rural farmers and the corporate market",
+    figure: "left-[27.972953%] top-[15.710112cqw] w-[17.291894%] h-[50.100482cqw] max-md:left-[calc(var(--u)*232)] max-md:top-[calc(var(--u)*139)] max-md:w-[calc(var(--u)*143.925)] max-md:h-[calc(var(--u)*417)] max-md:z-[3]",
+    caption: "left-[39.64687%] top-[12.199037cqw] w-[20.94703%] max-md:left-[calc(var(--u)*158)] max-md:top-[calc(var(--u)*157)] max-md:w-[calc(var(--u)*109)] max-md:z-[3]",
+    image: "max-md:-scale-x-100",
+  },
+  {
+    copy: "To digitalize agriculture with smart tools to save time and reduce costs",
+    figure: "left-[43.739968%] top-[8.908507cqw] w-[30.016051%] h-[61.476726cqw] max-md:left-[calc(var(--u)*3)] max-md:top-[calc(var(--u)*348)] max-md:w-[calc(var(--u)*194.324)] max-md:h-[calc(var(--u)*398)] max-md:z-[5]",
+    caption: "left-[41.41252%] top-[10.272873cqw] w-[18.699839%] max-md:left-[calc(var(--u)*108)] max-md:top-[calc(var(--u)*378)] max-md:w-[calc(var(--u)*91)] max-md:z-[5] max-md:text-right max-md:leading-[1.3]! max-md:tracking-[-0.1px]!",
+    image: "max-md:-scale-x-100",
+  },
+  {
+    copy: "Empower the agri-community with real-time, reliable, and actionable information",
+    figure: "left-[71.428571%] top-[7.624398cqw] w-[21.749599%] h-[62.760835cqw] max-md:left-[calc(var(--u)*220)] max-md:top-[calc(var(--u)*577)] max-md:w-[calc(var(--u)*150.748)] max-md:h-[calc(var(--u)*429.994)] max-md:z-[7]",
+    caption: "left-[64.125201%] top-[8.105939cqw] w-[18.218299%] max-md:left-[calc(var(--u)*181)] max-md:top-[calc(var(--u)*599)] max-md:w-[calc(var(--u)*96)] max-md:z-[7] text-[#6b6b6f]",
+    image: "",
+  },
 ];
 
+// Each Figma hover variant moves the whole figure and pillar, not just the statue.
+const hoverOffsets = [
+  ["md:-translate-y-[2.407705cqw]", "", "", ""],
+  ["", "md:-translate-y-[4.012841cqw]", "", ""],
+  ["", "md:translate-y-[0.160514cqw]", "md:-translate-y-[3.210273cqw]", ""],
+  ["", "md:translate-y-[0.080257cqw]", "md:translate-y-[0.802568cqw]", "md:-translate-y-[2.407705cqw]"],
+];
+
+const fades = [
+  "left-[calc(var(--u)*-150)] top-[calc(var(--u)*325)] z-[2]",
+  "left-[calc(var(--u)*189)] top-[calc(var(--u)*531)] z-[4]",
+  "left-[calc(var(--u)*-124)] top-[calc(var(--u)*723)] z-[6]",
+  "left-0 top-[calc(var(--u)*939)] z-[8]",
+];
+
+const transitionClasses = "md:transition-[translate,opacity] md:duration-[1250ms] md:ease-[cubic-bezier(0.25,1,0.5,1)] motion-reduce:transition-none";
+
 export function VisionSection() {
-  const [isOpen, setIsOpen] = useState(false);
+  const [hovered, setHovered] = useState<number | null>(null);
+  const [focused, setFocused] = useState<number | null>(null);
+  const active = hovered ?? focused;
 
   return (
-    <section className={`vision-section ${visionSectionClasses}`} aria-labelledby="vision-title">
-      <h2 id="vision-title" className="sr-only">
-        Purpose and Vision
-      </h2>
-      <button
-        className={`vision-button ${visionButtonClasses}`}
-        type="button"
-        onClick={() => setIsOpen((open) => !open)}
-        aria-expanded={isOpen}
+    <section
+      className="vision-section relative isolate bg-white md:mb-24 max-md:overflow-hidden"
+      aria-labelledby="vision-title"
+    >
+      <h2
+        id="vision-title"
+        className="vision-button relative z-10 mx-auto flex h-11 w-[236px] items-center justify-center whitespace-nowrap rounded-[22px] bg-[#ffffff1f] p-2.5 text-center text-[16px] font-normal leading-[1.5] text-[#201d1dcc] shadow-[6px_6px_12px_#0000000f] max-md:h-[41px] max-md:w-[184px] max-md:translate-x-5 max-md:rounded-full max-md:bg-[#ffffff05] max-md:text-[14px] max-md:text-[#0e2207] max-md:shadow-[0_0_7px_#0000000f]"
       >
-        Purpose & Vision
-      </button>
-      {isOpen && (
-        <p className={`vision-copy ${visionCopyClasses}`}>Building a smarter, more connected future for farming.</p>
-      )}
-      <div className={`vision-figures ${visionFiguresClasses}`} aria-hidden="true">
-        {visionFigures.map(({ id, className, person }) => (
-          <div key={id} className={`vision-figure ${className} ${visionFigureClasses} ${figureClasses[className as keyof typeof figureClasses]}`}>
-            <Image
-              className={`vision-person ${visionPersonClasses}`}
-              {...person}
-              alt=""
-              sizes="10000px"
-              style={{ height: "auto", objectFit: "contain" }}
-            />
-          </div>
-        ))}
-        {visionFades.map((placement) => (
-          <span
-            key={placement}
-            className={`pointer-events-none absolute hidden h-[54.93333cqw] w-[100.26667%] bg-[radial-gradient(ellipse_41.36cqw_22.93cqw_at_50%_0%,#e4e4e4,white)] [@media(max-width:767px)]:block ${placement}`}
+        Purpose &amp; Vision
+      </h2>
+      <div className="vision-figures @container mx-auto mt-10 w-full max-w-[1246px] max-md:max-w-[375px]">
+        <div className="relative aspect-[1246/916] max-md:aspect-[375/1145] max-md:[--u:calc(100cqw/375)]">
+          {visionFigures.map(({ id, person }, i) => {
+            const figure = figures[i];
+            return (
+              <div
+                key={id}
+                className={`vision-figure absolute ${figure.figure}`}
+                tabIndex={0}
+                aria-describedby={`vision-caption-${id}`}
+                onPointerEnter={(event) => {
+                  if (event.pointerType === "mouse") setHovered(i);
+                }}
+                onPointerLeave={() => setHovered(null)}
+                onFocus={() => setFocused(i)}
+                onBlur={() => setFocused(null)}
+              >
+                <Image
+                  className={`vision-person pointer-events-none absolute inset-0 block w-full object-fill [height:100%]! ${figure.image} ${transitionClasses} ${active === null ? "" : hoverOffsets[active][i]}`}
+                  {...person}
+                  sizes="(max-width: 375px) 52vw, (max-width: 767px) 195px, (max-width: 1246px) 30vw, 374px"
+                  alt=""
+                />
+              </div>
+            );
+          })}
+          {visionFigures.map(({ id }, i) => (
+            <p
+              key={id}
+              id={`vision-caption-${id}`}
+              className={`pointer-events-none absolute z-10 font-normal leading-[1.25] tracking-[-0.16px] text-[#6b6b6b] wrap-break-word text-[clamp(12px,1.28414cqw,16px)] max-md:text-[calc(var(--u)*10)] max-md:leading-[1.5] max-md:tracking-normal ${figures[i].caption} ${transitionClasses} ${active === i ? "md:opacity-100" : "md:opacity-0"}`}
+            >
+              {figures[i].copy}
+            </p>
+          ))}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-0 top-[56.982343cqw] z-[9] h-[16.532905cqw] w-[99.117175%] bg-[radial-gradient(ellipse_45.715891cqw_6.902087cqw_at_50%_0%,#e4e4e4,#fff)] max-md:hidden"
           />
-        ))}
+          {fades.map((placement) => (
+            <div
+              key={placement}
+              aria-hidden="true"
+              className={`pointer-events-none absolute h-[calc(var(--u)*206)] w-[calc(var(--u)*376)] bg-[radial-gradient(ellipse_calc(var(--u)*155.09)_calc(var(--u)*86)_at_50%_0%,#e4e4e4,#fff)] md:hidden ${placement}`}
+            />
+          ))}
+        </div>
       </div>
+      {/* The next mobile frame starts 118px before this white gradient ends. */}
+      <div aria-hidden="true" className="h-0 mb-[max(-118px,calc(100vw*-118/375))] md:hidden" />
     </section>
   );
 }

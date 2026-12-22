@@ -106,7 +106,7 @@ export function FishFarmingIntro({ intro, features }: Pick<FishContent, "intro" 
 
 export function FishFarmingSupport({ support }: { support: FishContent["supportModel"] }) {
   return (
-    <section>
+    <section data-support-model>
       <div className={fishSectionWidth}><SectionHeading title={support.title} subtitle={support.subtitle} /></div>
       <div className="mx-auto mt-5 w-[min(100%_-_2_*_var(--fish-gutter),1440px)] min-[1024px]:mt-1.5 min-[1024px]:w-[min(100%,1440px)]">
         <FarmModelAnimation frames={support.frames} alt={support.diagramAlt} />

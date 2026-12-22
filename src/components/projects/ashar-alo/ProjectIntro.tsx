@@ -1,13 +1,5 @@
-"use client";
-
-import { useRef } from "react";
 import Image from "next/image";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
 import type { ProjectFeature } from "@/types/ashar-alo";
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 interface Props {
   cutout?: boolean;
@@ -28,66 +20,9 @@ export default function ProjectIntro({
   imageAlt,
   features,
 }: Props) {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      gsap.fromTo(
-        ".intro-image",
-        { scale: 0.85, opacity: 0 },
-        {
-          scale: 1,
-          opacity: 1,
-          duration: 0.9,
-          ease: "power2.out",
-          immediateRender: false,
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 80%",
-            once: true,
-          },
-        }
-      );
-      gsap.fromTo(
-        ".intro-text > *",
-        { y: 30, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.7,
-          stagger: 0.1,
-          ease: "power2.out",
-          immediateRender: false,
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 75%",
-            once: true,
-          },
-        }
-      );
-      gsap.fromTo(
-        ".feature-card",
-        { y: 40, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.6,
-          stagger: 0.1,
-          ease: "power2.out",
-          immediateRender: false,
-          scrollTrigger: {
-            trigger: ".feature-grid",
-            start: "top 85%",
-            once: true,
-          },
-        }
-      );
-    },
-    { scope: sectionRef }
-  );
 
   return (
-    <section ref={sectionRef} className={`py-12 md:py-16 ${cutout ? "" : "bg-white"}`}>
+    <section className={`py-12 md:py-16 ${cutout ? "" : "bg-white"}`}>
       <div className="page-shell">
         <div className={`grid grid-cols-1 gap-10 ${cutout ? "lg:grid-cols-[40.5%_1fr] items-center" : "lg:grid-cols-[minmax(0,505px)_1fr] items-start"}`}>
           <div className="intro-image relative w-full max-w-[505px] mx-auto lg:mx-0">

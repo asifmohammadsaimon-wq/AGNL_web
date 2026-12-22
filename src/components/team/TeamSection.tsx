@@ -1,144 +1,80 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
+import { useState, type KeyboardEvent } from "react";
 import type { TeamContent, TeamTab } from "@/types/team";
 import TeamDirectorCard from "./TeamDirectorCard";
 import TeamAdvisorCard from "./TeamAdvisorCard";
 import TeamGmCard from "./TeamGmCard";
 import TeamHodCard from "./TeamHodCard";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+type Props = Pick<TeamContent, "tabs" | "directors" | "advisors" | "generalManagers" | "hod">;
+const profileGrid = "grid grid-cols-1 gap-5 lg:grid-cols-2";
 
-interface Props {
-  tabs: TeamContent["tabs"];
-  directors: TeamContent["directors"];
-  advisors: TeamContent["advisors"];
-  generalManagers: TeamContent["generalManagers"];
-  hod: TeamContent["hod"];
-}
-
-export default function TeamSection({
-  tabs,
-  directors,
-  advisors,
-  generalManagers,
-  hod,
-}: Props) {
+export default function TeamSection({ tabs, directors, advisors, generalManagers, hod }: Props) {
   const [activeTab, setActiveTab] = useState<TeamTab["id"]>("directors");
-  const sectionRef = useRef<HTMLElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
 
-  useGSAP(
-    () => {
-      gsap.fromTo(
-        ".team-tab-btn",
-        { y: 20, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.6,
-          stagger: 0.08,
-          ease: "power2.out",
-          immediateRender: false,
-          scrollTrigger: { trigger: sectionRef.current, start: "top 85%", once: true },
-        }
-      );
-    },
-    { scope: sectionRef }
-  );
-
-  useGSAP(
-    () => {
-      if (!contentRef.current) return;
-
-      gsap.fromTo(
-        contentRef.current,
-        { y: 24, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.5,
-          ease: "power2.out",
-          immediateRender: false,
-        }
-      );
-
-      gsap.fromTo(
-        ".team-card",
-        { y: 30, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.6,
-          stagger: 0.1,
-          ease: "power2.out",
-          immediateRender: false,
-        }
-      );
-    },
-    { scope: contentRef, dependencies: [activeTab] }
-  );
-
-  const handleTabChange = (tabId: TeamTab["id"]) => {
-    setActiveTab(tabId);
-  };
+  function navigateTab(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    let next: number;
+    switch (event.key) {
+      case "ArrowLeft": next = (index + tabs.length - 1) % tabs.length; break;
+      case "ArrowRight": next = (index + 1) % tabs.length; break;
+      case "Home": next = 0; break;
+      case "End": next = tabs.length - 1; break;
+      default: return;
+    }
+    event.preventDefault();
+    const tab = tabs[next];
+    setActiveTab(tab.id);
+    document.getElementById(`team-tab-${tab.id}`)?.focus();
+  }
 
   return (
-    <section ref={sectionRef} className="pt-8 pb-12 md:pt-[60px] md:pb-[90px]">
-      <div className="page-shell">
-        <div className="mx-auto mb-7 grid max-w-[682px] grid-cols-3 gap-2 sm:gap-5 md:mb-10 md:gap-10">
-          {tabs.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => handleTabChange(tab.id)}
-              aria-pressed={activeTab === tab.id}
-              className={`team-tab-btn min-h-[46px] rounded-lg px-2 py-2 text-sm font-semibold transition-colors sm:text-base ${
-                activeTab === tab.id
-                  ? "bg-[#0D401C] text-white"
-                  : "bg-[#E6EDE1] text-[#627F6B] hover:bg-[#d9e5d3]"
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
+    <section className={`pt-[60.717px] ${activeTab === "hod" ? "pb-[43px]" : "pb-[60px]"} md:pt-[59px] lg:pb-[90px]`}>
+      <div className="mx-auto w-[min(341px,100%_-_34px)] lg:w-[min(86.528%,1246px)]">
+        <div role="tablist" aria-label="Team categories" className="mx-auto mb-10 flex max-w-[342px] flex-wrap justify-center gap-5 lg:max-w-[683px] lg:flex-nowrap lg:gap-10">
+          {tabs.map((tab, index) => {
+            const active = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                id={`team-tab-${tab.id}`}
+                aria-controls={`team-panel-${tab.id}`}
+                aria-selected={active}
+                tabIndex={active ? 0 : -1}
+                onClick={() => setActiveTab(tab.id)}
+                onKeyDown={(event) => navigateTab(event, index)}
+                className={`h-[46px] w-[calc((100%_-_20px)/2)] rounded-lg px-1 text-[16px] leading-6 font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a3e29] lg:w-[201px] ${active ? "bg-[#0d401c] text-white motion-safe:transition-[filter] motion-safe:duration-[639ms] motion-safe:ease-in-out hover:brightness-110" : "bg-[#0d401c]/8 text-[#0d401c]/65"}`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
         </div>
 
-        <div ref={contentRef} key={activeTab}>
-          {activeTab === "directors" && (
-            <div className="grid grid-cols-1 gap-[22px] lg:grid-cols-2">
-              {directors.map((member) => (
-                <TeamDirectorCard key={member.id} member={member} />
-              ))}
-            </div>
-          )}
-
-          {activeTab === "advisors" && (
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-4 lg:gap-6">
-              {advisors.map((member) => (
-                <TeamAdvisorCard key={member.id} member={member} />
-              ))}
-            </div>
-          )}
-
-          {activeTab === "hod" && (
-            <div className="space-y-8">
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-3 lg:gap-6">
-                {generalManagers.map((member) => (
-                  <TeamGmCard key={member.id} member={member} />
-                ))}
+        {tabs.map(({ id }) => (
+          <div key={id} role="tabpanel" id={`team-panel-${id}`} aria-labelledby={`team-tab-${id}`} hidden={id !== activeTab}>
+            {id === activeTab && (id === "directors" ? (
+              <div className={profileGrid}>
+                {directors.map((member) => <TeamDirectorCard key={member.id} member={member} />)}
               </div>
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 md:gap-3 lg:gap-6">
-                {hod.map((member) => (
-                  <TeamHodCard key={member.id} member={member} />
-                ))}
+            ) : id === "advisors" ? (
+              <div className={profileGrid}>
+                {advisors.map((member) => <TeamAdvisorCard key={member.id} member={member} />)}
               </div>
-            </div>
-          )}
-        </div>
+            ) : (
+              <div className="space-y-10">
+                <div className={profileGrid}>
+                  {generalManagers.map((member) => <TeamGmCard key={member.id} member={member} />)}
+                </div>
+                <div className="grid grid-cols-2 gap-x-[8.277px] gap-y-5 lg:grid-cols-3 lg:gap-5">
+                  {hod.map((member) => <TeamHodCard key={member.id} member={member} />)}
+                </div>
+              </div>
+            ))}
+          </div>
+        ))}
       </div>
     </section>
   );

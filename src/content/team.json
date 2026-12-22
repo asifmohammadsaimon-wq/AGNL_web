@@ -2,15 +2,29 @@
   "hero": {
     "title": "Our Team",
     "breadcrumb": [
-      { "label": "Home", "href": "/" },
-      { "label": "Our Team" }
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Our Team"
+      }
     ],
     "bgColor": "#BDDA74"
   },
   "tabs": [
-    { "id": "directors", "label": "Board Of Directors" },
-    { "id": "advisors", "label": "Advisor" },
-    { "id": "hod", "label": "HOD" }
+    {
+      "id": "directors",
+      "label": "Board Of Directors"
+    },
+    {
+      "id": "advisors",
+      "label": "Advisor"
+    },
+    {
+      "id": "hod",
+      "label": "HOD"
+    }
   ],
   "directors": [
     {
@@ -18,7 +32,7 @@
       "name": "Mohammed Sazzad Hossain Chowdhury",
       "title": "Managing Director & Founder",
       "description": "Mr. Sazzad leads with vision and strategic insight. He drives growth, innovation, and operational excellence across the company.",
-      "image": "/team/sazzad.png",
+      "image": "/MD.png",
       "linkedin": "https://www.linkedin.com/in/mohammed-sajjad-hossain-chowdhury-598b46218/"
     },
     {
@@ -37,7 +51,8 @@
       "title": "Advisor",
       "description": "Financial expertise and advisory services for strategic business decisions. Strategic finance executive with 18+ years as CFO at Heidelberg Cement;",
       "image": "/team/jashim.png",
-      "linkedin": "https://www.linkedin.com/in/jashim-chowdhury-a778bb35"
+      "linkedin": "https://www.linkedin.com/in/jashim-chowdhury-a778bb35",
+      "mobileDescription": "Financial expertise and advisory services for strategic business decisions."
     },
     {
       "id": 9,
@@ -54,35 +69,45 @@
       "title": "General Manager\nContract Broiler Farming",
       "description": "21 years of experience in livestock business. Specially, contract farming and sales & marketing of feed and chicks.",
       "image": "/team/hafizur.png",
-      "linkedin": "https://www.linkedin.com/in/dr-md-hafizur-rahman-8a1404202/"
+      "linkedin": "https://www.linkedin.com/in/dr-md-hafizur-rahman-8a1404202/",
+      "mobileTitle": "General Manager"
     },
     {
       "id": 8,
       "name": "Rajibul Alam",
       "title": "General Manager\nBusiness Development",
       "description": "20+ years of experience in business development, operations, supply chain, logistics, and corporate affairs, driving growth through strategic planning and operational excellence.",
-      "image": "/team/rajibul.png?v=900e061e"
+      "image": "/team/rajibul.png?v=900e061e",
+      "desktopOnly": true
     }
   ],
   "hod": [
     {
       "id": 5,
-      "name": "Md. Mohiuddin",
-      "title": "Senior Manager, Supply Chain & Procurement",
+      "name": "Md Mohiuddin",
+      "title": "Senior Manager\nSupply Chain\n& Procurement",
       "description": "",
-      "image": "/team/mohiuddin.png"
+      "image": "/mohiuddin.png"
+    },
+    {
+      "id": 10,
+      "name": "Arif Mahmud",
+      "title": "Senior Manager\nFinance & Accounts",
+      "description": "",
+      "image": "/arif.png",
+      "mobileOnly": true
     },
     {
       "id": 6,
       "name": "Md Shefat Ul Islam",
-      "title": "Senior Manager, Administration & Operations",
+      "title": "Senior Manager\nAdministration\n& Operations",
       "description": "",
-      "image": "/team/shefat.png"
+      "image": "/shefat.png"
     },
     {
       "id": 7,
       "name": "Md. Martuja Ali",
-      "title": "Senior Manager, CBF & Breeders",
+      "title": "Senior Manager\nCBF & Breeders",
       "description": "",
       "image": "/team/martuja.png"
     }

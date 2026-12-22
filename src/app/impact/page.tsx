@@ -18,9 +18,9 @@ export default function ImpactPage() {
 
   return (
     <>
-      <Header />
-      <main className="min-h-screen bg-[#F8FBF1]">
-        <div className="md:[&>section]:flex md:[&>section]:min-h-[292px] md:[&>section]:items-center md:[&>section]:pt-[79px] md:[&>section]:pb-0">
+      <Header appMobile />
+      <main className="min-h-screen bg-[#F8FBF1] max-md:[body:has(&)_nav.fixed>div:has(>div>button[aria-controls=agrigate-app-mobile-nav])>div:first-child]:h-[65.283px] max-lg:[body:has(&)_a[aria-label='Chat_on_WhatsApp']]:hidden">
+        <div className="max-lg:[&>section]:grid max-lg:[&>section]:min-h-[212.283px] max-lg:[&>section]:content-center max-lg:[&>section]:pt-[65.283px] max-lg:[&>section]:pb-0 max-lg:[&_h1]:mb-2 max-lg:[&_h1]:text-[24px] max-lg:[&_h1]:leading-[36px] max-lg:[&_nav]:text-[16px] max-lg:[&_nav_span]:text-[16px] max-lg:[&_nav_span]:leading-6 md:max-lg:[&>section]:min-h-[226px] md:max-lg:[&>section]:pt-[79px] lg:[&>section]:flex lg:[&>section]:min-h-[292px] lg:[&>section]:items-center lg:[&>section]:pt-[79px] lg:[&>section]:pb-0">
           <ProjectHero
             title={hero.title}
             breadcrumb={hero.breadcrumb}
@@ -48,7 +48,7 @@ export default function ImpactPage() {
         />
         <ImpactStories title={stories.title} items={stories.items} />
       </main>
-      <Footer />
+      <Footer appMobile />
     </>
   );
 }

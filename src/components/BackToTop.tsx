@@ -2,10 +2,10 @@
 
 import { ArrowUp } from "lucide-react";
 
-export function BackToTopButton() {
+export function BackToTopButton({ instant = false }: { instant?: boolean } = {}) {
   const scrollToTop = () => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    window.scrollTo({ top: 0, behavior: instant ? "instant" : reduceMotion ? "auto" : "smooth" });
   };
 
   return (

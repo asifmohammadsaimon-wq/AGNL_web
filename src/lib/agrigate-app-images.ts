@@ -4,8 +4,8 @@ import type { ImageAsset } from "@/types/agrigate-app";
 // Next/Image fetch the new asset instead of a cached optimized response.
 const IMAGE_VERSION = "3";
 
-const asset = (src: string, width: number, height: number): ImageAsset => ({
-  src: `${src}?v=${IMAGE_VERSION}`,
+const asset = (src: string, width: number, height: number, version = IMAGE_VERSION): ImageAsset => ({
+  src: `${src}?v=${version}`,
   width,
   height,
 });
@@ -13,7 +13,7 @@ const asset = (src: string, width: number, height: number): ImageAsset => ({
 /** Every static image used by the site, with intrinsic sizes (required by next/image). */
 export const images = {
   hero: {
-    phone: asset("/images/agrigate-app/hero/iphone-13-pro-front.png", 526, 843),
+    phone: asset("/images/agrigate-app/hero/iphone-13-pro-front-4.png", 669, 1380),
     handLeft: asset("/images/agrigate-app/hero/hand-left.png", 1500, 857),
     handRight: asset("/images/agrigate-app/hero/hand-right.png", 1955, 1117),
   },
@@ -46,6 +46,6 @@ export const images = {
     technical: asset("/images/agrigate-app/services/technical.png", 70, 70),
   },
   cta: {
-    appScreens: asset("/images/agrigate-app/cta/app-screens.png", 662, 471),
+    appScreens: asset("/images/agrigate-app/cta/app-screens.png", 1984, 1413, "4"),
   },
 } as const;

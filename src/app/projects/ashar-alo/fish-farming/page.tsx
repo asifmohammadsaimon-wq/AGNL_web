@@ -14,6 +14,8 @@ import { fishFarmingContent } from "@/lib/ashar-alo-fish";
 
 // Keep shared header and footer overrides local to this route.
 const fishPageClasses = [
+  "[&_*:not([data-support-model],[data-support-model]_*)]:animate-none! [&_*:not([data-support-model],[data-support-model]_*)]:transition-none! [&_*:not([data-support-model],[data-support-model]_*)::before]:animate-none! [&_*:not([data-support-model],[data-support-model]_*)::before]:transition-none! [&_*:not([data-support-model],[data-support-model]_*)::after]:animate-none! [&_*:not([data-support-model],[data-support-model]_*)::after]:transition-none!",
+  "[&>nav_a:hover_svg]:[translate:none]! [&>footer_a>span.pointer-events-none]:scale-50!",
   "overflow-x-clip bg-[#f8fbf1] text-[#1a3e29] [--fish-gutter:15px] min-[1024px]:[--fish-gutter:clamp(15px,6.667vw,96px)]",
   "[&>nav>div:first-child]:bg-[#1a3e29] [@media(max-width:1023px)]:[&>nav]:w-full [@media(max-width:1023px)]:[&>nav>div:nth-child(2)]:min-h-[65px]",
   "[@media(max-width:1023px)]:[&>nav>.page-shell]:w-full [@media(max-width:1023px)]:[&>nav>.page-shell]:px-[15px] min-[1024px]:[&>nav>.page-shell]:w-[min(100%-2*var(--fish-gutter),1248px)] min-[1024px]:[&>nav>.page-shell]:px-0",
@@ -57,7 +59,7 @@ export default function AsharAloFishFarmingPage() {
           <FishFarmingStats stats={stats} />
         </div>
       </main>
-      <Footer />
+      <Footer instantBackToTop />
     </div>
   );
 }

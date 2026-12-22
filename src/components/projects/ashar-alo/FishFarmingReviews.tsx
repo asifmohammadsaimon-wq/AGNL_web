@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties, type DragEvent, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
 import VideoModal from "@/components/shared/VideoModal";
 import type { fishFarmingContent } from "@/lib/ashar-alo-fish";
 
@@ -11,6 +11,32 @@ type Review = Testimonials["items"][number];
 const DESKTOP_HEIGHT = 356;
 const MOBILE_HEIGHT = 230.018;
 const MOBILE_PLAY_SIZE = 38.767;
+const DRAG_THRESHOLD = 5;
+
+type MouseDrag = {
+  pointerId: number;
+  startX: number;
+  startY: number;
+  startScroll: number;
+  active: boolean;
+};
+
+function snapPositions(list: HTMLElement) {
+  const limit = list.scrollWidth - list.clientWidth;
+  const start = list.getBoundingClientRect().left - list.scrollLeft;
+  return [...list.children].map((card) =>
+    Math.min(limit, Math.max(0, card.getBoundingClientRect().left - start)),
+  );
+}
+
+function scrollToCard(list: HTMLElement, left: number) {
+  list.scrollTo({
+    left,
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "instant"
+      : "smooth",
+  });
+}
 
 function percent(value: number, basis: number) {
   return `${(value / basis) * 100}%`;
@@ -39,8 +65,116 @@ function reviewStyle({ crop, mobileCrop }: Review): CSSProperties {
   } as CSSProperties;
 }
 
+export function useTestimonialSwipe() {
+  const mouseDrag = useRef<MouseDrag | null>(null);
+  const suppressClick = useRef(false);
+
+  function beginDrag(event: PointerEvent<HTMLElement>) {
+    suppressClick.current = false;
+    if (!event.isPrimary) return;
+    const list = event.currentTarget;
+    if (event.pointerType !== "mouse") {
+      delete list.dataset.mouseSnap;
+      return;
+    }
+    if (event.button !== 0) return;
+    if (list.scrollWidth <= list.clientWidth || !(event.target instanceof Element)) return;
+
+    // Keep ordinary clicks on the original card, but track drags outside the row.
+    event.target.setPointerCapture(event.pointerId);
+
+    mouseDrag.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      startScroll: list.scrollLeft,
+      active: false,
+    };
+  }
+
+  function moveDrag(event: PointerEvent<HTMLElement>) {
+    const drag = mouseDrag.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+
+    const list = event.currentTarget;
+    const deltaX = event.clientX - drag.startX;
+    if (!drag.active) {
+      const distanceX = Math.abs(deltaX);
+      const distanceY = Math.abs(event.clientY - drag.startY);
+      if (Math.max(distanceX, distanceY) < DRAG_THRESHOLD) return;
+      if (distanceY >= distanceX) {
+        mouseDrag.current = null;
+        suppressClick.current = true;
+        return;
+      }
+
+      drag.active = true;
+      suppressClick.current = true;
+      // Mouse release chooses its own snap point. Touch uses native snapping.
+      list.dataset.mouseSnap = "true";
+      list.dataset.dragging = "true";
+    }
+
+    list.scrollTo({ left: drag.startScroll - deltaX, behavior: "instant" });
+  }
+
+  function finishDrag(event: PointerEvent<HTMLElement>) {
+    const drag = mouseDrag.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    mouseDrag.current = null;
+    if (!drag.active) return;
+
+    const list = event.currentTarget;
+    const current = event.type === "pointerup"
+      ? Math.max(0, Math.min(list.scrollWidth - list.clientWidth, drag.startScroll + drag.startX - event.clientX))
+      : list.scrollLeft;
+    const nearest = snapPositions(list).reduce(
+      (best, left) => Math.abs(left - current) < Math.abs(best - current) ? left : best,
+      0,
+    );
+    delete list.dataset.dragging;
+    scrollToCard(list, nearest);
+  }
+
+  function navigateCards(event: KeyboardEvent<HTMLElement>) {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+
+    const list = event.currentTarget;
+    const points = snapPositions(list);
+    const right = event.key === "ArrowRight";
+    const target = right
+      ? points.find((position) => position > list.scrollLeft + 1)
+      : points.reverse().find((position) => position < list.scrollLeft - 1);
+    if (target === undefined) return;
+
+    event.preventDefault();
+    scrollToCard(list, target);
+  }
+
+  return {
+    onPointerDown: beginDrag,
+    onPointerMove: moveDrag,
+    onPointerUp: finishDrag,
+    onPointerCancel: finishDrag,
+    onLostPointerCapture: finishDrag,
+    onDragStart: (event: DragEvent<HTMLElement>) => event.preventDefault(),
+    onClickCapture: (event: MouseEvent<HTMLElement>) => {
+      if (!suppressClick.current || event.detail === 0) return;
+      suppressClick.current = false;
+      event.preventDefault();
+      event.stopPropagation();
+    },
+    onKeyDown: navigateCards,
+  };
+}
+
+export const testimonialSwipeClasses =
+  "cursor-grab snap-x snap-mandatory select-none data-[dragging=true]:cursor-grabbing data-[mouse-snap=true]:snap-none [&>a]:[cursor:inherit] [&>li>a]:[cursor:inherit]";
+
 export function FishFarmingReviews({ testimonials }: { testimonials: Testimonials }) {
   const [selected, setSelected] = useState<Review | null>(null);
+  const swipe = useTestimonialSwipe();
 
   return (
     <section className="mx-auto w-[min(100%_-_2_*_var(--fish-gutter),1248px)] min-w-0 min-[1024px]:w-[min(100%_-_2_*_var(--fish-gutter)_+_1px,1249px)]" aria-labelledby="fish-reviews">
@@ -48,12 +182,18 @@ export function FishFarmingReviews({ testimonials }: { testimonials: Testimonial
         <span className="hidden min-[1024px]:inline">{testimonials.title}</span>
         <span className="min-[1024px]:hidden">{testimonials.mobileTitle}</span>
       </h2>
-      <ul className="flex snap-x snap-mandatory list-none gap-5 overflow-x-auto pb-[.982px] [scrollbar-width:none] min-[1024px]:pb-0 [&::-webkit-scrollbar]:hidden" aria-label="Testimonial videos" tabIndex={0}>
+      <ul
+        className={`flex list-none gap-5 overflow-x-auto pb-[.982px] [scrollbar-width:none] min-[1024px]:pb-0 [&::-webkit-scrollbar]:hidden ${testimonialSwipeClasses}`}
+        aria-label="Testimonial videos"
+        tabIndex={0}
+        {...swipe}
+      >
         {testimonials.items.map((item) => (
           <li key={item.videoUrl} style={reviewStyle(item)} className="min-w-0 flex-[0_0_min(var(--mobile-width),87%)] snap-start min-[1024px]:basis-[var(--desk-width)]">
             <a
               className="relative block aspect-[var(--mobile-ratio)] overflow-hidden rounded-[12.922px] focus-visible:[outline:3px_solid_#3d7a36] focus-visible:outline-offset-[-3px] min-[1024px]:aspect-auto min-[1024px]:h-[var(--desk-height)] min-[1024px]:rounded-[20px]"
               href={item.videoUrl}
+              draggable={false}
               aria-label={`Play ${item.alt}`}
               onClick={(event) => {
                 if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -68,6 +208,7 @@ export function FishFarmingReviews({ testimonials }: { testimonials: Testimonial
                   alt=""
                   width={item.crop.width}
                   height={item.crop.height}
+                  draggable={false}
                   unoptimized
                 />
               </div>

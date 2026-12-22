@@ -126,7 +126,7 @@ const legalLinks = [
 const copyright = "Copyright © 2021-2026 Agrigate Network Limited. All Rights Reserved.";
 const officeAddress = "House 09, Road 14, Block K, Baridhara Diplomatic Zone, Dhaka-1212";
 
-export function Footer({ appMobile = false }: { appMobile?: boolean } = {}) {
+export function Footer({ appMobile = false, instantBackToTop = false }: { appMobile?: boolean; instantBackToTop?: boolean } = {}) {
   return (
     <footer id="footer" className="bg-[#1A3E29] font-outfit text-white">
       {appMobile && (
@@ -168,7 +168,7 @@ export function Footer({ appMobile = false }: { appMobile?: boolean } = {}) {
             <div className="absolute inset-x-0 top-0 h-px bg-white/40" />
             <p className="w-full text-[12px] leading-[1.5] font-light text-white/60">{copyright}</p>
             <div id="agrigate-app-mobile-back-to-top" className="[&>button]:size-[50px] [&>button]:border-white/25 [&>button]:from-[#BDDA74]/5 [&>button]:to-[#BDDA74]/15 [&>button]:shadow-[12px_12px_24px_#0000000f] [&_svg]:size-6 [&_svg]:stroke-[3]">
-              <BackToTopButton />
+              <BackToTopButton instant={instantBackToTop} />
             </div>
           </div>
         </div>
@@ -262,7 +262,7 @@ export function Footer({ appMobile = false }: { appMobile?: boolean } = {}) {
                 {copyright}
               </p>
 
-              <BackToTopButton />
+              <BackToTopButton instant={instantBackToTop} />
             </div>
           </div>
         </div>

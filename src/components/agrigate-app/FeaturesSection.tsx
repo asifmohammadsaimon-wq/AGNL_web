@@ -22,9 +22,7 @@ const featureGridClasses = [
 
 const featureCardClasses = [
   "relative h-[540px] overflow-hidden [border:1px_solid_rgba(255,_255,_255,_0.12)] rounded-[40px] [padding:40px_28px_28px] [background-color:rgba(255,_255,_255,_0.12)]",
-  "[box-shadow:0_12px_24px_rgba(0,_0,_0,_0.06)] [-webkit-backdrop-filter:blur(24px)] [transition:transform_0.28s_ease,_box-shadow_0.28s_ease]",
-  "[&:hover]:[transform:translateY(-5px)] [&:hover]:[box-shadow:0_12px_24px_rgba(0,_0,_0,_0.06)]",
-  "focus-within:[transform:translateY(-5px)] focus-within:[box-shadow:0_12px_24px_rgba(0,_0,_0,_0.06)]",
+  "[box-shadow:0_12px_24px_rgba(0,_0,_0,_0.06)] [-webkit-backdrop-filter:blur(24px)]",
   "[&_h3]:[margin:0_0_8px] [&_h3]:text-[17px] [&_h3]:font-semibold",
   "[&_p]:max-w-[660px] [&_p]:[margin:0] [&_p]:text-[15px] [&_p]:leading-[30px]",
   "[@media(max-width:1024px)]:h-auto [@media(max-width:1024px)]:min-h-[540px] [@media(max-width:1024px)]:[padding:28px_24px]",
@@ -86,8 +84,6 @@ const featureHandsetFrameClasses = [
   "[border-top:0] [border-radius:0_0_46px_46px] [background:#fff] [box-shadow:0_0_0_2px_#d8d8dc,_0_0_0_3px_#8a8a8a,_0_12px_24px_rgba(0,_0,_0,_0.08)]",
   "[transform:translateX(-50%)]",
   "[&_img]:block [&_img]:w-full [&_img]:h-full [&_img]:object-cover [&_img]:[object-position:bottom_center] [&_img]:[transform-origin:bottom_center]",
-  "[&_img]:[transition:transform_0.35s_ease]",
-  "[.feature-community:hover_&_img]:[transform:scale(1.025)]",
   "[@media(max-width:1024px)]:relative [@media(max-width:1024px)]:top-auto [@media(max-width:1024px)]:left-auto [@media(max-width:1024px)]:shrink-0",
   "[@media(max-width:1024px)]:[width:min(300px,_calc(100%_-_48px))] [@media(max-width:1024px)]:[margin:0_auto] [@media(max-width:1024px)]:[transform:none]",
   "[@media(max-width:767px)]:absolute! [@media(max-width:767px)]:top-0! [@media(max-width:767px)]:left-[calc(50%-3.93px)]! [@media(max-width:767px)]:m-0! [@media(max-width:767px)]:h-auto! [@media(max-width:767px)]:w-[73.2%]! [@media(max-width:767px)]:rounded-[39.676px]! [@media(max-width:767px)]:border-4! [@media(max-width:767px)]:border-[#161914]! [@media(max-width:767px)]:[transform:translateX(-50%)]! [@media(max-width:767px)]:shadow-[0_0_0_1px_#1c1c1c,0_0_0_3px_#d8d8dc,0_0_0_4px_#8a8a8a,0_0_0_6px_#ededed]!",
@@ -213,6 +209,7 @@ export function FeaturesSection() {
                 {...images.features.communityhub}
                 alt="Agrigate Community Hub"
                 sizes="(max-width: 600px) 100vw, 411px"
+                unoptimized
               />
             </div>
           </div>
@@ -308,6 +305,7 @@ export function FeaturesSection() {
             {...images.features.aloBanner}
             alt="Introducing ALO, version 1.01 beta"
             sizes="(max-width: 500px) 80vw, 1100px"
+            unoptimized
             style={{ borderRadius:40}}
           />
         </div>

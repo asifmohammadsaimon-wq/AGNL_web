@@ -140,17 +140,17 @@ export default function ImpactStories({ title, items }: Props) {
   );
 
   return (
-    <section ref={sectionRef} className="py-12 md:pt-20 md:pb-16">
-      <div className="page-shell">
-        <div className="impact-story-title mb-6 md:mb-7">
-          <h2 className="text-[28px] md:text-[36px] lg:text-[40px] font-medium leading-[1.5] text-[#1A3E29]">
+    <section ref={sectionRef} className="py-10 lg:pt-20 lg:pb-16">
+      <div className="page-shell max-lg:mx-auto max-lg:w-[calc(100%_-_30px)] max-lg:max-w-[480px] max-lg:px-0 max-lg:[container-type:inline-size]">
+        <div className="impact-story-title mb-7 max-lg:mb-5">
+          <h2 className="text-[40px] font-medium leading-[1.5] text-[#1A3E29] max-lg:mb-[3px] max-lg:text-[24px] max-lg:font-normal">
             {title}
           </h2>
-          <span className="block h-px w-full bg-[#D6DEC1]" />
+          <span className="block h-px w-full bg-[#D6DEC1] max-lg:bg-[#1a3e29]/46" />
         </div>
 
         <div
-          className="impact-stories-grid flex cursor-grab snap-x snap-proximity select-none gap-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-[dragging]:cursor-grabbing data-[dragging]:snap-none md:gap-6"
+          className="impact-stories-grid flex cursor-grab snap-x snap-proximity select-none gap-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-[dragging]:cursor-grabbing data-[dragging]:snap-none lg:gap-6 max-lg:snap-mandatory max-lg:gap-5"
           onPointerDown={startDrag}
           onPointerMove={moveDrag}
           onPointerUp={endDrag}
@@ -186,19 +186,24 @@ export default function ImpactStories({ title, items }: Props) {
               }}
               target="_blank"
               rel="noopener noreferrer"
-              className="impact-story-card group relative block aspect-[520/292] w-[520px] max-w-full shrink-0 cursor-[inherit] snap-start overflow-hidden rounded-[16px] border-4 border-white focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#1A3E29]"
+              className="impact-story-card group relative block aspect-[520/292] w-[520px] max-w-full shrink-0 cursor-[inherit] snap-start overflow-hidden rounded-[16px] border-4 border-white max-lg:w-[99.52%] max-lg:aspect-[343.33/231.488] max-lg:rounded-[13.005px] max-lg:border-[3.251px] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#1A3E29]"
             >
               <Image
                 src={item.image}
                 alt={item.alt}
                 fill
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
+                className={`object-cover transition-transform duration-500 group-hover:scale-105 ${index === 0 ? "max-lg:hidden" : ""}`}
                 sizes="(max-width: 520px) 100vw, 520px"
               />
+              {index === 0 && (
+                <div className="absolute top-[-5.33%] left-[-19.88%] h-[124.55%] w-[153.79%] lg:hidden">
+                  <Image src="/sustainability/future-poster.png" alt="" fill sizes="(max-width: 510px) 150vw, 720px" className="object-cover" />
+                </div>
+              )}
               <div className="absolute inset-0 transition-colors group-hover:bg-black/10" />
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="flex h-[60px] w-[60px] items-center justify-center rounded-full bg-[#E53935] shadow-lg transition-transform group-hover:scale-110 md:h-20 md:w-20">
-                  <Play className="ml-1 h-6 w-6 fill-white text-white md:h-8 md:w-8" />
+                <div className="flex h-[60px] w-[60px] items-center justify-center rounded-full bg-[#E53935] shadow-lg transition-transform group-hover:scale-110 lg:h-20 lg:w-20 max-lg:h-[15.08cqw] max-lg:w-[15.08cqw] max-lg:bg-[#e53935]/65 max-lg:shadow-none">
+                  <Play className="ml-1 h-6 w-6 fill-white text-white lg:h-8 lg:w-8" />
                 </div>
               </div>
               {loadedPreviews.has(item.videoUrl) && (

@@ -12,5 +12,5 @@ interface Props {
 }
 
 export default function FarmersAppCta(props: Props) {
-  return <DownloadAppSection {...props} classPrefix="farmers-cta" variant="glass" />;
+  return <DownloadAppSection {...props} mobilePhoneImage="/solutions/farmers/app-phone-mobile.png" classPrefix="farmers-cta" variant="glass" />;
 }

@@ -10,6 +10,8 @@ import ProjectStats from "@/components/projects/ashar-alo/ProjectStats";
 import { asharAloContent } from "@/lib/ashar-alo";
 
 const broilerPageClasses = [
+  "[&_*:not([data-support-model],[data-support-model]_*)]:animate-none! [&_*:not([data-support-model],[data-support-model]_*)]:transition-none! [&_*:not([data-support-model],[data-support-model]_*)::before]:animate-none! [&_*:not([data-support-model],[data-support-model]_*)::before]:transition-none! [&_*:not([data-support-model],[data-support-model]_*)::after]:animate-none! [&_*:not([data-support-model],[data-support-model]_*)::after]:transition-none!",
+  "[&>nav_a:hover_svg]:[translate:none]! [&>footer_a>span.pointer-events-none]:scale-50!",
   "[--broiler-glass-shadow:12px_12px_24px_rgb(0_0_0_/_6%)] [--broiler-glass-halo:0_0_10px_rgb(0_0_0_/_8%)]",
   "[&_:where(.feature-card,_.benefit-card)]:[--glass-edge:255_255_251] [&_:where(.feature-card,_.benefit-card)]:[--glass-mid:253_255_247]",
   "[&_:where(.feature-card,_.benefit-card)]:[--glass-fade:253_255_245]",
@@ -64,6 +66,7 @@ export default function AsharAloBroilerPage() {
           title={hero.title}
           breadcrumb={hero.breadcrumb}
           bgColor={hero.bgColor}
+          animateEntrance={false}
         />
         <ProjectIntro
           cutout
@@ -96,7 +99,7 @@ export default function AsharAloBroilerPage() {
         />
         <ProjectStats items={stats} />
       </main>
-      <Footer />
+      <Footer instantBackToTop />
     </div>
   );
 }
