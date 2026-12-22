@@ -27,4 +27,4 @@ export interface HomeSectionsContent {
   hatchery: HomeHatcherySection;
 }
 
-export const homeSectionsContent = homeSectionsData as HomeSectionsContent;
+export const homeSectionsContent: HomeSectionsContent = homeSectionsData;

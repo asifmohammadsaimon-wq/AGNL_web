@@ -53,4 +53,4 @@ export interface HomepageContent {
   };
 }
 
-export const homepageContent = homepageData as HomepageContent;
+export const homepageContent: HomepageContent = homepageData;

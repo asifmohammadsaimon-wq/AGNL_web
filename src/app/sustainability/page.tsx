@@ -208,7 +208,7 @@ export default function SustainabilityPage() {
             <SdgGoals title={sdgs.title} items={sdgs.items} />
           </div>
           <div className="mt-10 pb-10 lg:mt-6 lg:pb-[66px]">
-            <SustainableFuture title={future.title} items={future.items} featureTitle={future.featureTitle} featurePoster={future.featurePoster} />
+            <SustainableFuture title={future.title} items={future.items} featureTitle={future.featureTitle} featurePoster={future.featurePoster} featureVideoUrl={future.featureVideoUrl} />
           </div>
         </div>
       </main>

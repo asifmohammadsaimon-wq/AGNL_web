@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronRight, Menu, X } from "lucide-react";
+import { ChevronDown, ChevronRight, Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -20,7 +20,7 @@ const projectLinks = [
   },
   { href: "/projects/ashar-alo/fish-farming", label: "Ashar Alo Fish Farming" },
   {
-    href: "/projects/smart-farming/poultry-farming",
+    href: "/solutions/smart-farming/poultry-farming",
     label: "Smart Poultry Farming",
   },
 ];
@@ -43,9 +43,57 @@ const dropdowns: {
 const navText =
   "font-outfit font-medium text-[18px] leading-[150%] tracking-normal text-center";
 
-export default function Header() {
+const appMobileRow =
+  "flex min-h-[52px] w-full items-center justify-between gap-2 rounded-[10px] bg-white/25 px-[11px] text-left text-[18px] leading-[1.5] text-[#201D1D] backdrop-blur-[10.2px] focus-visible:outline-2 focus-visible:outline-[#1A3E29]";
+
+const mobileSecondaryLinks = [
+  { href: "/about", label: "About" },
+  { href: "/sustainability", label: "Sustainability" },
+  { href: "/team", label: "Teams" },
+  { href: "/blog", label: "Blogs" },
+  { href: "/careers", label: "Career" },
+];
+
+const appMobileGroups: Array<(typeof dropdowns)[number] | { key: string; label: string; href: string }> = [
+  ...dropdowns.slice(0, 2),
+  { key: "impact", label: "Impact", href: "/impact" },
+  { key: "apps", label: "Apps", href: "/app" },
+  { key: "contact", label: "Contact us", href: "/contact" },
+];
+
+export default function Header({ appMobile = false }: { appMobile?: boolean } = {}) {
   const pathname = usePathname();
   const isHome = pathname === "/";
+
+  const [panel, setPanel] = useState<"navigation" | "language" | null>(null);
+  const [section, setSection] = useState<MenuKey | null>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const languageButton = useRef<HTMLButtonElement>(null);
+
+  // Keep both fixed WhatsApp and the in-footer back-to-top reachable on this mobile route.
+  useEffect(() => {
+    if (!appMobile) return;
+
+    const footerButton = document.getElementById("agrigate-app-mobile-back-to-top");
+    const chat = document.querySelector('a[aria-label="Chat on WhatsApp"]');
+    if (!footerButton || !chat) return;
+
+    const offset = "max-md:bottom-[96px]!";
+    const observer = new IntersectionObserver(([entry]) => {
+      chat.classList.toggle(offset, entry.isIntersecting);
+    });
+    observer.observe(footerButton);
+
+    return () => {
+      observer.disconnect();
+      chat.classList.remove(offset);
+    };
+  }, [appMobile]);
+
+  const close = () => {
+    setPanel(null);
+    setSection(null);
+  };
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<MenuKey | null>(null);
@@ -139,7 +187,100 @@ export default function Header() {
         </>
       )}
 
-      <div className="page-shell">
+      {appMobile && (
+        <div
+          className="relative bg-[#1A3E29] md:hidden"
+          onKeyDown={(event) => {
+            if (event.key !== "Escape" || !panel) return;
+            (panel === "navigation" ? menuButton : languageButton).current?.focus();
+            close();
+          }}
+        >
+          <div className="grid h-[66.438px] grid-cols-[30px_1fr_30px] items-center px-4">
+            <button
+              type="button"
+              ref={menuButton}
+              aria-label={panel === "navigation" ? "Close menu" : "Open menu"}
+              aria-expanded={panel === "navigation"}
+              aria-controls="agrigate-app-mobile-nav"
+              onClick={() => {
+                setPanel(panel === "navigation" ? null : "navigation");
+                setSection(null);
+              }}
+              className="grid size-[30px] place-items-center rounded text-white/65 focus-visible:outline-2 focus-visible:outline-white"
+            >
+              {panel === "navigation" ? <X size={26} aria-hidden="true" /> : (
+                <span className="grid w-[22.5px] gap-[4px]" aria-hidden="true">
+                  <span className="h-[2.5px] rounded-full bg-current" />
+                  <span className="h-[2.5px] rounded-full bg-current" />
+                  <span className="h-[2.5px] rounded-full bg-current" />
+                </span>
+              )}
+            </button>
+            <Link href="/" className="relative mx-auto h-[33.283px] w-[147px]" onClick={close}>
+              <Image src={AgrigateLogo} alt="Agrigate Logo" fill sizes="147px" className="object-fill scale-x-[1.1042]" />
+            </Link>
+            <button
+              type="button"
+              ref={languageButton}
+              aria-label="Language options"
+              aria-expanded={panel === "language"}
+              aria-controls="agrigate-app-mobile-languages"
+              onClick={() => {
+                setPanel(panel === "language" ? null : "language");
+                setSection(null);
+              }}
+              className="grid size-[30px] place-items-center rounded text-white/65 focus-visible:outline-2 focus-visible:outline-white"
+            >
+              {panel === "language" ? <X size={26} aria-hidden="true" /> : (
+                <Image src="/projects/ashar-alo/fish/language.svg" alt="" width={30} height={30} unoptimized />
+              )}
+            </button>
+          </div>
+
+          {panel && (
+            <div className="absolute inset-x-0 top-full h-[calc(100dvh-66.438px)] overflow-y-auto overscroll-contain bg-[#E5E4E4]/70 shadow-[0_0_7px_#0000000f] backdrop-blur-[25px]">
+              {panel === "navigation" ? (
+                <div id="agrigate-app-mobile-nav" className="flex w-full flex-col gap-[30px] px-5 pt-10 pb-10 [&>*]:w-[min(242px,100%)]">
+                  {appMobileGroups.map((item) => {
+                    if ("href" in item) return <Link key={item.key} href={item.href} onClick={close} className={appMobileRow}>{item.label}</Link>;
+                    const expanded = section === item.key;
+                    const id = "agrigate-app-mobile-" + item.key;
+                    return (
+                      <div key={item.key} className="overflow-hidden rounded-[10px] bg-white/25">
+                        <button
+                          type="button"
+                          aria-expanded={expanded}
+                          aria-controls={id}
+                          onClick={() => setSection(expanded ? null : item.key)}
+                          className={appMobileRow.replace("bg-white/25 ", "")}
+                        >
+                          {item.label}
+                          <ChevronDown size={24} aria-hidden="true" className={expanded ? "rotate-180" : undefined} />
+                        </button>
+                        {expanded && (
+                          <ul id={id} className="px-[11px] pb-2">
+                            {item.links.map((link) => (
+                              <li key={link.href}><Link href={link.href} onClick={close} className="flex min-h-11 items-center text-[18px] leading-[1.5] text-[#201D1D] hover:underline">{link.label}</Link></li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    );
+                  })}
+                  {mobileSecondaryLinks.map((link) => <Link key={link.href} href={link.href} onClick={close} className={appMobileRow}>{link.label}</Link>)}
+                </div>
+              ) : (
+                <ul id="agrigate-app-mobile-languages" aria-label="Language availability" className="ml-auto mr-[21px] mt-5 w-[164px] overflow-hidden rounded-lg text-[14px] leading-[1.5] text-[#201D1D] [&>li]:grid [&>li]:h-10 [&>li]:place-items-center">
+                  <li className="bg-white" aria-current="true">English</li>
+                  <li className="bg-white/65"><span lang="bn">বাংলা</span><span className="sr-only">Translation is not available</span></li>
+                </ul>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+      <div className={appMobile ? "page-shell max-md:hidden" : "page-shell"}>
         <div className="flex justify-between items-center h-[72px] md:h-[79px]">
           <Link href="/" className="relative w-[148px] h-[36px] shrink-0">
             <Image

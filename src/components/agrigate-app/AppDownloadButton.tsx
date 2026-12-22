@@ -7,9 +7,7 @@ import { siteConfig } from "@/lib/agrigate-app-site";
 const appDownloadClasses = [
   "relative [width:min(622px,_calc(100vw_-_40px))] h-[202px] [margin:63px_auto_0] isolate",
   "before:absolute before:top-[78px] before:right-0 before:left-0 before:h-[50px] before:rounded-[9999px] before:[background:transparent] before:[content:'']",
-  "[@media(max-width:767px)]:grid [@media(max-width:767px)]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [@media(max-width:767px)]:items-center",
-  "[@media(max-width:767px)]:justify-items-center [@media(max-width:767px)]:[width:min(390px,_100%)] [@media(max-width:767px)]:h-auto",
-  "[@media(max-width:767px)]:[gap:16px_12px] [@media(max-width:767px)]:mt-8",
+  "[@media(max-width:767px)]:[width:min(375px,_100%)] [@media(max-width:767px)]:h-[195px] [@media(max-width:767px)]:[margin:20px_auto_0]! [@media(max-width:767px)]:bg-white",
   "before:[@media(max-width:767px)]:hidden",
 ].join(" ");
 
@@ -18,9 +16,7 @@ const appDownloadStoreClasses = [
   "[box-shadow:inset_0_1px_0_rgba(255,_255,_255,_0.7),0_8px_22px_rgba(31,_41,_55,_0.12)] [-webkit-backdrop-filter:blur(5px)_saturate(200%)]",
   "[backdrop-filter:blur(5px)_saturate(200%)] [transition:transform_0.5s_cubic-bezier(0.22,_1,_0.36,_1),filter_0.25s_ease,box-shadow_0.25s_ease]",
   "[&_img]:block [&_img]:w-[183px] [&_img]:h-[51px]",
-  "[@media(max-width:767px)]:relative [@media(max-width:767px)]:inset-auto [@media(max-width:767px)]:flex [@media(max-width:767px)]:items-center",
-  "[@media(max-width:767px)]:justify-center [@media(max-width:767px)]:w-full [@media(max-width:767px)]:max-w-[183px] [@media(max-width:767px)]:h-auto",
-  "[@media(max-width:767px)]:min-h-11 [@media(max-width:767px)]:[transform:none]",
+  "[@media(max-width:767px)]:top-[86px]! [@media(max-width:767px)]:flex [@media(max-width:767px)]:items-center [@media(max-width:767px)]:justify-center [@media(max-width:767px)]:w-[min(160px,calc(50%-24px))] [@media(max-width:767px)]:[transform:none] [@media(max-width:767px)]:[background:rgba(0,0,0,.05)] [@media(max-width:767px)]:shadow-none",
   "[&_img]:[@media(max-width:767px)]:w-full [&_img]:[@media(max-width:767px)]:h-auto",
 ].join(" ");
 
@@ -29,7 +25,7 @@ const appDownloadStoreAppleClasses = [
   "[.app-download:hover_&]:[box-shadow:inset_0_1px_0_rgba(255,_255,_255,_0.85),_0_12px_28px_rgba(31,_41,_55,_0.16)] [.app-download:hover_&]:[transform:translateX(0)]",
   "[.app-download:focus-within_&]:[box-shadow:inset_0_1px_0_rgba(255,_255,_255,_0.85),_0_12px_28px_rgba(31,_41,_55,_0.16)]",
   "[.app-download:focus-within_&]:[transform:translateX(0)]",
-  "[&.app-download-store--apple]:[@media(max-width:767px)]:[grid-area:2_/_1]",
+  "[&.app-download-store--apple]:[@media(max-width:767px)]:right-[4.27%]",
   "[.app-download:hover_&]:[@media(max-width:767px)]:[transform:none]",
   "[.app-download:focus-within_&]:[@media(max-width:767px)]:[transform:none]",
 ].join(" ");
@@ -39,7 +35,7 @@ const appDownloadStoreGoogleClasses = [
   "[.app-download:hover_&]:[box-shadow:inset_0_1px_0_rgba(255,_255,_255,_0.85),_0_12px_28px_rgba(31,_41,_55,_0.16)] [.app-download:hover_&]:[transform:translateX(0)]",
   "[.app-download:focus-within_&]:[box-shadow:inset_0_1px_0_rgba(255,_255,_255,_0.85),_0_12px_28px_rgba(31,_41,_55,_0.16)]",
   "[.app-download:focus-within_&]:[transform:translateX(0)]",
-  "[&.app-download-store--google]:[@media(max-width:767px)]:[grid-area:2_/_2]",
+  "[&.app-download-store--google]:[@media(max-width:767px)]:left-[4.67%]",
   "[.app-download:hover_&]:[@media(max-width:767px)]:[transform:none]",
   "[.app-download:focus-within_&]:[@media(max-width:767px)]:[transform:none]",
 ].join(" ");
@@ -50,10 +46,9 @@ const appDownloadSphereClasses = [
   "[&_img]:relative [&_img]:z-[3] [&_img]:block [&_img]:w-full [&_img]:h-full [&_img]:rounded-[50%] [&_img]:object-cover [&_img]:[mix-blend-mode:normal]",
   "[.app-download:hover_&]:[filter:url('#app-download-water-ripple')] [.app-download:hover_&]:[transform:translateX(-50%)_scale(1.04)]",
   "[.app-download:focus-within_&]:[filter:url('#app-download-water-ripple')] [.app-download:focus-within_&]:[transform:translateX(-50%)_scale(1.04)]",
-  "[@media(max-width:767px)]:relative [@media(max-width:767px)]:top-auto [@media(max-width:767px)]:left-auto [@media(max-width:767px)]:[grid-area:1_/_1_/_2_/_-1]",
-  "[@media(max-width:767px)]:w-[112px] [@media(max-width:767px)]:h-[112px] [@media(max-width:767px)]:[transform:none]",
-  "[.app-download:hover_&]:[@media(max-width:767px)]:[transform:scale(1.04)]",
-  "[.app-download:focus-within_&]:[@media(max-width:767px)]:[transform:scale(1.04)]",
+  "[@media(max-width:767px)]:top-[45px]! [@media(max-width:767px)]:w-[116px] [@media(max-width:767px)]:h-[116px] [&_img]:[@media(max-width:767px)]:scale-[1.12]",
+  "[.app-download:hover_&]:[@media(max-width:767px)]:[transform:translateX(-50%)_scale(1.04)]",
+  "[.app-download:focus-within_&]:[@media(max-width:767px)]:[transform:translateX(-50%)_scale(1.04)]",
 ].join(" ");
 
 const appDownloadSphereRippleClasses = [

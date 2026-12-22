@@ -6,6 +6,8 @@ export interface SmartFeatureRow {
   image: string;
   imageAlt: string;
   imagePosition: "left" | "right";
+  mobileTitle?: string;
+  mobileDescription?: string;
 }
 
 export interface IotDiagramNode {
@@ -44,18 +46,22 @@ export interface SmartFarmingContent {
     description?: string;
     image: string;
     imageAlt: string;
+    suffix: string;
+    equipmentDevices: Record<"controller" | "temperature" | "ammonia" | "carbonDioxide", { src: string; alt: string }>;
+    equipmentAlt: string;
   };
   valueProposition: {
+    label: string;
     title: string;
     highlight: string;
     description: string;
   };
-  features: SmartFeatureRow[];
+  features?: SmartFeatureRow[];
   cta: {
     title: string;
     description?: string;
     buttonLabel: string;
     buttonHref: string;
-    backgroundImage: string;
+    backgroundVideo: string;
   };
 }

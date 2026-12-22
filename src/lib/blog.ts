@@ -53,4 +53,4 @@ export interface BlogContent {
   };
 }
 
-export const blogContent = blogData as BlogContent;
+export const blogContent: BlogContent = blogData;

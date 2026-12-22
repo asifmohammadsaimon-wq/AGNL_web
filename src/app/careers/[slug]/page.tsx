@@ -6,25 +6,32 @@ import { ArrowLeft, MapPin, Calendar } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Header from "@/components/Header"
 import { Footer } from "@/components/Footer"
-import { BlocksRenderer } from "@strapi/blocks-react-renderer"
+import { BlocksRenderer, type BlocksContent } from "@strapi/blocks-react-renderer"
+
+type JobRichText = BlocksContent | BlocksContent[number] | null
 
 interface Job {
     id: number
     documentId: string
     title: string
     slug: string
-    description: any
+    description: JobRichText
     location: string
     category: string
     deadline: string
     salary_range: string
-    additional_requirement: any
-    responsibility: any
+    additional_requirement: JobRichText
+    responsibility: JobRichText
     job_status: string
 }
 
 interface ApiResponse {
     data: Job[]
+}
+
+function toBlocks(content: JobRichText): BlocksContent {
+    if (!content) return []
+    return Array.isArray(content) ? content : [content]
 }
 
 export default function JobDetailsPage() {
@@ -33,12 +40,6 @@ export default function JobDetailsPage() {
     const [job, setJob] = useState<Job | null>(null)
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState<string | null>(null)
-
-    // Helper to ensure BlocksRenderer always gets an array
-    const toArray = (data: any) => {
-        if (!data) return []
-        return Array.isArray(data) ? data : [data]
-    }
 
     useEffect(() => {
         const fetchJob = async () => {
@@ -110,11 +111,6 @@ export default function JobDetailsPage() {
                                         <Calendar className="h-4 w-4" />
                                         <span>{job.category}</span>
                                     </div>
-                                    {/* {job.salary_range && (
-                                        <div className="flex items-center gap-2">
-                                            <span>BDT {job.salary_range}</span>
-                                        </div>
-                                    )} */}
                                 </div>
                             </div>
                             <div>
@@ -128,38 +124,18 @@ export default function JobDetailsPage() {
                         </div>
                     </div>
 
-                    {/* Job Description */}
-                    {job.description && (
-                        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-6">
-                            <h2 className="text-2xl font-bold text-gray-900 mb-4">Job Description</h2>
+                    {[
+                        { title: "Job Description", content: job.description },
+                        { title: "Responsibilities", content: job.responsibility },
+                        { title: "Additional Requirements", content: job.additional_requirement },
+                    ].map(({ title, content }) => content && (
+                        <div key={title} className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-6">
+                            <h2 className="text-2xl font-bold text-gray-900 mb-4">{title}</h2>
                             <div className="prose prose-sm max-w-none text-gray-700">
-                                <BlocksRenderer content={toArray(job.description)} />
+                                <BlocksRenderer content={toBlocks(content)} />
                             </div>
                         </div>
-                    )}
-
-                    {/* Responsibilities */}
-                    {job.responsibility && (
-                        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-6">
-                            <h2 className="text-2xl font-bold text-gray-900 mb-4">Responsibilities</h2>
-                            <div className="prose prose-sm max-w-none text-gray-700">
-                                <BlocksRenderer content={toArray(job.responsibility)} />
-                            </div>
-                        </div>
-                    )}
-
-                    {/* Additional Requirements */}
-                    {job.additional_requirement && (
-                        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-6">
-                            <h2 className="text-2xl font-bold text-gray-900 mb-4">Additional Requirements</h2>
-                            <div className="prose prose-sm max-w-none text-gray-700">
-                                <BlocksRenderer content={toArray(job.additional_requirement)} />
-                            </div>
-                        </div>
-                    )}
-
-                    {/* Application Deadline */}
-                    
+                    ))}
                 </div>
             </div>
             <Footer />

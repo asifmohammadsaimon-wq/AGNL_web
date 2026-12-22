@@ -1,8 +1,6 @@
 import { Calendar, User, ArrowUpRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import Header from "@/components/Header"
-import { Footer } from "@/components/Footer"
 import Link from "next/link"
 
 const blogPosts = [
@@ -32,26 +30,6 @@ const blogPosts = [
     date: "May 28, 2025",
     author: "Admin",
     category: "Livelihoods",
-  },
-]
-
-const categories = ["Agreement", "Employee Engagement", "Livelihoods", "Technology", "Maize", "Climate Change"]
-
-const recentPosts = [
-  {
-    title: "Empowering Farmers Through Field Training Programs",
-    date: "May 18, 2022",
-    image: "/farmer-training-field-education.png",
-  },
-  {
-    title: "Retail Hubs Driving Local Agri-Economy",
-    date: "May 16, 2022",
-    image: "/agricultural-retail-market-local-economy.png",
-  },
-  {
-    title: "A Tale of Maize Farming in Bangladesh",
-    date: "May 14, 2022",
-    image: "/bangladesh-maize-farming-success-story.png",
   },
 ]
 

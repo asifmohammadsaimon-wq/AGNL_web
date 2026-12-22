@@ -48,4 +48,4 @@ export interface AgrigateFarmsContent {
   };
 }
 
-export const agrigateFarmsContent = agrigateFarmsData as AgrigateFarmsContent;
+export const agrigateFarmsContent: AgrigateFarmsContent = agrigateFarmsData;

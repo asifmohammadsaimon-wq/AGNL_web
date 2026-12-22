@@ -3,7 +3,7 @@ import { Footer } from "@/components/Footer";
 import { HomePage } from "@/components/agrigate-app/HomePage";
 
 const agrigateAppPageClasses = [
-  "[--green:#367c38] [--forest:#104129] [--lime:#bfdd70] [--lime-soft:#b6d967] [--ink:#242224] [--page-tint:#f7faf1] block [margin:0] [padding:72px_0_0]",
+  "[--green:#367c38] [--forest:#104129] [--lime:#bfdd70] [--lime-soft:#b6d967] [--ink:#242224] [--page-tint:#f7faf1] block [margin:0] [padding:66.438px_0_0]",
   "[background:#fff] [color:var(--ink)] [font-family:inherit] text-[16px] font-normal [line-height:normal] [letter-spacing:normal] [-webkit-font-smoothing:antialiased]",
   "[:where(&)_button]:[font:inherit]",
   "[:where(&)_a]:[font:inherit]",
@@ -17,11 +17,11 @@ const agrigateAppPageClasses = [
 export default function AppPage() {
   return (
     <>
-      <Header />
+      <Header appMobile />
       <main className={`agrigate-app-page ${agrigateAppPageClasses}`}>
         <HomePage />
       </main>
-      <Footer />
+      <Footer appMobile />
     </>
   );
 }

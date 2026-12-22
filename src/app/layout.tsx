@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-// Next.js handles CSS imports; suppress the editor-only missing declaration warning.
-// @ts-ignore: CSS modules are supported by Next.js
 import "./globals.css";
-import { GTM } from "../components/GTM";
+import { GTM } from "@/components/GTM";
 import { GlobalWhatsAppIcon } from "@/components/GlobalWhatsapp";
 import ToastProvider from "@/components/ToastProvider";
 
@@ -40,17 +38,17 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${outfit.className}`}>
+    <html lang="en" className={outfit.className}>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <ToastProvider>
-
-        <GlobalWhatsAppIcon phone={phone}
-          text="Hello Agrigate, I visited your website and would like to know more about your services." />
-                <GTM /> {/* GTM client component */}
-
-        {children}
+          <GlobalWhatsAppIcon
+            phone={phone}
+            text="Hello Agrigate, I visited your website and would like to know more about your services."
+          />
+          <GTM />
+          {children}
         </ToastProvider>
       </body>
     </html>

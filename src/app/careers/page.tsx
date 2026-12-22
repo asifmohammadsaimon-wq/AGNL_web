@@ -36,8 +36,6 @@ interface ApiResponse {
 
 export default function CareersPage() {
     const [jobs, setJobs] = useState<Job[]>([])
-    const [loading, setLoading] = useState(true)
-    const [error, setError] = useState<string | null>(null)
 
     useEffect(() => {
         const fetchJobs = async () => {
@@ -48,36 +46,13 @@ export default function CareersPage() {
                 }
                 const data: ApiResponse = await response.json()
                 setJobs(data.data.filter((job) => job.job_status === "active"))
-            } catch (err) {
-                setError(err instanceof Error ? err.message : "An error occurred")
-            } finally {
-                setLoading(false)
+            } catch {
+                // Keep the existing empty-list display when jobs cannot be loaded.
             }
         }
 
         fetchJobs()
     }, [])
-
-    // Extract department from title or use a default category
-    const getDepartment = (title: string) => {
-        if (
-            title.toLowerCase().includes("qa") ||
-            title.toLowerCase().includes("developer") ||
-            title.toLowerCase().includes("devops")
-        ) {
-            return "TECH"
-        }
-        if (title.toLowerCase().includes("market") || title.toLowerCase().includes("business")) {
-            return "OPERATIONS"
-        }
-        if (title.toLowerCase().includes("marketing") || title.toLowerCase().includes("communications")) {
-            return "MARKETING"
-        }
-        return "GENERAL"
-    }
-
-
-    
 
     return (
         <>

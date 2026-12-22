@@ -1,5 +1,4 @@
 "use client";
-import { MessageCircle } from "lucide-react";
 import Image from "next/image";
 
 // Helper to build WhatsApp URL

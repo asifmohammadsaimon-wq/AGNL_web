@@ -1,5 +1,5 @@
-// components/GTM.tsx
 "use client";
+
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
@@ -8,11 +8,11 @@ const GTM_ID = "GTM-W4F4HMKR";
 export function GTM() {
   const pathname = usePathname();
 
- useEffect(() => {
-  (window as any).dataLayer = (window as any).dataLayer || [];
-  (window as any).dataLayer.push({ event: "pageview", page: pathname });
-}, [pathname]);
-
+  useEffect(() => {
+    const analyticsWindow: Window & { dataLayer?: unknown[] } = window;
+    analyticsWindow.dataLayer ||= [];
+    analyticsWindow.dataLayer.push({ event: "pageview", page: pathname });
+  }, [pathname]);
 
   return (
     <>

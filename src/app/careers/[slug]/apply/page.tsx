@@ -15,11 +15,19 @@ interface Job {
     documentId: string
     title: string
     slug: string
-
 }
 
 interface ApiResponse {
     data: Job[]
+}
+
+interface ApplicationForm {
+    name: string
+    email: string
+    coverLetter: string
+    cv: File | null
+    current_salary: string
+    expected_salary: string
 }
 
 export default function JobApplicationPage() {
@@ -27,11 +35,11 @@ export default function JobApplicationPage() {
     const router = useRouter()
     const [job, setJob] = useState<Job | null>(null)
     const [loading, setLoading] = useState(true)
-    const [formData, setFormData] = useState({
+    const [formData, setFormData] = useState<ApplicationForm>({
         name: "",
         email: "",
         coverLetter: "",
-        cv: null as File | null,
+        cv: null,
         current_salary: "",
         expected_salary: "",
     })
@@ -72,7 +80,7 @@ export default function JobApplicationPage() {
 
             // Step 1: Upload the CV to Strapi
             const uploadForm = new FormData();
-            uploadForm.append("files", formData.cv as File);
+            uploadForm.append("files", formData.cv);
 
             const uploadRes = await fetch(`${process.env.NEXT_PUBLIC_STRAPI_API_URL}/api/upload`, {
                 method: "POST",
@@ -98,8 +106,7 @@ export default function JobApplicationPage() {
                     current_salary: formData.current_salary,
                     expected_salary: formData.expected_salary,
                     cover: formData.coverLetter,
-                    //@ts-ignore
-                    job: parseInt(job?.id),
+                    job: parseInt(String(job?.id)),
                     cv: fileId, // Attach uploaded file ID
                 },
             };
@@ -114,12 +121,10 @@ export default function JobApplicationPage() {
                 throw new Error("Application submission failed");
             }
 
-            const applicationData = await applicationRes.json();
-            console.log("Application submitted:", applicationData);
+            await applicationRes.json();
             toast.success("Application submitted successfully!");
             router.push(`/careers/${params.slug}`);
 
-            // Optionally reset the form
             setFormData({
                 name: "",
                 email: "",

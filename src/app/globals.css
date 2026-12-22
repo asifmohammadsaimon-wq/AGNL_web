@@ -114,7 +114,6 @@
   }
 }
 
-
 @layer components {
   .page-shell {
     @apply mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-[95px];
@@ -176,7 +175,6 @@
 }
 
 @media (max-width: 1024px) {
-
   @keyframes agrigate-app-phone-keyframes-mobile {
     0% {
       transform: translateX(-50%) translateY(0) rotateZ(0deg) rotateX(0deg) scale(1);

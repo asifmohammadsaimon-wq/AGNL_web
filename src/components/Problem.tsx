@@ -1,4 +1,3 @@
-//@ts-nocheck
 import {
   HandCoins,
   Tractor,
@@ -7,8 +6,9 @@ import {
   Truck,
   Smartphone,
   ShoppingCart,
+  type LucideIcon,
 } from "lucide-react";
-import React, { useState, useEffect, useRef } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
 
 /* -------------------------------------------------------------------------- */
 /*  Tokens                                                                    */
@@ -29,7 +29,7 @@ const AGRIGATE_FINISH_AT = 0.4;
 /*  Scroll progress hook                                                      */
 /*  0 → section just pinned, 1 → section about to be released                 */
 /* -------------------------------------------------------------------------- */
-function useScrollProgress(ref: React.RefObject<HTMLElement>) {
+function useScrollProgress(ref: RefObject<HTMLElement | null>) {
   const [progress, setProgress] = useState(0);
   const [reduced, setReduced] = useState(false);
 
@@ -154,7 +154,13 @@ const TRADITIONAL_STEPS = [
   },
 ];
 
-const AGRIGATE_STEPS = [
+interface TimelineStep {
+  title: string;
+  details: string[];
+  Icon: LucideIcon;
+}
+
+const AGRIGATE_STEPS: TimelineStep[] = [
   { title: "Farmer", details: ["3% wastage"], Icon: Tractor },
   { title: "Agrigate App", details: ["0% wastage"], Icon: Smartphone },
   {
@@ -200,7 +206,7 @@ const Node = ({
   color,
   className = "",
 }: {
-  Icon: any;
+  Icon: LucideIcon;
   lit: boolean;
   color: string;
   className?: string;
@@ -264,11 +270,11 @@ const VerticalTimeline = ({
   nodeClass = "h-9 w-9",
   offset = 18, // half node size, px — keeps the line centred on the nodes
 }: {
-  steps: any[];
+  steps: TimelineStep[];
   progress: number;
   color: string;
   className?: string;
-  style?: React.CSSProperties;
+  style?: CSSProperties;
   railClass?: string;
   nodeClass?: string;
   offset?: number;

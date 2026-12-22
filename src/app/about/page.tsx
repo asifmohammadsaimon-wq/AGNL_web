@@ -2,9 +2,6 @@ import About from "@/components/About";
 import HeroSection from "@/components/CommonHero";
 import { Footer } from "@/components/Footer";
 import Header from "@/components/Header";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { motion } from "framer-motion";
 
 // ✅ SEO Metadata
 export const metadata = {

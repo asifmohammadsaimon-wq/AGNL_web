@@ -1,8 +1,7 @@
 
-// src/components/AppDownload.tsx
 'use client'
 
-import { Phone, Mail, MapPin, Download } from 'lucide-react'
+import { Phone, Mail, MapPin } from 'lucide-react'
 
 export default function AppDownload() {
   return (

@@ -62,5 +62,6 @@ export interface SustainabilityContent {
     items: FutureItem[];
     featureTitle: string;
     featurePoster: { src: string; alt: string };
+    featureVideoUrl: string;
   };
 }

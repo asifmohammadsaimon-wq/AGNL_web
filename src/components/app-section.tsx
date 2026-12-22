@@ -1,5 +1,3 @@
-import { Button } from "@/components/ui/button"
-import Image from "next/image"
 import { StoreButtons } from "./StoreButton"
 
 export function AppSection() {

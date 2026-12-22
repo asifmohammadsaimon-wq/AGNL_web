@@ -6,7 +6,7 @@
       { "label": "Projects", "href": "/projects" },
       { "label": "Smart Poultry Farming" }
     ],
-    "bgColor": "#E2ECBF"
+    "bgColor": "#BDDA74"
   },
   "intro": {
     "title": "Smart Poultry Farming",
@@ -24,130 +24,165 @@
         "id": "cloud",
         "src": "/solutions/smart-farming/poultry/iot-cloud.png",
         "label": "Cloud Server",
-        "left": 67.6,
+        "left": 67.6026,
         "top": 0,
-        "width": 17.6,
-        "height": 18.8
+        "width": 17.6386,
+        "height": 18.7749
       },
       {
         "id": "co2",
         "src": "/solutions/smart-farming/poultry/iot-co2.png",
         "label": "CO₂",
-        "left": 70.6,
-        "top": 30.7,
-        "width": 10.7,
-        "height": 16.3
+        "left": 70.58,
+        "top": 30.6472,
+        "width": 10.6552,
+        "height": 16.3172
       },
       {
         "id": "ammonia",
         "src": "/solutions/smart-farming/poultry/iot-ammonia.png",
         "label": "Ammonia",
-        "left": 75.7,
-        "top": 43.3,
-        "width": 10.7,
-        "height": 16.3
+        "left": 75.6659,
+        "top": 43.3034,
+        "width": 10.6552,
+        "height": 16.3172
       },
       {
         "id": "ai",
         "src": "/solutions/smart-farming/poultry/iot-ai.png",
         "label": "AI Camera",
-        "left": 62.1,
-        "top": 38.1,
-        "width": 10.7,
-        "height": 16.3
+        "left": 62.131,
+        "top": 38.0736,
+        "width": 10.6552,
+        "height": 16.3172
       },
       {
         "id": "humidity",
         "src": "/solutions/smart-farming/poultry/iot-humidity.png",
         "label": "Humidity",
-        "left": 66.9,
-        "top": 51.2,
-        "width": 10.7,
-        "height": 16.3
+        "left": 66.9408,
+        "top": 51.1743,
+        "width": 10.6552,
+        "height": 16.3172
       },
       {
         "id": "ph",
         "src": "/solutions/smart-farming/poultry/iot-ph.png",
         "label": "pH Levels",
-        "left": 53.4,
-        "top": 46.2,
-        "width": 10.7,
-        "height": 16.3
+        "left": 53.4197,
+        "top": 46.2322,
+        "width": 10.6552,
+        "height": 16.3172
       },
       {
         "id": "temperature",
         "src": "/solutions/smart-farming/poultry/iot-temperature.png",
         "label": "Temperature",
-        "left": 58.4,
-        "top": 59.9,
-        "width": 10.7,
-        "height": 16.3
+        "left": 58.3873,
+        "top": 59.9345,
+        "width": 10.6552,
+        "height": 16.3172
       },
       {
         "id": "feeder",
         "src": "/solutions/smart-farming/poultry/iot-feeder.png",
         "label": "Feeder",
-        "left": 20.4,
-        "top": 45.7,
-        "width": 10.4,
-        "height": 11.1
+        "left": 20.3468,
+        "top": 45.6832,
+        "width": 10.4339,
+        "height": 11.0672
       },
       {
         "id": "fans",
         "src": "/solutions/smart-farming/poultry/iot-fans.png",
         "label": "Exhaust Fan",
-        "left": 8.9,
-        "top": 38.6,
-        "width": 10.4,
-        "height": 11.1
+        "left": 8.906,
+        "top": 38.5999,
+        "width": 10.4339,
+        "height": 11.0672
       },
       {
         "id": "curtains",
         "src": "/solutions/smart-farming/poultry/iot-curtains.png",
         "label": "Curtain",
         "left": 0,
-        "top": 44.9,
-        "width": 10.4,
-        "height": 12.6
+        "top": 44.8917,
+        "width": 10.4334,
+        "height": 12.593
       },
       {
         "id": "drinker",
         "src": "/solutions/smart-farming/poultry/iot-drinker.png",
         "label": "Drinker",
-        "left": 12.5,
-        "top": 53.0,
-        "width": 10.4,
-        "height": 11.1
+        "left": 12.4812,
+        "top": 52.9556,
+        "width": 10.4339,
+        "height": 11.0672
       },
       {
         "id": "light",
         "src": "/solutions/smart-farming/poultry/iot-light.png",
         "label": "Light",
-        "left": 4.4,
-        "top": 59.9,
-        "width": 10.4,
-        "height": 11.1
+        "left": 4.4204,
+        "top": 59.85,
+        "width": 10.4339,
+        "height": 11.0672
       }
-    ]
+    ],
+    "subtitle": "How Smart Farming Works"
   },
   "connected": {
     "title": "Your Farm",
     "highlight": "Connected",
     "description": "Track farm conditions, receive instant alerts, and improve poultry health with automated IoT technology and intelligent monitoring tools.",
     "image": "/solutions/smart-farming/poultry/connected-rock.png",
-    "imageAlt": "Floating rock visual representing connected farm technology"
+    "imageAlt": "Floating rock visual representing connected farm technology",
+    "suffix": "In One Touch",
+    "equipmentDevices": {
+      "controller": { "src": "/solutions/smart-farming/poultry/iot-device-controller.png", "alt": "IoT main controller" },
+      "temperature": { "src": "/solutions/smart-farming/poultry/iot-device-temperature.png", "alt": "Temperature and humidity sensor" },
+      "ammonia": { "src": "/solutions/smart-farming/poultry/iot-device-nh3.png", "alt": "Ammonia (NH₃) sensor" },
+      "carbonDioxide": { "src": "/solutions/smart-farming/poultry/iot-device-co2.png", "alt": "Carbon dioxide (CO₂) sensor" }
+    },
+    "equipmentAlt": "IoT controller with temperature, ammonia, and carbon dioxide sensors"
   },
   "valueProposition": {
     "title": "Reduce Mortality",
     "highlight": "Maximize Profit",
-    "description": "Real-time monitoring and early risk detection help protect flock health, reduce losses, and improve overall farm profitability."
+    "description": "Real-time monitoring and early risk detection help protect flock health, reduce losses, and improve overall farm profitability.",
+    "label": "Benefits"
   },
- 
+  "features": [
+    {
+      "title": "IoT Sensor Intelligence",
+      "description": "The system continuously monitors important farm conditions such as temperature, humidity, oxygen, ammonia, and air quality using IoT sensors. If any condition becomes unsafe or exceeds the safe range, the farmer receives an instant alert notification on their mobile phone to stay informed about the farm environment.",
+      "image": "/solutions/smart-farming/poultry/feature-efficiency.png",
+      "imageAlt": "IoT sensor alerts and monitoring in a poultry barn",
+      "imagePosition": "right"
+    },
+    {
+      "title": "Automated Climate Control",
+      "mobileTitle": "Automatic Farm Automation",
+      "description": "The automation system automatically controls devices such as fans, foggers, exhaust fans, lights, feeders, and curtains based on real-time environmental conditions. For example, if the temperature becomes too high, the system automatically activates cooling devices to maintain a safe and comfortable environment for the chickens.",
+      "image": "/solutions/smart-farming/poultry/feature-remote-control.png",
+      "imageAlt": "Automated climate monitoring and controls",
+      "imagePosition": "left"
+    },
+    {
+      "title": "AI-Driven Health Detection",
+      "mobileTitle": "AI-Based Poultry Health Detection",
+      "description": "AI cameras and smart analysis help detect unusual chicken behavior, possible diseases, stress, and health risks at an early stage. The system can identify potentially sick chickens, analyze vocalization patterns, and help farmers reduce disease spread, improve bird health, and increase overall farm productivity.",
+      "mobileDescription": "The system continuously monitors important farm conditions such as temperature, humidity, oxygen, ammonia, and air quality using IoT sensors. If any condition becomes unsafe or exceeds the safe range, the farmer receives an instant alert notification on their mobile phone to stay informed about the farm environment.",
+      "image": "/solutions/smart-farming/poultry/feature-ai-detection.png",
+      "imageAlt": "AI and thermal imaging used for poultry health monitoring",
+      "imagePosition": "right"
+    }
+  ],
   "cta": {
     "title": "Have questions about our Smart Poultry Farming System?",
     "description": "Our team is here to help you improve farm efficiency, monitoring, and automation with advanced IoT technology.",
     "buttonLabel": "Contact Us",
     "buttonHref": "/contact",
-    "backgroundImage": "/solutions/smart-farming/poultry/cta-bg.png"
+    "backgroundVideo": "/solutions/smart-farming/poultry/cta-bg.mp4"
   }
 }
